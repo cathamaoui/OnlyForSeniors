@@ -109,7 +109,7 @@ export function ProfileForm() {
   };
 
   if (!mounted) {
-    return <div className="bg-white border-2 border-border rounded-lg p-8 h-96" aria-hidden="true" />;
+    return <div className="bg-white border-2 border-slate-200 rounded-lg p-8 h-96" aria-hidden="true" />;
   }
 
   const errFor = (k: keyof BusinessProfile) => (touched[k] ? errors[k] : undefined);
@@ -119,15 +119,15 @@ export function ProfileForm() {
     <form
       onSubmit={onSubmit}
       noValidate
-      className="bg-white border-2 border-border rounded-lg p-6 sm:p-8 space-y-6"
+      className="bg-white border-2 border-slate-200 rounded-lg p-6 sm:p-8 space-y-6"
     >
       <fieldset>
-        <legend className="text-lg font-display font-bold text-navy mb-3">
+        <legend className="text-lg font-display font-bold text-slate-900 mb-3">
           Address
         </legend>
         <div className="space-y-4">
           <div>
-            <label htmlFor="pfield-street" className="block text-base font-bold text-navy mb-2">
+            <label htmlFor="pfield-street" className="block text-base font-bold text-slate-900 mb-2">
               Street address
             </label>
             <input
@@ -138,14 +138,14 @@ export function ProfileForm() {
               onChange={onChange("street")}
               onBlur={onBlur("street")}
               aria-invalid={Boolean(errFor("street"))}
-              className="w-full min-h-touch px-4 py-3 text-lg bg-white text-navy border-2 border-navy-300 rounded-lg focus:border-blue-700 focus:ring-4 focus:ring-blue-100 placeholder:text-muted"
+              className="w-full min-h-touch px-4 py-3 text-lg bg-white text-slate-900 border-2 border-slate-900-300 rounded-lg focus:border-blue-700 focus:ring-4 focus:ring-blue-100 placeholder:text-slate-600"
               placeholder="123 Main Street"
             />
             {errFor("street") && <p className="mt-2 text-base text-red-700 font-semibold">{errFor("street")}</p>}
           </div>
           <div className="grid sm:grid-cols-3 gap-4">
             <div>
-              <label htmlFor="pfield-province" className="block text-base font-bold text-navy mb-2">
+              <label htmlFor="pfield-province" className="block text-base font-bold text-slate-900 mb-2">
                 Province
               </label>
               <select
@@ -154,7 +154,7 @@ export function ProfileForm() {
                 onChange={onProvinceChange}
                 onBlur={onBlur("province")}
                 aria-invalid={Boolean(errFor("province"))}
-                className="w-full min-h-touch px-4 py-3 text-lg bg-white text-navy border-2 border-navy-300 rounded-lg focus:border-blue-700 focus:ring-4 focus:ring-blue-100"
+                className="w-full min-h-touch px-4 py-3 text-lg bg-white text-slate-900 border-2 border-slate-900-300 rounded-lg focus:border-blue-700 focus:ring-4 focus:ring-blue-100"
               >
                 <option value="">Choose…</option>
                 {PROVINCES.map((p) => (
@@ -166,9 +166,9 @@ export function ProfileForm() {
               {errFor("province") && <p className="mt-2 text-base text-red-700 font-semibold">{errFor("province")}</p>}
             </div>
             <div className="sm:col-span-2">
-              <label htmlFor="pfield-city" className="block text-base font-bold text-navy mb-2">
+              <label htmlFor="pfield-city" className="block text-base font-bold text-slate-900 mb-2">
                 City
-                <span className="ml-2 text-base font-normal text-muted">
+                <span className="ml-2 text-base font-normal text-slate-600">
                   {form.province
                     ? `${citiesFor(form.province as ProvinceCode).length} popular cities in ${
                         PROVINCES.find((p) => p.code === form.province)?.name ?? form.province
@@ -185,7 +185,7 @@ export function ProfileForm() {
                 onChange={onChange("city")}
                 onBlur={onBlur("city")}
                 aria-invalid={Boolean(errFor("city"))}
-                className="w-full min-h-touch px-4 py-3 text-lg bg-white text-navy border-2 border-navy-300 rounded-lg focus:border-blue-700 focus:ring-4 focus:ring-blue-100 placeholder:text-muted"
+                className="w-full min-h-touch px-4 py-3 text-lg bg-white text-slate-900 border-2 border-slate-900-300 rounded-lg focus:border-blue-700 focus:ring-4 focus:ring-blue-100 placeholder:text-slate-600"
                 placeholder={
                   form.province
                     ? "Pick from the list or type your city"
@@ -201,7 +201,7 @@ export function ProfileForm() {
             </div>
           </div>
           <div>
-            <label htmlFor="pfield-postalCode" className="block text-base font-bold text-navy mb-2">
+            <label htmlFor="pfield-postalCode" className="block text-base font-bold text-slate-900 mb-2">
               Postal code
             </label>
             <input
@@ -212,7 +212,7 @@ export function ProfileForm() {
               onChange={onChange("postalCode")}
               onBlur={onBlur("postalCode")}
               aria-invalid={Boolean(errFor("postalCode"))}
-              className="w-full max-w-xs min-h-touch px-4 py-3 text-lg bg-white text-navy border-2 border-navy-300 rounded-lg focus:border-blue-700 focus:ring-4 focus:ring-blue-100 placeholder:text-muted"
+              className="w-full max-w-xs min-h-touch px-4 py-3 text-lg bg-white text-slate-900 border-2 border-slate-900-300 rounded-lg focus:border-blue-700 focus:ring-4 focus:ring-blue-100 placeholder:text-slate-600"
               placeholder="A1A 1A1"
             />
             {errFor("postalCode") && <p className="mt-2 text-base text-red-700 font-semibold">{errFor("postalCode")}</p>}
@@ -221,12 +221,12 @@ export function ProfileForm() {
       </fieldset>
 
       <fieldset>
-        <legend className="text-lg font-display font-bold text-navy mb-3">
+        <legend className="text-lg font-display font-bold text-slate-900 mb-3">
           Category
         </legend>
         <div className="space-y-4">
           <div>
-            <label htmlFor="pfield-categorySlug" className="block text-base font-bold text-navy mb-2">
+            <label htmlFor="pfield-categorySlug" className="block text-base font-bold text-slate-900 mb-2">
               Primary category
             </label>
             <select
@@ -235,7 +235,7 @@ export function ProfileForm() {
               onChange={onChange("categorySlug")}
               onBlur={onBlur("categorySlug")}
               aria-invalid={Boolean(errFor("categorySlug"))}
-              className="w-full min-h-touch px-4 py-3 text-lg bg-white text-navy border-2 border-navy-300 rounded-lg focus:border-blue-700 focus:ring-4 focus:ring-blue-100"
+              className="w-full min-h-touch px-4 py-3 text-lg bg-white text-slate-900 border-2 border-slate-900-300 rounded-lg focus:border-blue-700 focus:ring-4 focus:ring-blue-100"
             >
               <option value="">Choose a category…</option>
               {cats.map((c) => (
@@ -249,14 +249,14 @@ export function ProfileForm() {
 
           {selectedCat && selectedCat.subcategories.length > 0 && (
             <div>
-              <label htmlFor="pfield-subcategorySlug" className="block text-base font-bold text-navy mb-2">
+              <label htmlFor="pfield-subcategorySlug" className="block text-base font-bold text-slate-900 mb-2">
                 Sub-category (optional)
               </label>
               <select
                 id="pfield-subcategorySlug"
                 value={form.subcategorySlug}
                 onChange={onChange("subcategorySlug")}
-                className="w-full min-h-touch px-4 py-3 text-lg bg-white text-navy border-2 border-navy-300 rounded-lg focus:border-blue-700 focus:ring-4 focus:ring-blue-100"
+                className="w-full min-h-touch px-4 py-3 text-lg bg-white text-slate-900 border-2 border-slate-900-300 rounded-lg focus:border-blue-700 focus:ring-4 focus:ring-blue-100"
               >
                 <option value="">None</option>
                 {selectedCat.subcategories.map((s) => (
@@ -269,7 +269,7 @@ export function ProfileForm() {
           )}
 
           <div>
-            <label htmlFor="pfield-serviceArea" className="block text-base font-bold text-navy mb-2">
+            <label htmlFor="pfield-serviceArea" className="block text-base font-bold text-slate-900 mb-2">
               Service area (optional)
             </label>
             <input
@@ -277,10 +277,10 @@ export function ProfileForm() {
               type="text"
               value={form.serviceArea}
               onChange={onChange("serviceArea")}
-              className="w-full min-h-touch px-4 py-3 text-lg bg-white text-navy border-2 border-navy-300 rounded-lg focus:border-blue-700 focus:ring-4 focus:ring-blue-100 placeholder:text-muted"
+              className="w-full min-h-touch px-4 py-3 text-lg bg-white text-slate-900 border-2 border-slate-900-300 rounded-lg focus:border-blue-700 focus:ring-4 focus:ring-blue-100 placeholder:text-slate-600"
               placeholder="e.g. Greater Toronto Area, Ottawa Valley, or All of BC"
             />
-            <p className="mt-2 text-base text-muted">
+            <p className="mt-2 text-base text-slate-600">
               Tell seniors where you travel to. Helps your listing show up in local searches.
             </p>
           </div>
@@ -288,12 +288,12 @@ export function ProfileForm() {
       </fieldset>
 
       <fieldset>
-        <legend className="text-lg font-display font-bold text-navy mb-3">
+        <legend className="text-lg font-display font-bold text-slate-900 mb-3">
           About your business
         </legend>
         <div className="space-y-4">
           <div>
-            <label htmlFor="pfield-website" className="block text-base font-bold text-navy mb-2">
+            <label htmlFor="pfield-website" className="block text-base font-bold text-slate-900 mb-2">
               Website (optional)
             </label>
             <input
@@ -302,12 +302,12 @@ export function ProfileForm() {
               autoComplete="url"
               value={form.website}
               onChange={onChange("website")}
-              className="w-full min-h-touch px-4 py-3 text-lg bg-white text-navy border-2 border-navy-300 rounded-lg focus:border-blue-700 focus:ring-4 focus:ring-blue-100 placeholder:text-muted"
+              className="w-full min-h-touch px-4 py-3 text-lg bg-white text-slate-900 border-2 border-slate-900-300 rounded-lg focus:border-blue-700 focus:ring-4 focus:ring-blue-100 placeholder:text-slate-600"
               placeholder="https://yourbusiness.ca"
             />
           </div>
           <div>
-            <label htmlFor="pfield-description" className="block text-base font-bold text-navy mb-2">
+            <label htmlFor="pfield-description" className="block text-base font-bold text-slate-900 mb-2">
               Description
             </label>
             <textarea
@@ -317,13 +317,13 @@ export function ProfileForm() {
               onChange={onChange("description")}
               onBlur={onBlur("description")}
               aria-invalid={Boolean(errFor("description"))}
-              className="w-full px-4 py-3 text-lg bg-white text-navy border-2 border-navy-300 rounded-lg focus:border-blue-700 focus:ring-4 focus:ring-blue-100 placeholder:text-muted"
+              className="w-full px-4 py-3 text-lg bg-white text-slate-900 border-2 border-slate-900-300 rounded-lg focus:border-blue-700 focus:ring-4 focus:ring-blue-100 placeholder:text-slate-600"
               placeholder="What do you do? Who do you help? What's special about your service? Speak plainly — seniors will read this."
             />
             {errFor("description") ? (
               <p className="mt-2 text-base text-red-700 font-semibold">{errFor("description")}</p>
             ) : (
-              <p className="mt-2 text-base text-muted">
+              <p className="mt-2 text-base text-slate-600">
                 {(form.description ?? "").length} / 20 minimum
               </p>
             )}
@@ -334,7 +334,7 @@ export function ProfileForm() {
       <div className="pt-2 flex flex-col-reverse sm:flex-row gap-3 sm:items-center sm:justify-between">
         <Link
           href="/list-business/"
-          className="inline-flex items-center justify-center gap-2 min-h-touch px-5 py-3 text-base font-semibold text-navy-600 bg-white border-2 border-navy-300 rounded-lg hover:bg-stone-100"
+          className="inline-flex items-center justify-center gap-2 min-h-touch px-5 py-3 text-base font-semibold text-slate-900-600 bg-white border-2 border-slate-900-300 rounded-lg hover:bg-stone-100"
         >
           <ArrowLeft className="w-4 h-4" /> Back
         </Link>

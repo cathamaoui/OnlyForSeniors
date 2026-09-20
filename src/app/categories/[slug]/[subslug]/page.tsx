@@ -51,16 +51,16 @@ export default async function SubcategoryPage({
   });
 
   return (
-    <div className="min-h-screen bg-page">
-      <div className="border-b border-border bg-white">
+    <div className="min-h-screen bg-white">
+      <div className="border-b border-slate-200 bg-white">
         <div className="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
           <Link
             href={`/categories/${slug}`}
-            className="inline-flex items-center gap-2 min-h-touch px-4 py-2 bg-white text-navy border border-border rounded-full font-semibold text-base hover:bg-stone-50 hover:border-stone-900"
+            className="inline-flex items-center gap-2 min-h-touch px-4 py-2 bg-white text-slate-900 border border-slate-200 rounded-full font-semibold text-base hover:bg-stone-50 hover:border-stone-900"
           >
             <ArrowLeft className="w-4 h-4" /> {category.name}
           </Link>
-          <p className="text-base text-muted hidden sm:block">
+          <p className="text-base text-slate-600 hidden sm:block">
             {sorted.length} listing{sorted.length === 1 ? "" : "s"}
           </p>
         </div>
@@ -72,13 +72,13 @@ export default async function SubcategoryPage({
           <div className="flex items-start gap-4">
             <CategoryIcon category={category} size="lg" />
             <div className="min-w-0">
-              <p className="text-base font-semibold text-muted">
+              <p className="text-base font-semibold text-slate-600">
                 {category.name}
               </p>
-              <h1 className="text-3xl sm:text-4xl md:text-5xl font-display font-medium text-navy leading-tight">
+              <h1 className="text-3xl sm:text-4xl md:text-5xl font-display font-medium text-slate-900 leading-tight">
                 {subcategory.name}
               </h1>
-              <p className="mt-2 text-base text-muted sm:hidden">
+              <p className="mt-2 text-base text-slate-600 sm:hidden">
                 {sorted.length} listing{sorted.length === 1 ? "" : "s"}
               </p>
             </div>
@@ -88,14 +88,14 @@ export default async function SubcategoryPage({
 
       <div className="max-w-6xl mx-auto px-4 py-6 space-y-6">
         <div className="flex items-center justify-between flex-wrap gap-2">
-          <p className="text-muted">
+          <p className="text-slate-600">
             <span className="font-bold">{sorted.length}</span> listing{sorted.length === 1 ? "" : "s"} in {subcategory.name}
           </p>
         </div>
 
         {sorted.length === 0 ? (
           <div className="bg-white rounded-2xl shadow-sm p-12 text-center">
-            <p className="text-lg text-navy font-bold">No listings in this sub-category yet.</p>
+            <p className="text-lg text-slate-900 font-bold">No listings in this sub-category yet.</p>
           </div>
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">

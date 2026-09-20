@@ -42,11 +42,11 @@ export function SubcategoryCard({
       {/* Icon — transparent background, black stroke, matching the
           homepage category cards. */}
       <div className="mb-5">
-        <Icon className="w-12 h-12 text-navy" strokeWidth={1.5} aria-hidden="true" />
+        <Icon className="w-12 h-12 text-slate-900" strokeWidth={1.5} aria-hidden="true" />
       </div>
 
       {/* Title */}
-      <h3 className="font-display font-medium text-xl text-navy leading-tight">
+      <h3 className="font-display font-medium text-xl text-slate-900 leading-tight">
         {subcategory.name}
       </h3>
 
@@ -59,7 +59,7 @@ export function SubcategoryCard({
 
       {/* Description — clamped to 3 lines so cards stay scannable on mobile. */}
       {blurb ? (
-        <p className="mt-4 text-base text-muted leading-relaxed line-clamp-3">
+        <p className="mt-4 text-base text-slate-600 leading-relaxed line-clamp-3">
           {blurb}
         </p>
       ) : null}

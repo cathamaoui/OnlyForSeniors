@@ -12,13 +12,13 @@ export default function BusinessLoginPage() {
       <SignupProgress current={4} />
       <div className="max-w-md mx-auto px-4 py-10">
         <div className="mb-6 text-center">
-          <p className="text-base font-semibold text-muted mb-2">
+          <p className="text-base font-semibold text-slate-600 mb-2">
             Business account
           </p>
-          <h1 className="text-3xl sm:text-4xl font-display font-medium text-navy">
+          <h1 className="text-3xl sm:text-4xl font-display font-medium text-slate-900">
             Sign in
           </h1>
-          <p className="mt-3 text-base text-muted">
+          <p className="mt-3 text-base text-slate-600">
             Welcome back. Sign in to manage your listing, billing, and profile.
           </p>
         </div>

@@ -53,7 +53,7 @@ export function MobileMenu() {
         aria-label="Open menu"
         aria-expanded={open}
         aria-controls="mobile-menu"
-        className="md:hidden inline-flex items-center justify-center min-h-touch min-w-touch p-2 text-navy-600 hover:text-navy"
+        className="md:hidden inline-flex items-center justify-center min-h-touch min-w-touch p-2 text-slate-900-600 hover:text-slate-900"
       >
         <Menu className="w-7 h-7" strokeWidth={2} />
       </button>
@@ -74,7 +74,7 @@ export function MobileMenu() {
             aria-label="Main navigation"
             className="fixed top-0 left-0 right-0 z-50 bg-white border-b-2 border-stone-900 shadow-2xl md:hidden max-h-[90vh] overflow-y-auto"
           >
-            <div className="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between border-b border-border">
+            <div className="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between border-b border-slate-200">
               <Link
                 href="/"
                 onClick={close}
@@ -88,7 +88,7 @@ export function MobileMenu() {
                 type="button"
                 onClick={close}
                 aria-label="Close menu"
-                className="inline-flex items-center justify-center min-h-touch min-w-touch p-2 text-navy-600 hover:text-navy"
+                className="inline-flex items-center justify-center min-h-touch min-w-touch p-2 text-slate-900-600 hover:text-slate-900"
               >
                 <X className="w-7 h-7" strokeWidth={2} />
               </button>
@@ -99,7 +99,7 @@ export function MobileMenu() {
                 <Link
                   href="/about/"
                   onClick={close}
-                  className="flex items-center justify-between min-h-touch px-4 py-3 text-lg font-semibold text-navy rounded-lg hover:bg-white"
+                  className="flex items-center justify-between min-h-touch px-4 py-3 text-lg font-semibold text-slate-900 rounded-lg hover:bg-white"
                 >
                   About
                   <ChevronRight className="w-5 h-5 text-stone-500" />
@@ -109,7 +109,7 @@ export function MobileMenu() {
                 <Link
                   href="/categories/news/"
                   onClick={close}
-                  className="flex items-center justify-between min-h-touch px-4 py-3 text-lg font-semibold text-navy rounded-lg hover:bg-white"
+                  className="flex items-center justify-between min-h-touch px-4 py-3 text-lg font-semibold text-slate-900 rounded-lg hover:bg-white"
                 >
                   What&apos;s new
                   <ChevronRight className="w-5 h-5 text-stone-500" />
@@ -119,7 +119,7 @@ export function MobileMenu() {
                 <Link
                   href="/categories/"
                   onClick={close}
-                  className="flex items-center justify-between min-h-touch px-4 py-3 text-lg font-semibold text-navy rounded-lg hover:bg-white"
+                  className="flex items-center justify-between min-h-touch px-4 py-3 text-lg font-semibold text-slate-900 rounded-lg hover:bg-white"
                 >
                   Browse all categories
                   <ChevronRight className="w-5 h-5 text-stone-500" />
@@ -129,7 +129,7 @@ export function MobileMenu() {
                 <Link
                   href="/contact/"
                   onClick={close}
-                  className="flex items-center justify-between min-h-touch px-4 py-3 text-lg font-semibold text-navy rounded-lg hover:bg-white"
+                  className="flex items-center justify-between min-h-touch px-4 py-3 text-lg font-semibold text-slate-900 rounded-lg hover:bg-white"
                 >
                   Contact
                   <ChevronRight className="w-5 h-5 text-stone-500" />
@@ -146,7 +146,7 @@ export function MobileMenu() {
                 <Link
                   href="/for-businesses/"
                   onClick={close}
-                  className="flex items-center justify-between min-h-touch px-4 py-3 text-base font-semibold text-navy-600 rounded-lg hover:bg-white"
+                  className="flex items-center justify-between min-h-touch px-4 py-3 text-base font-semibold text-slate-900-600 rounded-lg hover:bg-white"
                 >
                   Why list with us
                   <ChevronRight className="w-5 h-5 text-stone-400" />
@@ -156,7 +156,7 @@ export function MobileMenu() {
                 <Link
                   href="/list-business/"
                   onClick={close}
-                  className="flex items-center justify-between min-h-touch px-4 py-3 text-base font-semibold text-navy-600 rounded-lg hover:bg-white"
+                  className="flex items-center justify-between min-h-touch px-4 py-3 text-base font-semibold text-slate-900-600 rounded-lg hover:bg-white"
                 >
                   Post a listing
                   <ChevronRight className="w-5 h-5 text-stone-400" />
@@ -166,7 +166,7 @@ export function MobileMenu() {
                 <Link
                   href="/list-business/login/"
                   onClick={close}
-                  className="flex items-center justify-between min-h-touch px-4 py-3 text-base font-semibold text-navy-600 rounded-lg hover:bg-white"
+                  className="flex items-center justify-between min-h-touch px-4 py-3 text-base font-semibold text-slate-900-600 rounded-lg hover:bg-white"
                 >
                   Business sign in
                   <ChevronRight className="w-5 h-5 text-stone-400" />
@@ -174,7 +174,7 @@ export function MobileMenu() {
               </li>
 
               {/* Text size inline on mobile (saves a tap) */}
-              <li className="pt-3 border-t border-border mt-2">
+              <li className="pt-3 border-t border-slate-200 mt-2">
                 <p className="px-4 text-xs uppercase tracking-wider font-bold text-stone-500 mb-1">
                   Display
                 </p>

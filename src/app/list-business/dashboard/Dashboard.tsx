@@ -80,7 +80,7 @@ export function Dashboard() {
   }, [router]);
 
   if (!mounted || !data) {
-    return <div className="bg-white border-2 border-border rounded-lg p-8 h-96" aria-hidden="true" />;
+    return <div className="bg-white border-2 border-slate-200 rounded-lg p-8 h-96" aria-hidden="true" />;
   }
 
   const acct = data.account ?? {};
@@ -161,7 +161,7 @@ export function Dashboard() {
         );
       case "draft":
         return (
-          <span className="inline-flex items-center gap-1 text-base font-semibold text-navy bg-stone-100 border-2 border-stone-600 rounded-full px-3 py-0.5">
+          <span className="inline-flex items-center gap-1 text-base font-semibold text-slate-900 bg-stone-100 border-2 border-stone-600 rounded-full px-3 py-0.5">
             Draft
           </span>
         );
@@ -171,15 +171,15 @@ export function Dashboard() {
   return (
     <div className="space-y-6">
       {/* Welcome strip */}
-      <div className="bg-white border-2 border-navy rounded-lg p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+      <div className="bg-white border-2 border-slate-900 rounded-lg p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
           <p className="text-base font-semibold text-blue-700 mb-1">
             Welcome back
           </p>
-          <h1 className="text-2xl sm:text-3xl font-display font-medium text-navy">
+          <h1 className="text-2xl sm:text-3xl font-display font-medium text-slate-900">
             {acct.businessName || "Your business"}
           </h1>
-          <p className="text-base text-muted mt-1">
+          <p className="text-base text-slate-600 mt-1">
             {acct.contactName && (
               <>
                 Hi <strong>{acct.contactName}</strong> ·{" "}
@@ -198,7 +198,7 @@ export function Dashboard() {
           <button
             type="button"
             onClick={onLogout}
-            className="inline-flex items-center justify-center gap-2 min-h-touch px-4 py-2 text-base font-semibold text-navy-600 bg-white border-2 border-navy-300 rounded-lg hover:bg-stone-100 w-full sm:w-auto"
+            className="inline-flex items-center justify-center gap-2 min-h-touch px-4 py-2 text-base font-semibold text-slate-900-600 bg-white border-2 border-slate-900-300 rounded-lg hover:bg-stone-100 w-full sm:w-auto"
           >
             <LogOut className="w-4 h-4" /> Sign out
           </button>
@@ -207,9 +207,9 @@ export function Dashboard() {
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Business profile card */}
-        <section className="lg:col-span-2 bg-white border-2 border-border rounded-lg p-6">
+        <section className="lg:col-span-2 bg-white border-2 border-slate-200 rounded-lg p-6">
           <div className="flex items-center justify-between mb-4">
-            <h2 className="text-xl font-display font-medium text-navy flex items-center gap-2">
+            <h2 className="text-xl font-display font-medium text-slate-900 flex items-center gap-2">
               <Building2 className="w-5 h-5" /> Business profile
             </h2>
             <Link
@@ -221,30 +221,30 @@ export function Dashboard() {
           </div>
           <dl className="grid sm:grid-cols-2 gap-x-6 gap-y-4 text-base">
             <div>
-              <dt className="font-bold text-muted">Business name</dt>
-              <dd className="text-navy">{acct.businessName || "—"}</dd>
+              <dt className="font-bold text-slate-600">Business name</dt>
+              <dd className="text-slate-900">{acct.businessName || "—"}</dd>
             </div>
             <div>
-              <dt className="font-bold text-muted">Contact</dt>
-              <dd className="text-navy">{acct.contactName || "—"}</dd>
+              <dt className="font-bold text-slate-600">Contact</dt>
+              <dd className="text-slate-900">{acct.contactName || "—"}</dd>
             </div>
             <div>
-              <dt className="font-bold text-muted">Email</dt>
-              <dd className="text-navy flex items-center gap-1">
-                <Mail className="w-4 h-4 text-muted" />
+              <dt className="font-bold text-slate-600">Email</dt>
+              <dd className="text-slate-900 flex items-center gap-1">
+                <Mail className="w-4 h-4 text-slate-600" />
                 {acct.email || "—"}
               </dd>
             </div>
             <div>
-              <dt className="font-bold text-muted">Phone</dt>
-              <dd className="text-navy flex items-center gap-1">
-                <Phone className="w-4 h-4 text-muted" />
+              <dt className="font-bold text-slate-600">Phone</dt>
+              <dd className="text-slate-900 flex items-center gap-1">
+                <Phone className="w-4 h-4 text-slate-600" />
                 {acct.phone || "—"}
               </dd>
             </div>
-            <div className="sm:col-span-2 border-t border-border pt-4">
-              <dt className="font-bold text-muted">Address</dt>
-              <dd className="text-navy">
+            <div className="sm:col-span-2 border-t border-slate-200 pt-4">
+              <dt className="font-bold text-slate-600">Address</dt>
+              <dd className="text-slate-900">
                 {prof.street || "—"}
                 {prof.city && (
                   <>
@@ -256,8 +256,8 @@ export function Dashboard() {
               </dd>
             </div>
             <div>
-              <dt className="font-bold text-muted">Category</dt>
-              <dd className="text-navy flex items-center gap-2">
+              <dt className="font-bold text-slate-600">Category</dt>
+              <dd className="text-slate-900 flex items-center gap-2">
                 {category ? (
                   <>
                     <CategoryIcon category={category} size="sm" />
@@ -266,17 +266,17 @@ export function Dashboard() {
                 ) : (
                   "—"
                 )}
-                {sub && <span className="text-muted ml-1">· {sub.name}</span>}
+                {sub && <span className="text-slate-600 ml-1">· {sub.name}</span>}
               </dd>
             </div>
             <div>
-              <dt className="font-bold text-muted">Service area</dt>
-              <dd className="text-navy">{prof.serviceArea || "—"}</dd>
+              <dt className="font-bold text-slate-600">Service area</dt>
+              <dd className="text-slate-900">{prof.serviceArea || "—"}</dd>
             </div>
             {prof.website && (
               <div className="sm:col-span-2">
-                <dt className="font-bold text-muted">Website</dt>
-                <dd className="text-navy">
+                <dt className="font-bold text-slate-600">Website</dt>
+                <dd className="text-slate-900">
                   <a
                     href={prof.website}
                     target="_blank"
@@ -290,8 +290,8 @@ export function Dashboard() {
             )}
             {prof.description && (
               <div className="sm:col-span-2">
-                <dt className="font-bold text-muted">Description</dt>
-                <dd className="text-navy whitespace-pre-line">
+                <dt className="font-bold text-slate-600">Description</dt>
+                <dd className="text-slate-900 whitespace-pre-line">
                   {prof.description}
                 </dd>
               </div>
@@ -302,7 +302,7 @@ export function Dashboard() {
         {/* Expiring add-ons (only date-bounded ones) */}
         {purchases.length > 0 && (
           <aside className="bg-white border-2 border-blue-700 rounded-lg p-6 h-fit">
-            <h2 className="text-xl font-display font-medium text-navy flex items-center gap-2 mb-4">
+            <h2 className="text-xl font-display font-medium text-slate-900 flex items-center gap-2 mb-4">
               <Clock className="w-5 h-5 text-blue-700" /> Time-limited add-ons
             </h2>
             <ul className="space-y-3 text-base">
@@ -326,22 +326,22 @@ export function Dashboard() {
                 return (
                   <li
                     key={p.id}
-                    className="rounded-lg border-2 border-border p-3"
+                    className="rounded-lg border-2 border-slate-200 p-3"
                   >
                     <div className="flex items-center justify-between gap-2">
-                      <p className="font-bold text-navy">{a.title}</p>
+                      <p className="font-bold text-slate-900">{a.title}</p>
                       <span
                         className={`text-base font-semibold border-2 rounded-full px-2 py-0.5 ${badgeClass}`}
                       >
                         {badge.label}
                       </span>
                     </div>
-                    <p className="text-muted mt-1">
+                    <p className="text-slate-600 mt-1">
                       {a.interval === "per-event"
                         ? `Listed on ${formatDateShort(p.startDate)}`
                         : `Live ${formatDateShort(p.startDate)} – ${formatDateShort(p.endDate)}`}
                     </p>
-                    <p className="text-muted">
+                    <p className="text-slate-600">
                       {a.interval === "per-event" ? (
                         <>Reminder email sent the day before the event.</>
                       ) : (
@@ -358,7 +358,7 @@ export function Dashboard() {
                       >
                         {a.interval === "per-event" ? "Re-list" : "Renew"} · {a.interval === "weekly" ? "+1 week" : a.interval === "monthly" ? "+1 month" : "+1 day"}
                       </button>
-                      <span className="text-base text-muted">
+                      <span className="text-base text-slate-600">
                         {formatCAD(a.price)} {a.interval === "weekly" ? "/week" : a.interval === "monthly" ? "/month" : "/event"}
                       </span>
                     </div>
@@ -370,45 +370,45 @@ export function Dashboard() {
         )}
 
         {/* Subscription card */}
-        <aside className="bg-white border-2 border-border rounded-lg p-6 h-fit">
-          <h2 className="text-xl font-display font-medium text-navy flex items-center gap-2 mb-4">
+        <aside className="bg-white border-2 border-slate-200 rounded-lg p-6 h-fit">
+          <h2 className="text-xl font-display font-medium text-slate-900 flex items-center gap-2 mb-4">
             <CreditCard className="w-5 h-5" /> Subscription
           </h2>
           <div className="space-y-3 text-base">
             <div className="flex items-center gap-2">
               <BadgeCheck className="w-5 h-5 text-blue-700" />
-              <span className="font-bold text-navy">Active</span>
+              <span className="font-bold text-slate-900">Active</span>
             </div>
             <div>
-              <p className="text-muted">Plan</p>
-              <p className="text-navy font-semibold">
+              <p className="text-slate-600">Plan</p>
+              <p className="text-slate-900 font-semibold">
                 Business listing — monthly
               </p>
             </div>
             <div>
-              <p className="text-muted">Next charge</p>
-              <p className="text-navy font-semibold">{fmtDate(nextCharge())}</p>
+              <p className="text-slate-600">Next charge</p>
+              <p className="text-slate-900 font-semibold">{fmtDate(nextCharge())}</p>
             </div>
             <div>
-              <p className="text-muted">Next charge amount</p>
-              <p className="text-navy font-bold text-lg">
+              <p className="text-slate-600">Next charge amount</p>
+              <p className="text-slate-900 font-bold text-lg">
                 {formatCAD(tax.total)}{" "}
-                <span className="text-base font-normal text-muted">
+                <span className="text-base font-normal text-slate-600">
                   (incl. {province?.label ?? "tax"})
                 </span>
               </p>
             </div>
             <div>
-              <p className="text-muted">Card on file</p>
-              <p className="text-navy font-semibold">
+              <p className="text-slate-600">Card on file</p>
+              <p className="text-slate-900 font-semibold">
                 •••• {co.cardLast4 || "••••"}{" "}
-                <span className="text-muted font-normal">
+                <span className="text-slate-600 font-normal">
                   exp {co.cardExp || "—"}
                 </span>
               </p>
             </div>
           </div>
-          <div className="mt-5 pt-5 border-t border-border flex flex-col gap-2">
+          <div className="mt-5 pt-5 border-t border-slate-200 flex flex-col gap-2">
             <Link
               href="/list-business/invoice/"
               className="text-base font-semibold text-blue-700 hover:text-blue-800"
@@ -436,9 +436,9 @@ export function Dashboard() {
       {boostCards && <BoostCenter cards={boostCards} listings={userListings} />}
 
       {/* Listings section */}
-      <section className="bg-white border-2 border-border rounded-lg p-6 sm:p-8">
+      <section className="bg-white border-2 border-slate-200 rounded-lg p-6 sm:p-8">
         <div className="flex items-center justify-between mb-4">
-          <h2 className="text-xl font-display font-medium text-navy">
+          <h2 className="text-xl font-display font-medium text-slate-900">
             Your listings
           </h2>
           <Link
@@ -450,9 +450,9 @@ export function Dashboard() {
         </div>
 
         {userListings.length === 0 ? (
-          <div className="bg-stone-50 border-2 border-dashed border-navy-300 rounded-lg p-8 text-center">
-            <p className="text-lg font-bold text-navy">No listings yet</p>
-            <p className="text-base text-muted mt-2 max-w-md mx-auto">
+          <div className="bg-stone-50 border-2 border-dashed border-slate-900-300 rounded-lg p-8 text-center">
+            <p className="text-lg font-bold text-slate-900">No listings yet</p>
+            <p className="text-base text-slate-600 mt-2 max-w-md mx-auto">
               Create your first service, event, or product listing. Each listing
               goes live within 24 hours after our team verifies the contact info.
             </p>
@@ -470,21 +470,21 @@ export function Dashboard() {
               return (
                 <li
                   key={l.id}
-                  className="flex flex-col sm:flex-row sm:items-center gap-4 p-4 bg-stone-50 border-2 border-border rounded-lg"
+                  className="flex flex-col sm:flex-row sm:items-center gap-4 p-4 bg-stone-50 border-2 border-slate-200 rounded-lg"
                 >
                   <div className="flex-1 min-w-0">
                     <div className="flex flex-wrap items-center gap-2">
-                      <h3 className="text-lg font-bold text-navy truncate">
+                      <h3 className="text-lg font-bold text-slate-900 truncate">
                         {l.name}
                       </h3>
                       {statusBadge(l.status)}
                     </div>
                     {l.tagline && (
-                      <p className="text-base text-muted mt-1 line-clamp-2">
+                      <p className="text-base text-slate-600 mt-1 line-clamp-2">
                         {l.tagline}
                       </p>
                     )}
-                    <p className="text-base text-muted mt-1 flex flex-wrap items-center gap-2">
+                    <p className="text-base text-slate-600 mt-1 flex flex-wrap items-center gap-2">
                       {cat ? (
                         <>
                           <CategoryIcon category={cat} size="sm" />
@@ -526,17 +526,17 @@ export function Dashboard() {
       </section>
 
       {/* Account settings row */}
-      <section className="bg-white border-2 border-border rounded-lg p-6">
-        <h2 className="text-lg font-display font-medium text-navy mb-3 flex items-center gap-2">
+      <section className="bg-white border-2 border-slate-200 rounded-lg p-6">
+        <h2 className="text-lg font-display font-medium text-slate-900 mb-3 flex items-center gap-2">
           <Settings className="w-5 h-5" /> Account
         </h2>
         <div className="flex flex-col sm:flex-row gap-3 sm:items-center sm:justify-between">
-          <p className="text-base text-muted">
+          <p className="text-base text-slate-600">
             Need to change your contact info, password, or notification settings?
           </p>
           <Link
             href="/list-business/dashboard/settings/"
-            className="inline-flex items-center justify-center gap-2 min-h-touch px-5 py-3 text-base font-semibold text-navy-600 bg-white border-2 border-navy-300 rounded-lg hover:bg-stone-100"
+            className="inline-flex items-center justify-center gap-2 min-h-touch px-5 py-3 text-base font-semibold text-slate-900-600 bg-white border-2 border-slate-900-300 rounded-lg hover:bg-stone-100"
           >
             Manage account
           </Link>

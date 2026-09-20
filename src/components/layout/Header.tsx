@@ -23,7 +23,7 @@ export function Header() {
         </div>
       </div>
       {/* Main nav row */}
-      <div className="bg-white border-b border-border">
+      <div className="bg-white border-b border-slate-200">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between gap-6">
           {/* Brand block: wordmark only, no tagline */}
           <Link
@@ -31,7 +31,7 @@ export function Header() {
             aria-label="Only For Seniors — home"
             className="block min-h-touch flex items-center flex-shrink-0"
           >
-            <span className="block font-display font-bold text-xl sm:text-2xl text-navy leading-tight">
+            <span className="block font-display font-bold text-xl sm:text-2xl text-slate-900 leading-tight">
               Only For Seniors
             </span>
           </Link>
@@ -40,34 +40,34 @@ export function Header() {
           <nav className="hidden md:inline-flex items-center gap-5 lg:gap-7">
             <Link
               href="/about/"
-              className="text-base font-semibold text-navy-600 hover:text-navy hover:underline underline-offset-4 decoration-2"
+              className="text-base font-semibold text-slate-900-600 hover:text-slate-900 hover:underline underline-offset-4 decoration-2"
             >
               About
             </Link>
-            <span aria-hidden="true" className="text-navy-300">·</span>
+            <span aria-hidden="true" className="text-slate-900-300">·</span>
             <Link
               href="/categories/news/"
-              className="text-base font-semibold text-navy-600 hover:text-navy hover:underline underline-offset-4 decoration-2"
+              className="text-base font-semibold text-slate-900-600 hover:text-slate-900 hover:underline underline-offset-4 decoration-2"
             >
               Events
             </Link>
-            <span aria-hidden="true" className="text-navy-300">·</span>
+            <span aria-hidden="true" className="text-slate-900-300">·</span>
             <Link
               href="/categories/"
-              className="text-base font-semibold text-navy-600 hover:text-navy hover:underline underline-offset-4 decoration-2"
+              className="text-base font-semibold text-slate-900-600 hover:text-slate-900 hover:underline underline-offset-4 decoration-2"
             >
               Browse
             </Link>
-            <span aria-hidden="true" className="text-navy-300">·</span>
+            <span aria-hidden="true" className="text-slate-900-300">·</span>
             <BusinessesMenu />
-            <span aria-hidden="true" className="text-navy-300">·</span>
+            <span aria-hidden="true" className="text-slate-900-300">·</span>
             <Link
               href="/contact/"
-              className="text-base font-semibold text-navy-600 hover:text-navy hover:underline underline-offset-4 decoration-2"
+              className="text-base font-semibold text-slate-900-600 hover:text-slate-900 hover:underline underline-offset-4 decoration-2"
             >
               Contact
             </Link>
-            <span aria-hidden="true" className="text-navy-300">·</span>
+            <span aria-hidden="true" className="text-slate-900-300">·</span>
             <FontResizer />
           </nav>
 

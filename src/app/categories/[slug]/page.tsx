@@ -55,18 +55,18 @@ export default async function CategoryPage({
     const upcoming = getUpcomingEvents();
     const boosted = getBoostedEvents();
     return (
-      <div className="min-h-screen bg-page">
+      <div className="min-h-screen bg-white">
         <div className="bg-white">
           <div className="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between gap-3 flex-wrap">
             <Link
               href="/categories/"
-              className="inline-flex items-center gap-2 min-h-touch text-base font-semibold text-navy-600 hover:text-navy hover:underline"
+              className="inline-flex items-center gap-2 min-h-touch text-base font-semibold text-slate-900-600 hover:text-slate-900 hover:underline"
             >
               <ArrowLeft className="w-4 h-4" /> All Categories
             </Link>
             <Link
               href="/for-businesses/"
-              className="inline-flex items-center gap-2 min-h-touch text-base font-semibold text-navy hover:underline no-print"
+              className="inline-flex items-center gap-2 min-h-touch text-base font-semibold text-slate-900 hover:underline no-print"
             >
               <Sparkles className="w-4 h-4 text-amber-500" /> Boost your event
               <ArrowUpRight className="w-4 h-4" />
@@ -78,12 +78,12 @@ export default async function CategoryPage({
         <div className="bg-white">
           <div className="max-w-6xl mx-auto px-4 pt-8 pb-6 sm:pt-10 sm:pb-8">
             <div className="flex items-start gap-4">
-              <CalendarDays className="w-14 h-14 text-navy flex-shrink-0" strokeWidth={1.5} />
+              <CalendarDays className="w-14 h-14 text-slate-900 flex-shrink-0" strokeWidth={1.5} />
               <div className="min-w-0">
-                <h1 className="text-3xl sm:text-4xl md:text-5xl font-display font-medium text-navy leading-tight">
+                <h1 className="text-3xl sm:text-4xl md:text-5xl font-display font-medium text-slate-900 leading-tight">
                   Calendar of Events
                 </h1>
-                <p className="mt-2 text-base sm:text-lg text-muted max-w-2xl">
+                <p className="mt-2 text-base sm:text-lg text-slate-600 max-w-2xl">
                   Free workshops, support groups, clinics, and meetups for Canadian seniors.
                   Click any day to see what&apos;s on, or browse the upcoming list below.
                 </p>
@@ -100,7 +100,7 @@ export default async function CategoryPage({
             <section className="no-print">
               <div className="flex items-center gap-2 mb-5">
                 <Sparkles className="w-5 h-5 text-amber-500" strokeWidth={2} />
-                <h2 className="text-2xl font-display font-medium text-navy">
+                <h2 className="text-2xl font-display font-medium text-slate-900">
                   Featured this month
                 </h2>
               </div>
@@ -114,7 +114,7 @@ export default async function CategoryPage({
 
           {/* Calendar grid */}
           <section className="no-print">
-            <h2 className="text-2xl font-display font-medium text-navy mb-4">
+            <h2 className="text-2xl font-display font-medium text-slate-900 mb-4">
               Browse the calendar
             </h2>
             <CalendarGrid events={allEvents} />
@@ -123,13 +123,13 @@ export default async function CategoryPage({
           {/* All upcoming events, chronological list. Screen-only;
               the printed list already shows every event for the month. */}
           <section className="no-print">
-            <h2 className="text-2xl font-display font-medium text-navy mb-5">
+            <h2 className="text-2xl font-display font-medium text-slate-900 mb-5">
               All upcoming events
             </h2>
             {upcoming.length === 0 ? (
               <div className="bg-white rounded-2xl p-10 text-center shadow-sm">
-                <p className="text-lg text-navy font-bold">No events scheduled.</p>
-                <p className="text-base text-muted mt-2">
+                <p className="text-lg text-slate-900 font-bold">No events scheduled.</p>
+                <p className="text-base text-slate-600 mt-2">
                   Check back soon — new events are added every week.
                 </p>
               </div>
@@ -159,17 +159,17 @@ export default async function CategoryPage({
     subs.find((s) => s.subcategory.slug === subSlug)?.count ?? 0;
 
   return (
-    <div className="min-h-screen bg-page">
+    <div className="min-h-screen bg-white">
       {/* Top bar */}
       <div className="bg-white">
         <div className="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
           <Link
             href="/categories/"
-            className="inline-flex items-center gap-2 min-h-touch text-base font-semibold text-navy-600 hover:text-navy hover:underline"
+            className="inline-flex items-center gap-2 min-h-touch text-base font-semibold text-slate-900-600 hover:text-slate-900 hover:underline"
           >
             <ArrowLeft className="w-4 h-4" /> All Categories
           </Link>
-          <p className="text-base text-muted hidden sm:block">
+          <p className="text-base text-slate-600 hidden sm:block">
             {sorted.length} listing{sorted.length === 1 ? "" : "s"}
           </p>
         </div>
@@ -181,15 +181,15 @@ export default async function CategoryPage({
           <div className="flex items-start gap-4">
             <CategoryIcon category={cat} size="lg" />
             <div className="min-w-0">
-              <h1 className="text-3xl sm:text-4xl md:text-5xl font-display font-medium text-navy leading-tight">
+              <h1 className="text-3xl sm:text-4xl md:text-5xl font-display font-medium text-slate-900 leading-tight">
                 {cat.name}
               </h1>
               {cat.description && (
-                <p className="mt-2 text-base sm:text-lg text-muted max-w-2xl">
+                <p className="mt-2 text-base sm:text-lg text-slate-600 max-w-2xl">
                   {cat.description}
                 </p>
               )}
-              <p className="mt-2 text-base text-muted sm:hidden">
+              <p className="mt-2 text-base text-slate-600 sm:hidden">
                 {sorted.length} listing{sorted.length === 1 ? "" : "s"}
               </p>
             </div>
@@ -202,9 +202,9 @@ export default async function CategoryPage({
             get a consistent pattern across the site. */}
         {cat.subcategories.length > 0 && (
           <section>
-            <h2 className="text-2xl sm:text-3xl font-display font-medium text-navy mb-4 sm:mb-6">
+            <h2 className="text-2xl sm:text-3xl font-display font-medium text-slate-900 mb-4 sm:mb-6">
               Browse{" "}
-              <span className="italic font-display font-medium text-navy">
+              <span className="italic font-display font-medium text-slate-900">
                 {cat.name.toLowerCase()}.
               </span>
             </h2>
@@ -228,8 +228,8 @@ export default async function CategoryPage({
         {/* Listings grid */}
         {sorted.length === 0 ? (
           <div className="bg-white rounded-2xl p-12 text-center shadow-sm">
-            <p className="text-lg text-navy font-bold">No listings in this category yet.</p>
-            <p className="text-base text-muted mt-2">Be the first to add one!</p>
+            <p className="text-lg text-slate-900 font-bold">No listings in this category yet.</p>
+            <p className="text-base text-slate-600 mt-2">Be the first to add one!</p>
           </div>
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">

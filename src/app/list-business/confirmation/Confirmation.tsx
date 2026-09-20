@@ -82,7 +82,7 @@ export function Confirmation() {
   );
 
   if (!mounted || !data) {
-    return <div className="bg-white border-2 border-border rounded-lg p-8 h-96" aria-hidden="true" />;
+    return <div className="bg-white border-2 border-slate-200 rounded-lg p-8 h-96" aria-hidden="true" />;
   }
 
   const acct = data.account ?? {};
@@ -93,14 +93,14 @@ export function Confirmation() {
   return (
     <div className="space-y-6">
       {/* Success card */}
-      <div className="bg-white border-2 border-navy rounded-lg p-6 sm:p-8 text-center">
+      <div className="bg-white border-2 border-slate-900 rounded-lg p-6 sm:p-8 text-center">
         <div className="inline-flex w-14 h-14 items-center justify-center rounded-full bg-blue-100 mb-4">
           <CheckCircle2 className="w-9 h-9 text-blue-700" />
         </div>
-        <h1 className="text-3xl sm:text-4xl font-display font-medium text-navy">
+        <h1 className="text-3xl sm:text-4xl font-display font-medium text-slate-900">
           You&apos;re in.
         </h1>
-        <p className="mt-3 text-lg text-muted max-w-xl mx-auto">
+        <p className="mt-3 text-lg text-slate-600 max-w-xl mx-auto">
           Welcome to Only For Seniors, {acct.contactName?.split(" ")[0] ?? "friend"}.
           Your subscription is active. We&apos;ll email your invoice and login
           details to <strong>{acct.email}</strong> within a few minutes.
@@ -115,7 +115,7 @@ export function Confirmation() {
           <button
             type="button"
             onClick={() => window.print()}
-            className="inline-flex items-center justify-center gap-2 min-h-touch px-6 py-3 text-lg font-bold text-navy-600 bg-white border-2 border-navy-300 rounded-lg hover:bg-stone-100"
+            className="inline-flex items-center justify-center gap-2 min-h-touch px-6 py-3 text-lg font-bold text-slate-900-600 bg-white border-2 border-slate-900-300 rounded-lg hover:bg-stone-100"
           >
             <Printer className="w-5 h-5" /> Print invoice
           </button>
@@ -123,38 +123,38 @@ export function Confirmation() {
       </div>
 
       {/* Invoice */}
-      <article className="bg-white border-2 border-border rounded-lg p-6 sm:p-8 print:border-navy">
-        <header className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 pb-6 border-b-2 border-border">
+      <article className="bg-white border-2 border-slate-200 rounded-lg p-6 sm:p-8 print:border-slate-900">
+        <header className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 pb-6 border-b-2 border-slate-200">
           <div>
             <div className="flex items-center gap-2">
-              <div className="w-9 h-9 bg-navy text-white border border-navy rounded-lg flex items-center justify-center font-display font-black text-base">
+              <div className="w-9 h-9 bg-navy text-white border border-slate-900 rounded-lg flex items-center justify-center font-display font-black text-base">
                 OFS
               </div>
-              <p className="font-display font-bold text-lg text-navy">
+              <p className="font-display font-bold text-lg text-slate-900">
                 Only For Seniors
               </p>
             </div>
-            <p className="text-base text-muted mt-1">
+            <p className="text-base text-slate-600 mt-1">
               hello@onlyforseniors.ca
             </p>
-            <p className="text-base text-muted">onlyforseniors.ca</p>
+            <p className="text-base text-slate-600">onlyforseniors.ca</p>
           </div>
           <div className="text-left sm:text-right">
-            <p className="text-base font-bold text-navy">Invoice</p>
-            <p className="text-base text-muted">No. {inv}</p>
-            <p className="text-base text-muted">{today()}</p>
+            <p className="text-base font-bold text-slate-900">Invoice</p>
+            <p className="text-base text-slate-600">No. {inv}</p>
+            <p className="text-base text-slate-600">{today()}</p>
           </div>
         </header>
 
         <section className="grid sm:grid-cols-2 gap-6 mt-6">
           <div>
-            <p className="text-sm font-bold text-muted mb-1">Bill to</p>
-            <p className="text-base font-semibold text-navy">
+            <p className="text-sm font-bold text-slate-600 mb-1">Bill to</p>
+            <p className="text-base font-semibold text-slate-900">
               {acct.businessName}
             </p>
-            <p className="text-base text-navy-600">{acct.contactName}</p>
-            <p className="text-base text-navy-600">{co.billingStreet ?? prof.street}</p>
-            <p className="text-base text-navy-600">
+            <p className="text-base text-slate-900-600">{acct.contactName}</p>
+            <p className="text-base text-slate-900-600">{co.billingStreet ?? prof.street}</p>
+            <p className="text-base text-slate-900-600">
               {co.billingCity ?? prof.city}
               {(co.billingProvince ?? prof.province) && (
                 <>
@@ -163,16 +163,16 @@ export function Confirmation() {
               )}{" "}
               {co.billingPostal ?? prof.postalCode}
             </p>
-            <p className="text-base text-navy-600 mt-1">{acct.email}</p>
-            <p className="text-base text-navy-600">{acct.phone}</p>
+            <p className="text-base text-slate-900-600 mt-1">{acct.email}</p>
+            <p className="text-base text-slate-900-600">{acct.phone}</p>
           </div>
           <div>
-            <p className="text-sm font-bold text-muted mb-1">Subscription</p>
-            <p className="text-base font-semibold text-navy">
+            <p className="text-sm font-bold text-slate-600 mb-1">Subscription</p>
+            <p className="text-base font-semibold text-slate-900">
               Only For Seniors — Business Listing
             </p>
-            <p className="text-base text-navy-600">Monthly · renews automatically</p>
-            <p className="text-base text-navy-600 flex items-center gap-2">
+            <p className="text-base text-slate-900-600">Monthly · renews automatically</p>
+            <p className="text-base text-slate-900-600 flex items-center gap-2">
               <span className="font-bold">Category:</span>
               {category ? (
                 <>
@@ -184,16 +184,16 @@ export function Confirmation() {
               )}
             </p>
             {sub && (
-              <p className="text-base text-navy-600">Sub-category: {sub.name}</p>
+              <p className="text-base text-slate-900-600">Sub-category: {sub.name}</p>
             )}
-            <p className="text-base text-navy-600">Service area: {prof.serviceArea || "—"}</p>
+            <p className="text-base text-slate-900-600">Service area: {prof.serviceArea || "—"}</p>
           </div>
         </section>
 
         <section className="mt-6">
           <table className="w-full text-base">
             <thead>
-              <tr className="border-b-2 border-border text-muted">
+              <tr className="border-b-2 border-slate-200 text-slate-600">
                 <th className="text-left py-2 font-bold">Description</th>
                 <th className="text-right py-2 font-bold w-24">Qty</th>
                 <th className="text-right py-2 font-bold w-32">Unit</th>
@@ -201,23 +201,23 @@ export function Confirmation() {
               </tr>
             </thead>
             <tbody>
-              <tr className="border-b border-border">
-                <td className="py-3 text-navy">
+              <tr className="border-b border-slate-200">
+                <td className="py-3 text-slate-900">
                   Monthly business listing subscription
                 </td>
-                <td className="py-3 text-right text-navy-600">1</td>
-                <td className="py-3 text-right text-navy-600">{formatCAD(PLAN_BASE_CAD)}</td>
-                <td className="py-3 text-right text-navy-600">{formatCAD(PLAN_BASE_CAD)}</td>
+                <td className="py-3 text-right text-slate-900-600">1</td>
+                <td className="py-3 text-right text-slate-900-600">{formatCAD(PLAN_BASE_CAD)}</td>
+                <td className="py-3 text-right text-slate-900-600">{formatCAD(PLAN_BASE_CAD)}</td>
               </tr>
               {purchases.map((purchase) => {
                 const a = getAddon(purchase.id);
                 if (!a) return null;
                 return (
-                  <tr key={purchase.id} className="border-b border-border">
-                    <td className="py-3 text-navy">
+                  <tr key={purchase.id} className="border-b border-slate-200">
+                    <td className="py-3 text-slate-900">
                       {a.title}
                       {purchase.startDate && (
-                        <span className="block text-base text-muted">
+                        <span className="block text-base text-slate-600">
                           {a.interval === "per-event" ? "Date: " : "Live: "}
                           {formatDateShort(purchase.startDate)}
                           {purchase.startDate !== purchase.endDate && (
@@ -226,32 +226,32 @@ export function Confirmation() {
                         </span>
                       )}
                     </td>
-                    <td className="py-3 text-right text-navy-600">1</td>
-                    <td className="py-3 text-right text-navy-600">{formatCAD(a.price)}</td>
-                    <td className="py-3 text-right text-navy-600">{formatCAD(a.price)}</td>
+                    <td className="py-3 text-right text-slate-900-600">1</td>
+                    <td className="py-3 text-right text-slate-900-600">{formatCAD(a.price)}</td>
+                    <td className="py-3 text-right text-slate-900-600">{formatCAD(a.price)}</td>
                   </tr>
                 );
               })}
             </tbody>
             <tfoot>
               <tr>
-                <td colSpan={3} className="text-right py-2 text-muted">
+                <td colSpan={3} className="text-right py-2 text-slate-600">
                   Subtotal
                 </td>
-                <td className="text-right py-2 text-navy-600">{formatCAD(tax.subtotal)}</td>
+                <td className="text-right py-2 text-slate-900-600">{formatCAD(tax.subtotal)}</td>
               </tr>
               <tr>
-                <td colSpan={3} className="text-right py-2 text-muted">
+                <td colSpan={3} className="text-right py-2 text-slate-600">
                   {provinceForInvoice?.label ?? "Tax"} (
                   {(tax.rate * 100).toFixed(tax.rate % 1 ? 3 : 0).replace(/\.?0+$/, "")}%)
                 </td>
-                <td className="text-right py-2 text-navy-600">{formatCAD(tax.tax)}</td>
+                <td className="text-right py-2 text-slate-900-600">{formatCAD(tax.tax)}</td>
               </tr>
-              <tr className="border-t-2 border-border">
-                <td colSpan={3} className="text-right py-3 text-lg font-bold text-navy">
+              <tr className="border-t-2 border-slate-200">
+                <td colSpan={3} className="text-right py-3 text-lg font-bold text-slate-900">
                   Total paid (CAD)
                 </td>
-                <td className="text-right py-3 text-lg font-bold text-navy">
+                <td className="text-right py-3 text-lg font-bold text-slate-900">
                   {formatCAD(tax.total)}
                 </td>
               </tr>
@@ -259,18 +259,18 @@ export function Confirmation() {
           </table>
         </section>
 
-        <section className="mt-6 text-base text-muted">
+        <section className="mt-6 text-base text-slate-600">
           <p>
-            <span className="font-semibold text-navy">Payment method:</span> Card
+            <span className="font-semibold text-slate-900">Payment method:</span> Card
             ending in <strong>{co.cardLast4 || "••••"}</strong> ·{" "}
             Expires {co.cardExp || "—"}
           </p>
           <p className="mt-1">
-            <span className="font-semibold text-navy">Tax breakdown:</span>{" "}
+            <span className="font-semibold text-slate-900">Tax breakdown:</span>{" "}
             {provinceForInvoice?.breakdown ?? "—"}
           </p>
           <p className="mt-1">
-            <span className="font-semibold text-navy">Next charge date:</span>{" "}
+            <span className="font-semibold text-slate-900">Next charge date:</span>{" "}
             {new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toLocaleDateString("en-CA", {
               year: "numeric",
               month: "long",
@@ -279,7 +279,7 @@ export function Confirmation() {
           </p>
         </section>
 
-        <footer className="mt-8 pt-4 border-t border-border text-base text-muted">
+        <footer className="mt-8 pt-4 border-t border-slate-200 text-base text-slate-600">
           Thank you for joining Only For Seniors. Questions? Email{" "}
           <a
             href="mailto:hello@onlyforseniors.ca"
@@ -292,11 +292,11 @@ export function Confirmation() {
       </article>
 
       {/* Next steps */}
-      <div className="bg-white border-2 border-border rounded-lg p-6 sm:p-8">
-        <h2 className="text-xl font-display font-medium text-navy mb-3">
+      <div className="bg-white border-2 border-slate-200 rounded-lg p-6 sm:p-8">
+        <h2 className="text-xl font-display font-medium text-slate-900 mb-3">
           What happens next
         </h2>
-        <ol className="space-y-3 text-base text-navy-600">
+        <ol className="space-y-3 text-base text-slate-900-600">
           <li className="flex items-start gap-3">
             <span className="w-7 h-7 rounded-full bg-blue-700 text-white font-bold flex items-center justify-center shrink-0">1</span>
             <span>
@@ -319,13 +319,13 @@ export function Confirmation() {
         <div className="mt-6 flex flex-col sm:flex-row gap-3">
           <Link
             href="/"
-            className="inline-flex items-center justify-center min-h-touch px-5 py-3 text-base font-semibold text-navy-600 bg-white border-2 border-navy-300 rounded-lg hover:bg-stone-100"
+            className="inline-flex items-center justify-center min-h-touch px-5 py-3 text-base font-semibold text-slate-900-600 bg-white border-2 border-slate-900-300 rounded-lg hover:bg-stone-100"
           >
             Back to home
           </Link>
           <a
             href={`mailto:hello@onlyforseniors.ca?subject=New subscription ${inv}`}
-            className="inline-flex items-center justify-center gap-2 min-h-touch px-5 py-3 text-base font-semibold text-navy-600 bg-white border-2 border-navy-300 rounded-lg hover:bg-stone-100"
+            className="inline-flex items-center justify-center gap-2 min-h-touch px-5 py-3 text-base font-semibold text-slate-900-600 bg-white border-2 border-slate-900-300 rounded-lg hover:bg-stone-100"
           >
             <Mail className="w-4 h-4" /> Email support
           </a>

@@ -49,7 +49,7 @@ export function LoginForm() {
     <form
       onSubmit={onSubmit}
       noValidate
-      className="bg-white border-2 border-border rounded-lg p-6 sm:p-8 space-y-5"
+      className="bg-white border-2 border-slate-200 rounded-lg p-6 sm:p-8 space-y-5"
     >
       {errors.form && (
         <div
@@ -61,11 +61,11 @@ export function LoginForm() {
       )}
 
       <div>
-        <label htmlFor="login-email" className="block text-base font-bold text-navy mb-2">
+        <label htmlFor="login-email" className="block text-base font-bold text-slate-900 mb-2">
           Email
         </label>
         <div className="relative">
-          <Mail className="w-5 h-5 absolute left-3 top-1/2 -translate-y-1/2 text-muted" />
+          <Mail className="w-5 h-5 absolute left-3 top-1/2 -translate-y-1/2 text-slate-600" />
           <input
             id="login-email"
             type="email"
@@ -73,7 +73,7 @@ export function LoginForm() {
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             aria-invalid={Boolean(errors.email)}
-            className="w-full min-h-touch pl-11 pr-4 py-3 text-lg bg-white text-navy border-2 border-navy-300 rounded-lg focus:border-blue-700 focus:ring-4 focus:ring-blue-100 placeholder:text-muted"
+            className="w-full min-h-touch pl-11 pr-4 py-3 text-lg bg-white text-slate-900 border-2 border-slate-900-300 rounded-lg focus:border-blue-700 focus:ring-4 focus:ring-blue-100 placeholder:text-slate-600"
             placeholder="you@business.ca"
           />
         </div>
@@ -84,7 +84,7 @@ export function LoginForm() {
 
       <div>
         <div className="flex items-center justify-between mb-2">
-          <label htmlFor="login-password" className="text-base font-bold text-navy">
+          <label htmlFor="login-password" className="text-base font-bold text-slate-900">
             Password
           </label>
           <Link
@@ -95,7 +95,7 @@ export function LoginForm() {
           </Link>
         </div>
         <div className="relative">
-          <Lock className="w-5 h-5 absolute left-3 top-1/2 -translate-y-1/2 text-muted" />
+          <Lock className="w-5 h-5 absolute left-3 top-1/2 -translate-y-1/2 text-slate-600" />
           <input
             id="login-password"
             type={showPwd ? "text" : "password"}
@@ -103,14 +103,14 @@ export function LoginForm() {
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             aria-invalid={Boolean(errors.password)}
-            className="w-full min-h-touch pl-11 pr-14 py-3 text-lg bg-white text-navy border-2 border-navy-300 rounded-lg focus:border-blue-700 focus:ring-4 focus:ring-blue-100 placeholder:text-muted"
+            className="w-full min-h-touch pl-11 pr-14 py-3 text-lg bg-white text-slate-900 border-2 border-slate-900-300 rounded-lg focus:border-blue-700 focus:ring-4 focus:ring-blue-100 placeholder:text-slate-600"
             placeholder="Your password"
           />
           <button
             type="button"
             onClick={() => setShowPwd((s) => !s)}
             aria-label={showPwd ? "Hide password" : "Show password"}
-            className="absolute right-2 top-1/2 -translate-y-1/2 p-2 text-navy-600 hover:text-navy"
+            className="absolute right-2 top-1/2 -translate-y-1/2 p-2 text-slate-900-600 hover:text-slate-900"
           >
             {showPwd ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
           </button>
@@ -123,12 +123,12 @@ export function LoginForm() {
       <button
         type="submit"
         disabled={submitting}
-        className="w-full inline-flex items-center justify-center gap-2 min-h-touch px-7 py-3 text-lg font-bold text-white bg-blue-700 border-2 border-blue-700 rounded-lg hover:bg-blue-800 disabled:bg-stone-500 disabled:border-navy-300"
+        className="w-full inline-flex items-center justify-center gap-2 min-h-touch px-7 py-3 text-lg font-bold text-white bg-blue-700 border-2 border-blue-700 rounded-lg hover:bg-blue-800 disabled:bg-stone-500 disabled:border-slate-900-300"
       >
         {submitting ? "Signing in…" : <>Sign in <ArrowRight className="w-5 h-5" /></>}
       </button>
 
-      <p className="text-center text-base text-navy-600">
+      <p className="text-center text-base text-slate-900-600">
         Don&apos;t have an account?{" "}
         <Link
           href="/list-business/"

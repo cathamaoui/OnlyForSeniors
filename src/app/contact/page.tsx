@@ -8,12 +8,12 @@ export const metadata = {
 
 export default function ContactPage() {
   return (
-    <div className="min-h-screen bg-page">
-      <div className="border-b border-border bg-white">
+    <div className="min-h-screen bg-white">
+      <div className="border-b border-slate-200 bg-white">
         <div className="max-w-3xl mx-auto px-4 py-4">
           <Link
             href="/"
-            className="inline-flex items-center gap-2 min-h-touch text-base font-semibold text-navy-600 hover:text-navy hover:underline"
+            className="inline-flex items-center gap-2 min-h-touch text-base font-semibold text-slate-900-600 hover:text-slate-900 hover:underline"
           >
             <ArrowLeft className="w-4 h-4" /> Home
           </Link>
@@ -25,37 +25,37 @@ export default function ContactPage() {
           <p className="inline-block text-sm font-semibold uppercase tracking-wider text-stone-500">
             We'd love to hear from you
           </p>
-          <h2 className="mt-3 text-3xl md:text-4xl font-display font-medium leading-normal text-navy">
+          <h2 className="mt-3 text-3xl md:text-4xl font-display font-medium leading-normal text-slate-900">
             Send us a message.
           </h2>
-          <p className="mt-3 text-lg text-muted leading-relaxed">
+          <p className="mt-3 text-lg text-slate-600 leading-relaxed">
             Whether you want to suggest a category, report an issue with a listing, or
             ask a question about the site — drop us a line and we'll get back to you.
           </p>
         </section>
 
         <section className="bg-white rounded-2xl shadow-sm p-6 sm:p-8">
-          <h3 className="font-display font-medium text-xl text-navy mb-4">Send a message</h3>
+          <h3 className="font-display font-medium text-xl text-slate-900 mb-4">Send a message</h3>
           <form className="space-y-4">
             <div>
-              <label className="block text-base font-bold text-navy mb-1">Your name</label>
+              <label className="block text-base font-bold text-slate-900 mb-1">Your name</label>
               <input
                 type="text"
                 placeholder="Jane Smith"
-                className="w-full min-h-touch px-4 py-3 text-lg bg-white text-navy border-2 border-navy-300 rounded-lg focus:border-stone-900 focus:ring-4 focus:ring-stone-200 placeholder:text-stone-500"
+                className="w-full min-h-touch px-4 py-3 text-lg bg-white text-slate-900 border-2 border-slate-900-300 rounded-lg focus:border-stone-900 focus:ring-4 focus:ring-stone-200 placeholder:text-stone-500"
               />
             </div>
             <div>
-              <label className="block text-base font-bold text-navy mb-1">Email</label>
+              <label className="block text-base font-bold text-slate-900 mb-1">Email</label>
               <input
                 type="email"
                 placeholder="jane@example.com"
-                className="w-full min-h-touch px-4 py-3 text-lg bg-white text-navy border-2 border-navy-300 rounded-lg focus:border-stone-900 focus:ring-4 focus:ring-stone-200 placeholder:text-stone-500"
+                className="w-full min-h-touch px-4 py-3 text-lg bg-white text-slate-900 border-2 border-slate-900-300 rounded-lg focus:border-stone-900 focus:ring-4 focus:ring-stone-200 placeholder:text-stone-500"
               />
             </div>
             <div>
-              <label className="block text-base font-bold text-navy mb-1">What's this about?</label>
-              <select className="w-full min-h-touch px-4 py-3 text-lg bg-white text-navy border-2 border-navy-300 rounded-lg focus:border-stone-900 focus:ring-4 focus:ring-stone-200">
+              <label className="block text-base font-bold text-slate-900 mb-1">What's this about?</label>
+              <select className="w-full min-h-touch px-4 py-3 text-lg bg-white text-slate-900 border-2 border-slate-900-300 rounded-lg focus:border-stone-900 focus:ring-4 focus:ring-stone-200">
                 <option>Suggest a business or category</option>
                 <option>Report a problem with a listing</option>
                 <option>Question about the site</option>
@@ -64,16 +64,16 @@ export default function ContactPage() {
               </select>
             </div>
             <div>
-              <label className="block text-base font-bold text-navy mb-1">Message</label>
+              <label className="block text-base font-bold text-slate-900 mb-1">Message</label>
               <textarea
                 rows={5}
                 placeholder="How can we help?"
-                className="w-full min-h-touch px-4 py-3 text-lg bg-white text-navy border-2 border-navy-300 rounded-lg focus:border-stone-900 focus:ring-4 focus:ring-stone-200 placeholder:text-stone-500"
+                className="w-full min-h-touch px-4 py-3 text-lg bg-white text-slate-900 border-2 border-slate-900-300 rounded-lg focus:border-stone-900 focus:ring-4 focus:ring-stone-200 placeholder:text-stone-500"
               />
             </div>
             <button
               type="button"
-              className="inline-flex items-center gap-2 w-full sm:w-auto min-h-touch px-1 py-1 text-lg font-semibold text-navy hover:underline underline-offset-4"
+              className="inline-flex items-center gap-2 w-full sm:w-auto min-h-touch px-1 py-1 text-lg font-semibold text-slate-900 hover:underline underline-offset-4"
             >
               Send message
             </button>
@@ -85,8 +85,8 @@ export default function ContactPage() {
             <span aria-hidden="true" className="inline-flex items-center justify-center w-10 h-10 bg-stone-900 text-white rounded-lg mb-2">
               <Mail className="w-5 h-5" strokeWidth={2.25} />
             </span>
-            <h3 className="font-display font-medium text-base text-navy">Email</h3>
-            <a href="mailto:hello@onlyforseniors.ca" className="text-base text-muted hover:text-navy hover:underline block">
+            <h3 className="font-display font-medium text-base text-slate-900">Email</h3>
+            <a href="mailto:hello@onlyforseniors.ca" className="text-base text-slate-600 hover:text-slate-900 hover:underline block">
               hello@onlyforseniors.ca
             </a>
           </div>
@@ -94,15 +94,15 @@ export default function ContactPage() {
             <span aria-hidden="true" className="inline-flex items-center justify-center w-10 h-10 bg-stone-900 text-white rounded-lg mb-2">
               <Phone className="w-5 h-5" strokeWidth={2.25} />
             </span>
-            <h3 className="font-display font-medium text-base text-navy">Phone</h3>
-            <p className="text-base text-muted">Coming soon</p>
+            <h3 className="font-display font-medium text-base text-slate-900">Phone</h3>
+            <p className="text-base text-slate-600">Coming soon</p>
           </div>
           <div className="bg-white rounded-2xl shadow-sm p-5 text-center">
             <span aria-hidden="true" className="inline-flex items-center justify-center w-10 h-10 bg-stone-900 text-white rounded-lg mb-2">
               <MessageSquare className="w-5 h-5" strokeWidth={2.25} />
             </span>
-            <h3 className="font-display font-medium text-base text-navy">Mailing address</h3>
-            <p className="text-base text-muted">Coming soon</p>
+            <h3 className="font-display font-medium text-base text-slate-900">Mailing address</h3>
+            <p className="text-base text-slate-600">Coming soon</p>
           </div>
         </section>
       </div>

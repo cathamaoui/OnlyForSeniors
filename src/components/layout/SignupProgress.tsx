@@ -16,7 +16,7 @@ export const STEPS: Step[] = [
 
 export function SignupProgress({ current }: { current: 1 | 2 | 3 | 4 }) {
   return (
-    <nav aria-label="Signup progress" className="bg-white border-b-2 border-border">
+    <nav aria-label="Signup progress" className="bg-white border-b-2 border-slate-200">
       <ol className="max-w-3xl mx-auto px-4 py-4 flex items-center gap-2 sm:gap-4 overflow-x-auto">
         {STEPS.map((s, i) => {
           const isCurrent = s.n === current;
@@ -39,7 +39,7 @@ export function SignupProgress({ current }: { current: 1 | 2 | 3 | 4 }) {
                       ? "bg-blue-700 text-white"
                       : isDone
                       ? "bg-blue-100 text-blue-700 border-2 border-blue-700"
-                      : "bg-stone-200 text-muted",
+                      : "bg-stone-200 text-slate-600",
                   ].join(" ")}
                   aria-current={isCurrent ? "step" : undefined}
                 >
@@ -50,9 +50,9 @@ export function SignupProgress({ current }: { current: 1 | 2 | 3 | 4 }) {
                   className={[
                     "text-base font-semibold",
                     isCurrent
-                      ? "text-navy"
+                      ? "text-slate-900"
                       : isDone
-                      ? "text-navy-600 hover:text-navy"
+                      ? "text-slate-900-600 hover:text-slate-900"
                       : "text-stone-500",
                   ].join(" ")}
                 >

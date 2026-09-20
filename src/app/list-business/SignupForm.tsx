@@ -88,7 +88,7 @@ export function SignupForm() {
   // Don't render autofill-conflicting values until after hydration to avoid
   // mismatch warnings.
   if (!mounted) {
-    return <div className="bg-white border-2 border-border rounded-lg p-8 h-96" aria-hidden="true" />;
+    return <div className="bg-white border-2 border-slate-200 rounded-lg p-8 h-96" aria-hidden="true" />;
   }
 
   const errFor = (k: keyof Account) => (touched[k] ? errors[k] : undefined);
@@ -97,10 +97,10 @@ export function SignupForm() {
     <form
       onSubmit={onSubmit}
       noValidate
-      className="bg-white border-2 border-border rounded-lg p-6 sm:p-8 space-y-5"
+      className="bg-white border-2 border-slate-200 rounded-lg p-6 sm:p-8 space-y-5"
     >
       <div>
-        <label htmlFor="field-businessName" className="block text-base font-bold text-navy mb-2">
+        <label htmlFor="field-businessName" className="block text-base font-bold text-slate-900 mb-2">
           Business name
         </label>
         <input
@@ -114,7 +114,7 @@ export function SignupForm() {
           onBlur={onBlur("businessName")}
           aria-invalid={Boolean(errFor("businessName"))}
           aria-describedby={errFor("businessName") ? "err-businessName" : undefined}
-          className="w-full min-h-touch px-4 py-3 text-lg bg-white text-navy border-2 border-navy-300 rounded-lg focus:border-blue-700 focus:ring-4 focus:ring-blue-100 placeholder:text-muted"
+          className="w-full min-h-touch px-4 py-3 text-lg bg-white text-slate-900 border-2 border-slate-900-300 rounded-lg focus:border-blue-700 focus:ring-4 focus:ring-blue-100 placeholder:text-slate-600"
           placeholder="e.g. Maple Leaf Home Care"
         />
         {errFor("businessName") && (
@@ -126,7 +126,7 @@ export function SignupForm() {
 
       <div className="grid sm:grid-cols-2 gap-5">
         <div>
-          <label htmlFor="field-contactName" className="block text-base font-bold text-navy mb-2">
+          <label htmlFor="field-contactName" className="block text-base font-bold text-slate-900 mb-2">
             Your name
           </label>
           <input
@@ -140,7 +140,7 @@ export function SignupForm() {
             onBlur={onBlur("contactName")}
             aria-invalid={Boolean(errFor("contactName"))}
             aria-describedby={errFor("contactName") ? "err-contactName" : undefined}
-            className="w-full min-h-touch px-4 py-3 text-lg bg-white text-navy border-2 border-navy-300 rounded-lg focus:border-blue-700 focus:ring-4 focus:ring-blue-100 placeholder:text-muted"
+            className="w-full min-h-touch px-4 py-3 text-lg bg-white text-slate-900 border-2 border-slate-900-300 rounded-lg focus:border-blue-700 focus:ring-4 focus:ring-blue-100 placeholder:text-slate-600"
             placeholder="First and last name"
           />
           {errFor("contactName") && (
@@ -151,7 +151,7 @@ export function SignupForm() {
         </div>
 
         <div>
-          <label htmlFor="field-phone" className="block text-base font-bold text-navy mb-2">
+          <label htmlFor="field-phone" className="block text-base font-bold text-slate-900 mb-2">
             Phone
           </label>
           <input
@@ -165,7 +165,7 @@ export function SignupForm() {
             onBlur={onBlur("phone")}
             aria-invalid={Boolean(errFor("phone"))}
             aria-describedby={errFor("phone") ? "err-phone" : undefined}
-            className="w-full min-h-touch px-4 py-3 text-lg bg-white text-navy border-2 border-navy-300 rounded-lg focus:border-blue-700 focus:ring-4 focus:ring-blue-100 placeholder:text-muted"
+            className="w-full min-h-touch px-4 py-3 text-lg bg-white text-slate-900 border-2 border-slate-900-300 rounded-lg focus:border-blue-700 focus:ring-4 focus:ring-blue-100 placeholder:text-slate-600"
             placeholder="(416) 555-0142"
           />
           {errFor("phone") && (
@@ -177,7 +177,7 @@ export function SignupForm() {
       </div>
 
       <div>
-        <label htmlFor="field-email" className="block text-base font-bold text-navy mb-2">
+        <label htmlFor="field-email" className="block text-base font-bold text-slate-900 mb-2">
           Email
         </label>
         <input
@@ -191,7 +191,7 @@ export function SignupForm() {
           onBlur={onBlur("email")}
           aria-invalid={Boolean(errFor("email"))}
           aria-describedby={errFor("email") ? "err-email" : undefined}
-          className="w-full min-h-touch px-4 py-3 text-lg bg-white text-navy border-2 border-navy-300 rounded-lg focus:border-blue-700 focus:ring-4 focus:ring-blue-100 placeholder:text-muted"
+          className="w-full min-h-touch px-4 py-3 text-lg bg-white text-slate-900 border-2 border-slate-900-300 rounded-lg focus:border-blue-700 focus:ring-4 focus:ring-blue-100 placeholder:text-slate-600"
           placeholder="you@business.ca"
         />
         {errFor("email") && (
@@ -202,7 +202,7 @@ export function SignupForm() {
       </div>
 
       <div>
-        <label htmlFor="field-password" className="block text-base font-bold text-navy mb-2">
+        <label htmlFor="field-password" className="block text-base font-bold text-slate-900 mb-2">
           Password
         </label>
         <div className="relative">
@@ -218,14 +218,14 @@ export function SignupForm() {
             onBlur={onBlur("password")}
             aria-invalid={Boolean(errFor("password"))}
             aria-describedby={errFor("password") ? "err-password" : "pwd-hint"}
-            className="w-full min-h-touch px-4 py-3 pr-14 text-lg bg-white text-navy border-2 border-navy-300 rounded-lg focus:border-blue-700 focus:ring-4 focus:ring-blue-100 placeholder:text-muted"
+            className="w-full min-h-touch px-4 py-3 pr-14 text-lg bg-white text-slate-900 border-2 border-slate-900-300 rounded-lg focus:border-blue-700 focus:ring-4 focus:ring-blue-100 placeholder:text-slate-600"
             placeholder="At least 8 characters"
           />
           <button
             type="button"
             onClick={() => setShowPwd((s) => !s)}
             aria-label={showPwd ? "Hide password" : "Show password"}
-            className="absolute right-2 top-1/2 -translate-y-1/2 p-2 text-navy-600 hover:text-navy"
+            className="absolute right-2 top-1/2 -translate-y-1/2 p-2 text-slate-900-600 hover:text-slate-900"
           >
             {showPwd ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
           </button>
@@ -235,13 +235,13 @@ export function SignupForm() {
             {errFor("password")}
           </p>
         ) : (
-          <p id="pwd-hint" className="mt-2 text-base text-muted">
+          <p id="pwd-hint" className="mt-2 text-base text-slate-600">
             At least 8 characters. Mix letters and numbers for a stronger password.
           </p>
         )}
       </div>
 
-      <div className="flex items-center gap-2 text-base text-navy-600">
+      <div className="flex items-center gap-2 text-base text-slate-900-600">
         <ShieldCheck className="w-5 h-5 text-blue-700 shrink-0" />
         <span>Your info is private. We never sell or share business data.</span>
       </div>
@@ -250,7 +250,7 @@ export function SignupForm() {
         <div className="flex flex-col sm:flex-row gap-2">
           <Link
             href="/"
-            className="inline-flex items-center justify-center min-h-touch px-5 py-3 text-base font-semibold text-navy-600 bg-white border-2 border-navy-300 rounded-lg hover:bg-stone-100"
+            className="inline-flex items-center justify-center min-h-touch px-5 py-3 text-base font-semibold text-slate-900-600 bg-white border-2 border-slate-900-300 rounded-lg hover:bg-stone-100"
           >
             Cancel
           </Link>

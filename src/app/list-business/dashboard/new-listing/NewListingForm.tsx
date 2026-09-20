@@ -404,20 +404,20 @@ export function NewListingForm() {
   };
 
   if (!mounted) {
-    return <div className="bg-white border-2 border-border rounded-lg p-8 h-96" aria-hidden="true" />;
+    return <div className="bg-white border-2 border-slate-200 rounded-lg p-8 h-96" aria-hidden="true" />;
   }
 
   if (success) {
     return (
       <div className="max-w-3xl mx-auto px-4 py-10">
-        <div className="bg-white border-2 border-navy rounded-lg p-6 sm:p-8 text-center">
+        <div className="bg-white border-2 border-slate-900 rounded-lg p-6 sm:p-8 text-center">
           <div className="inline-flex w-14 h-14 items-center justify-center rounded-full bg-blue-100 mb-4">
             <CheckCircle2 className="w-9 h-9 text-blue-700" />
           </div>
-          <h1 className="text-3xl sm:text-4xl font-display font-medium text-navy">
+          <h1 className="text-3xl sm:text-4xl font-display font-medium text-slate-900">
             Listing received
           </h1>
-          <p className="mt-3 text-lg text-muted max-w-xl mx-auto">
+          <p className="mt-3 text-lg text-slate-600 max-w-xl mx-auto">
             <strong>{success.name}</strong> has been submitted. Our team will
             review it within 24 hours. We&apos;ll email{" "}
             <strong>{signup?.account?.email}</strong> when it&apos;s live.
@@ -442,7 +442,7 @@ export function NewListingForm() {
                   tags: "",
                 }));
               }}
-              className="inline-flex items-center justify-center gap-2 min-h-touch px-6 py-3 text-lg font-bold text-navy-600 bg-white border-2 border-navy-300 rounded-lg hover:bg-stone-100"
+              className="inline-flex items-center justify-center gap-2 min-h-touch px-6 py-3 text-lg font-bold text-slate-900-600 bg-white border-2 border-slate-900-300 rounded-lg hover:bg-stone-100"
             >
               <Sparkles className="w-5 h-5" /> Create another
             </button>
@@ -460,14 +460,14 @@ export function NewListingForm() {
       <div>
         <Link
           href="/list-business/dashboard/"
-          className="inline-flex items-center gap-2 text-base font-semibold text-navy-600 hover:text-navy"
+          className="inline-flex items-center gap-2 text-base font-semibold text-slate-900-600 hover:text-slate-900"
         >
           <ArrowLeft className="w-4 h-4" /> Back to dashboard
         </Link>
-        <h1 className="mt-3 text-3xl sm:text-4xl font-display font-medium text-navy">
+        <h1 className="mt-3 text-3xl sm:text-4xl font-display font-medium text-slate-900">
           Create a listing
         </h1>
-        <p className="mt-2 text-lg text-muted">
+        <p className="mt-2 text-lg text-slate-600">
           Add a service, event, or product. Most listings go live within 24 hours.
         </p>
       </div>
@@ -476,7 +476,7 @@ export function NewListingForm() {
         ref={formRef}
         onSubmit={onSubmit}
         noValidate
-        className="bg-white border-2 border-border rounded-lg p-6 sm:p-8 space-y-7"
+        className="bg-white border-2 border-slate-200 rounded-lg p-6 sm:p-8 space-y-7"
       >
         {/* Step indicator -- purely visual progress, not a multi-page wizard.
             The user fills the whole form on one page; this just helps them
@@ -506,7 +506,7 @@ export function NewListingForm() {
                         ? "bg-emerald-700 border-emerald-700 text-white"
                         : active
                         ? "bg-blue-700 border-blue-700 text-white"
-                        : "bg-white border-stone-400 text-muted",
+                        : "bg-white border-stone-400 text-slate-600",
                     ].join(" ")}
                   >
                     {done ? "✓" : i + 1}
@@ -514,8 +514,8 @@ export function NewListingForm() {
                   <span
                     className={
                       done || active
-                        ? "font-semibold text-navy"
-                        : "text-muted"
+                        ? "font-semibold text-slate-900"
+                        : "text-slate-600"
                     }
                   >
                     {step.label}
@@ -533,9 +533,9 @@ export function NewListingForm() {
 
         {/* Type */}
         <fieldset>
-          <legend className="text-lg font-display font-bold text-navy mb-1">
+          <legend className="text-lg font-display font-bold text-slate-900 mb-1">
             What are you posting?{" "}
-            <span className="text-base font-normal text-muted">Step 1 of 6</span>
+            <span className="text-base font-normal text-slate-600">Step 1 of 6</span>
           </legend>
           <div className="grid sm:grid-cols-3 gap-3">
             {(Object.keys(TYPE_LABELS) as ListingType[]).map((t) => {
@@ -551,16 +551,16 @@ export function NewListingForm() {
                     "text-left p-4 rounded-lg border-2 transition-colors min-h-touch",
                     active
                       ? "border-blue-700 bg-blue-50"
-                      : "border-navy-300 bg-white hover:bg-stone-50",
+                      : "border-slate-900-300 bg-white hover:bg-stone-50",
                   ].join(" ")}
                 >
                   <span className="text-2xl block mb-1" aria-hidden="true">
                     {meta.icon}
                   </span>
-                  <span className="block text-base font-bold text-navy">
+                  <span className="block text-base font-bold text-slate-900">
                     {meta.title}
                   </span>
-                  <span className="block text-base text-muted mt-1 leading-snug">
+                  <span className="block text-base text-slate-600 mt-1 leading-snug">
                     {meta.hint}
                   </span>
                 </button>
@@ -572,8 +572,8 @@ export function NewListingForm() {
         {/* Name + tagline -- field label and placeholder change with the
             selected type so the user always knows what they're naming */}
         <div>
-          <p className="text-base font-semibold text-muted -mt-2 mb-1">Step 2 of 6 — Name & description</p>
-          <label htmlFor="nfield-name" className="block text-base font-bold text-navy mb-2">
+          <p className="text-base font-semibold text-slate-600 -mt-2 mb-1">Step 2 of 6 — Name & description</p>
+          <label htmlFor="nfield-name" className="block text-base font-bold text-slate-900 mb-2">
             {form.type === "service" && "Service name"}
             {form.type === "event" && "Event name"}
             {form.type === "product" && "Product name"}
@@ -585,7 +585,7 @@ export function NewListingForm() {
             onChange={onChange("name")}
             onBlur={onBlur("name")}
             aria-invalid={Boolean(errFor("name"))}
-            className="w-full min-h-touch px-4 py-3 text-lg bg-white text-navy border-2 border-navy-300 rounded-lg focus:border-blue-700 focus:ring-4 focus:ring-blue-100 placeholder:text-muted"
+            className="w-full min-h-touch px-4 py-3 text-lg bg-white text-slate-900 border-2 border-slate-900-300 rounded-lg focus:border-blue-700 focus:ring-4 focus:ring-blue-100 placeholder:text-slate-600"
             placeholder={
               form.type === "service"
                 ? "e.g. Mobile Dental Hygiene by Lisa"
@@ -598,9 +598,9 @@ export function NewListingForm() {
         </div>
 
         <div>
-          <label htmlFor="nfield-tagline" className="block text-base font-bold text-navy mb-2">
+          <label htmlFor="nfield-tagline" className="block text-base font-bold text-slate-900 mb-2">
             Tagline
-            <span className="ml-2 text-base font-normal text-muted">
+            <span className="ml-2 text-base font-normal text-slate-600">
               {form.type === "service" && "one short sentence that sells the service"}
               {form.type === "event" && "when, where, and why seniors should come"}
               {form.type === "product" && "what it is and why seniors (or their families) need it"}
@@ -613,7 +613,7 @@ export function NewListingForm() {
             onChange={onChange("tagline")}
             onBlur={onBlur("tagline")}
             aria-invalid={Boolean(errFor("tagline"))}
-            className="w-full min-h-touch px-4 py-3 text-lg bg-white text-navy border-2 border-navy-300 rounded-lg focus:border-blue-700 focus:ring-4 focus:ring-blue-100 placeholder:text-muted"
+            className="w-full min-h-touch px-4 py-3 text-lg bg-white text-slate-900 border-2 border-slate-900-300 rounded-lg focus:border-blue-700 focus:ring-4 focus:ring-blue-100 placeholder:text-slate-600"
             placeholder="e.g. Friendly mobile dental cleanings, in your home"
             maxLength={120}
           />
@@ -623,14 +623,14 @@ export function NewListingForm() {
             ) : (
               <span />
             )}
-            <span className="text-base text-muted">
+            <span className="text-base text-slate-600">
               {form.tagline.length} / 120
             </span>
           </div>
         </div>
 
         <div>
-          <label htmlFor="nfield-description" className="block text-base font-bold text-navy mb-2">
+          <label htmlFor="nfield-description" className="block text-base font-bold text-slate-900 mb-2">
             Description
           </label>
           <textarea
@@ -640,13 +640,13 @@ export function NewListingForm() {
             onChange={onChange("description")}
             onBlur={onBlur("description")}
             aria-invalid={Boolean(errFor("description"))}
-            className="w-full px-4 py-3 text-lg bg-white text-navy border-2 border-navy-300 rounded-lg focus:border-blue-700 focus:ring-4 focus:ring-blue-100 placeholder:text-muted"
+            className="w-full px-4 py-3 text-lg bg-white text-slate-900 border-2 border-slate-900-300 rounded-lg focus:border-blue-700 focus:ring-4 focus:ring-blue-100 placeholder:text-slate-600"
             placeholder="What do you do? Who's it for? How does it work? What areas do you serve? Speak plainly — seniors will read this."
           />
           {errFor("description") ? (
             <p className="mt-2 text-base text-red-700 font-semibold">{errFor("description")}</p>
           ) : (
-            <p className="mt-2 text-base text-muted">
+            <p className="mt-2 text-base text-slate-600">
               {(form.description ?? "").length} / 50 minimum
             </p>
           )}
@@ -654,9 +654,9 @@ export function NewListingForm() {
 
         {/* Category + sub */}
         <fieldset className="grid sm:grid-cols-2 gap-4">
-          <p className="text-base font-semibold text-muted sm:col-span-2 -mt-2 -mb-1">Step 3 of 6 — Category</p>
+          <p className="text-base font-semibold text-slate-600 sm:col-span-2 -mt-2 -mb-1">Step 3 of 6 — Category</p>
           <div>
-            <label htmlFor="nfield-categorySlug" className="block text-base font-bold text-navy mb-2">
+            <label htmlFor="nfield-categorySlug" className="block text-base font-bold text-slate-900 mb-2">
               Category
             </label>
             <select
@@ -665,7 +665,7 @@ export function NewListingForm() {
               onChange={onChange("categorySlug")}
               onBlur={onBlur("categorySlug")}
               aria-invalid={Boolean(errFor("categorySlug"))}
-              className="w-full min-h-touch px-4 py-3 text-lg bg-white text-navy border-2 border-navy-300 rounded-lg focus:border-blue-700 focus:ring-4 focus:ring-blue-100"
+              className="w-full min-h-touch px-4 py-3 text-lg bg-white text-slate-900 border-2 border-slate-900-300 rounded-lg focus:border-blue-700 focus:ring-4 focus:ring-blue-100"
             >
               <option value="">Choose a category…</option>
               {cats.map((c) => (
@@ -677,7 +677,7 @@ export function NewListingForm() {
             {errFor("categorySlug") && <p className="mt-2 text-base text-red-700 font-semibold">{errFor("categorySlug")}</p>}
           </div>
           <div>
-            <label htmlFor="nfield-subcategorySlug" className="block text-base font-bold text-navy mb-2">
+            <label htmlFor="nfield-subcategorySlug" className="block text-base font-bold text-slate-900 mb-2">
               Sub-category (optional)
             </label>
             <select
@@ -685,7 +685,7 @@ export function NewListingForm() {
               value={form.subcategorySlug}
               onChange={onChange("subcategorySlug")}
               disabled={!selectedCat || selectedCat.subcategories.length === 0}
-              className="w-full min-h-touch px-4 py-3 text-lg bg-white text-navy border-2 border-navy-300 rounded-lg focus:border-blue-700 focus:ring-4 focus:ring-blue-100 disabled:bg-stone-100 disabled:text-stone-500"
+              className="w-full min-h-touch px-4 py-3 text-lg bg-white text-slate-900 border-2 border-slate-900-300 rounded-lg focus:border-blue-700 focus:ring-4 focus:ring-blue-100 disabled:bg-stone-100 disabled:text-stone-500"
             >
               <option value="">None</option>
               {selectedCat?.subcategories.map((s) => (
@@ -699,16 +699,16 @@ export function NewListingForm() {
 
         {/* Location — province first, then city */}
         <fieldset className="grid sm:grid-cols-3 gap-4">
-          <p className="text-base font-semibold text-muted sm:col-span-3 -mt-2 -mb-1">Step 4 of 6 — Location</p>
+          <p className="text-base font-semibold text-slate-600 sm:col-span-3 -mt-2 -mb-1">Step 4 of 6 — Location</p>
           <div>
-            <label htmlFor="nfield-province" className="block text-base font-bold text-navy mb-2">
+            <label htmlFor="nfield-province" className="block text-base font-bold text-slate-900 mb-2">
               Province
             </label>
             <select
               id="nfield-province"
               value={form.province}
               onChange={onProvinceChange}
-              className="w-full min-h-touch px-4 py-3 text-lg bg-white text-navy border-2 border-navy-300 rounded-lg focus:border-blue-700 focus:ring-4 focus:ring-blue-100"
+              className="w-full min-h-touch px-4 py-3 text-lg bg-white text-slate-900 border-2 border-slate-900-300 rounded-lg focus:border-blue-700 focus:ring-4 focus:ring-blue-100"
             >
               <option value="">Choose…</option>
               {PROVINCES.map((p) => (
@@ -719,9 +719,9 @@ export function NewListingForm() {
             </select>
           </div>
           <div className="sm:col-span-2">
-            <label htmlFor="nfield-city" className="block text-base font-bold text-navy mb-2">
+            <label htmlFor="nfield-city" className="block text-base font-bold text-slate-900 mb-2">
               City
-              <span className="ml-2 text-base font-normal text-muted">
+              <span className="ml-2 text-base font-normal text-slate-600">
                 {form.province
                   ? `${citiesFor(form.province as ProvinceCode).length} popular cities in ${
                       PROVINCES.find((p) => p.code === form.province)?.name ?? form.province
@@ -738,7 +738,7 @@ export function NewListingForm() {
               onChange={onChange("city")}
               onBlur={onBlur("city")}
               aria-invalid={Boolean(errFor("city"))}
-              className="w-full min-h-touch px-4 py-3 text-lg bg-white text-navy border-2 border-navy-300 rounded-lg focus:border-blue-700 focus:ring-4 focus:ring-blue-100 placeholder:text-muted"
+              className="w-full min-h-touch px-4 py-3 text-lg bg-white text-slate-900 border-2 border-slate-900-300 rounded-lg focus:border-blue-700 focus:ring-4 focus:ring-blue-100 placeholder:text-slate-600"
               placeholder={
                 form.province
                   ? "Pick from the list or type your city"
@@ -757,21 +757,21 @@ export function NewListingForm() {
         {/* Schedule & venue address — all optional, for service / event / product.
             Event date is the primary use; service "available from" / "hours"
             and product "launch / available on" are secondary. */}
-        <fieldset className="rounded-lg border-2 border-border bg-white p-4 space-y-4">
-          <legend className="text-base font-bold text-navy px-2 flex items-center gap-2">
+        <fieldset className="rounded-lg border-2 border-slate-200 bg-white p-4 space-y-4">
+          <legend className="text-base font-bold text-slate-900 px-2 flex items-center gap-2">
             <CalendarClock className="w-5 h-5" /> Schedule &amp; venue
-            <span className="text-base font-normal text-muted">(all optional)</span>
-            <span className="ml-auto text-base font-normal text-muted">Step 5 of 6</span>
+            <span className="text-base font-normal text-slate-600">(all optional)</span>
+            <span className="ml-auto text-base font-normal text-slate-600">Step 5 of 6</span>
           </legend>
-          <p className="text-base text-muted -mt-1">
+          <p className="text-base text-slate-600 -mt-1">
             For events: the date and time of the event. For services: hours you're open. For products: when it becomes available.
           </p>
 
           {/* Full civic + street address */}
           <div>
-            <label htmlFor="nfield-fullAddress" className="block text-base font-bold text-navy mb-2">
+            <label htmlFor="nfield-fullAddress" className="block text-base font-bold text-slate-900 mb-2">
               Full civic and street name
-              <span className="ml-2 text-base font-normal text-muted">
+              <span className="ml-2 text-base font-normal text-slate-600">
                 e.g. "Suite 200, 123 Main Street"
               </span>
             </label>
@@ -781,7 +781,7 @@ export function NewListingForm() {
               autoComplete="street-address"
               value={form.fullAddress}
               onChange={onChange("fullAddress")}
-              className="w-full min-h-touch px-4 py-3 text-lg bg-white text-navy border-2 border-navy-300 rounded-lg focus:border-blue-700 focus:ring-4 focus:ring-blue-100 placeholder:text-muted"
+              className="w-full min-h-touch px-4 py-3 text-lg bg-white text-slate-900 border-2 border-slate-900-300 rounded-lg focus:border-blue-700 focus:ring-4 focus:ring-blue-100 placeholder:text-slate-600"
               placeholder="Suite 200, 123 Main Street"
             />
           </div>
@@ -789,7 +789,7 @@ export function NewListingForm() {
           {/* Date range */}
           <div className="grid sm:grid-cols-2 gap-4">
             <div>
-              <label htmlFor="nfield-startDate" className="block text-base font-bold text-navy mb-2">
+              <label htmlFor="nfield-startDate" className="block text-base font-bold text-slate-900 mb-2">
                 {form.type === "event" ? "Event date" : form.type === "service" ? "Available from" : "Available on"}
               </label>
               <input
@@ -797,13 +797,13 @@ export function NewListingForm() {
                 type="date"
                 value={form.startDate}
                 onChange={onChange("startDate")}
-                className="w-full min-h-touch px-4 py-3 text-lg bg-white text-navy border-2 border-navy-300 rounded-lg focus:border-blue-700 focus:ring-4 focus:ring-blue-100"
+                className="w-full min-h-touch px-4 py-3 text-lg bg-white text-slate-900 border-2 border-slate-900-300 rounded-lg focus:border-blue-700 focus:ring-4 focus:ring-blue-100"
               />
             </div>
             <div>
-              <label htmlFor="nfield-endDate" className="block text-base font-bold text-navy mb-2">
+              <label htmlFor="nfield-endDate" className="block text-base font-bold text-slate-900 mb-2">
                 End date
-                <span className="ml-2 text-base font-normal text-muted">(if different)</span>
+                <span className="ml-2 text-base font-normal text-slate-600">(if different)</span>
               </label>
               <input
                 id="nfield-endDate"
@@ -811,7 +811,7 @@ export function NewListingForm() {
                 min={form.startDate || undefined}
                 value={form.endDate}
                 onChange={onChange("endDate")}
-                className="w-full min-h-touch px-4 py-3 text-lg bg-white text-navy border-2 border-navy-300 rounded-lg focus:border-blue-700 focus:ring-4 focus:ring-blue-100"
+                className="w-full min-h-touch px-4 py-3 text-lg bg-white text-slate-900 border-2 border-slate-900-300 rounded-lg focus:border-blue-700 focus:ring-4 focus:ring-blue-100"
               />
             </div>
           </div>
@@ -819,7 +819,7 @@ export function NewListingForm() {
           {/* Start / end time */}
           <div className="grid sm:grid-cols-2 gap-4">
             <div>
-              <label htmlFor="nfield-startTime" className="block text-base font-bold text-navy mb-2">
+              <label htmlFor="nfield-startTime" className="block text-base font-bold text-slate-900 mb-2">
                 {form.type === "event" ? "Starts at" : "Opens at"}
               </label>
               <input
@@ -827,11 +827,11 @@ export function NewListingForm() {
                 type="time"
                 value={form.startTime}
                 onChange={onChange("startTime")}
-                className="w-full min-h-touch px-4 py-3 text-lg bg-white text-navy border-2 border-navy-300 rounded-lg focus:border-blue-700 focus:ring-4 focus:ring-blue-100"
+                className="w-full min-h-touch px-4 py-3 text-lg bg-white text-slate-900 border-2 border-slate-900-300 rounded-lg focus:border-blue-700 focus:ring-4 focus:ring-blue-100"
               />
             </div>
             <div>
-              <label htmlFor="nfield-endTime" className="block text-base font-bold text-navy mb-2">
+              <label htmlFor="nfield-endTime" className="block text-base font-bold text-slate-900 mb-2">
                 {form.type === "event" ? "Ends at" : "Closes at"}
               </label>
               <input
@@ -839,14 +839,14 @@ export function NewListingForm() {
                 type="time"
                 value={form.endTime}
                 onChange={onChange("endTime")}
-                className="w-full min-h-touch px-4 py-3 text-lg bg-white text-navy border-2 border-navy-300 rounded-lg focus:border-blue-700 focus:ring-4 focus:ring-blue-100"
+                className="w-full min-h-touch px-4 py-3 text-lg bg-white text-slate-900 border-2 border-slate-900-300 rounded-lg focus:border-blue-700 focus:ring-4 focus:ring-blue-100"
               />
             </div>
           </div>
         </fieldset>
 
         <div>
-          <label htmlFor="nfield-serviceArea" className="block text-base font-bold text-navy mb-2">
+          <label htmlFor="nfield-serviceArea" className="block text-base font-bold text-slate-900 mb-2">
             Service area
           </label>
           <input
@@ -854,10 +854,10 @@ export function NewListingForm() {
             type="text"
             value={form.serviceArea}
             onChange={onChange("serviceArea")}
-            className="w-full min-h-touch px-4 py-3 text-lg bg-white text-navy border-2 border-navy-300 rounded-lg focus:border-blue-700 focus:ring-4 focus:ring-blue-100 placeholder:text-muted"
+            className="w-full min-h-touch px-4 py-3 text-lg bg-white text-slate-900 border-2 border-slate-900-300 rounded-lg focus:border-blue-700 focus:ring-4 focus:ring-blue-100 placeholder:text-slate-600"
             placeholder="e.g. Greater Toronto Area, or All of BC"
           />
-          <p className="mt-1 flex items-center gap-1 text-base text-muted">
+          <p className="mt-1 flex items-center gap-1 text-base text-slate-600">
             <MapPin className="w-4 h-4" /> Where will you travel to?
           </p>
         </div>
@@ -866,16 +866,16 @@ export function NewListingForm() {
             (name + their phone). Keeps the two phone numbers clearly
             distinguished so they don't look like duplicates. */}
         <fieldset className="space-y-4">
-          <p className="text-base font-semibold text-muted -mt-2 -mb-2">Step 6 of 6 — Contact, cost & extras</p>
+          <p className="text-base font-semibold text-slate-600 -mt-2 -mb-2">Step 6 of 6 — Contact, cost & extras</p>
           <div className="rounded-lg border-4 border-blue-700 bg-blue-50 p-4">
-            <label htmlFor="nfield-phone" className="flex items-center gap-2 text-lg font-display font-black text-navy mb-1">
+            <label htmlFor="nfield-phone" className="flex items-center gap-2 text-lg font-display font-black text-slate-900 mb-1">
               <Phone className="w-5 h-5 text-blue-700" />
               Business phone
               <span className="text-base font-bold text-blue-800 bg-blue-100 border-2 border-blue-700 rounded-full px-2 py-0.5">
                 Required
               </span>
             </label>
-            <p className="text-base text-navy-600 mb-2">
+            <p className="text-base text-slate-900-600 mb-2">
               The main number seniors will call.
             </p>
             <input
@@ -886,18 +886,18 @@ export function NewListingForm() {
               onChange={onChange("phone")}
               onBlur={onBlur("phone")}
               aria-invalid={Boolean(errFor("phone"))}
-              className="w-full min-h-touch px-4 py-3 text-lg bg-white text-navy border-2 border-navy-300 rounded-lg focus:border-blue-700 focus:ring-4 focus:ring-blue-100 placeholder:text-muted"
+              className="w-full min-h-touch px-4 py-3 text-lg bg-white text-slate-900 border-2 border-slate-900-300 rounded-lg focus:border-blue-700 focus:ring-4 focus:ring-blue-100 placeholder:text-slate-600"
               placeholder="(416) 555-0142"
             />
             {errFor("phone") && <p className="mt-2 text-base text-red-700 font-semibold">{errFor("phone")}</p>}
           </div>
-          <div className="rounded-lg border-2 border-border bg-stone-50 p-4 space-y-4">
-            <p className="text-base font-semibold text-navy">
-              List a Contact <span className="font-normal text-muted">(Optional — leave blank to skip)</span>
+          <div className="rounded-lg border-2 border-slate-200 bg-stone-50 p-4 space-y-4">
+            <p className="text-base font-semibold text-slate-900">
+              List a Contact <span className="font-normal text-slate-600">(Optional — leave blank to skip)</span>
             </p>
             <div className="grid sm:grid-cols-2 gap-4">
               <div>
-                <label htmlFor="nfield-contactName" className="block text-base font-bold text-navy mb-2">
+                <label htmlFor="nfield-contactName" className="block text-base font-bold text-slate-900 mb-2">
                   Contact name
                 </label>
                 <input
@@ -906,12 +906,12 @@ export function NewListingForm() {
                   autoComplete="name"
                   value={form.contactName}
                   onChange={onChange("contactName")}
-                  className="w-full min-h-touch px-4 py-3 text-lg bg-white text-navy border-2 border-navy-300 rounded-lg focus:border-blue-700 focus:ring-4 focus:ring-blue-100 placeholder:text-muted"
+                  className="w-full min-h-touch px-4 py-3 text-lg bg-white text-slate-900 border-2 border-slate-900-300 rounded-lg focus:border-blue-700 focus:ring-4 focus:ring-blue-100 placeholder:text-slate-600"
                   placeholder="e.g. Lisa Chen, Manager"
                 />
               </div>
               <div>
-                <label htmlFor="nfield-contactPhone" className="block text-base font-bold text-navy mb-2">
+                <label htmlFor="nfield-contactPhone" className="block text-base font-bold text-slate-900 mb-2">
                   Contact phone
                 </label>
                 <input
@@ -920,7 +920,7 @@ export function NewListingForm() {
                   autoComplete="tel-national"
                   value={form.contactPhone}
                   onChange={onChange("contactPhone")}
-                  className="w-full min-h-touch px-4 py-3 text-lg bg-white text-navy border-2 border-navy-300 rounded-lg focus:border-blue-700 focus:ring-4 focus:ring-blue-100 placeholder:text-muted"
+                  className="w-full min-h-touch px-4 py-3 text-lg bg-white text-slate-900 border-2 border-slate-900-300 rounded-lg focus:border-blue-700 focus:ring-4 focus:ring-blue-100 placeholder:text-slate-600"
                   placeholder="(416) 555-0143"
                 />
               </div>
@@ -928,7 +928,7 @@ export function NewListingForm() {
           </div>
         </fieldset>
         <div>
-          <label htmlFor="nfield-email" className="block text-base font-bold text-navy mb-2">
+          <label htmlFor="nfield-email" className="block text-base font-bold text-slate-900 mb-2">
             Email
           </label>
           <input
@@ -939,7 +939,7 @@ export function NewListingForm() {
             onChange={onChange("email")}
             onBlur={onBlur("email")}
             aria-invalid={Boolean(errFor("email"))}
-            className="w-full min-h-touch px-4 py-3 text-lg bg-white text-navy border-2 border-navy-300 rounded-lg focus:border-blue-700 focus:ring-4 focus:ring-blue-100 placeholder:text-muted"
+            className="w-full min-h-touch px-4 py-3 text-lg bg-white text-slate-900 border-2 border-slate-900-300 rounded-lg focus:border-blue-700 focus:ring-4 focus:ring-blue-100 placeholder:text-slate-600"
             placeholder="you@business.ca"
           />
           {errFor("email") && <p className="mt-2 text-base text-red-700 font-semibold">{errFor("email")}</p>}
@@ -947,7 +947,7 @@ export function NewListingForm() {
 
         <div className="grid sm:grid-cols-2 gap-4">
           <div>
-            <label htmlFor="nfield-website" className="block text-base font-bold text-navy mb-2">
+            <label htmlFor="nfield-website" className="block text-base font-bold text-slate-900 mb-2">
               Website (optional)
             </label>
             <input
@@ -955,7 +955,7 @@ export function NewListingForm() {
               type="url"
               value={form.website}
               onChange={onChange("website")}
-              className="w-full min-h-touch px-4 py-3 text-lg bg-white text-navy border-2 border-navy-300 rounded-lg focus:border-blue-700 focus:ring-4 focus:ring-blue-100 placeholder:text-muted"
+              className="w-full min-h-touch px-4 py-3 text-lg bg-white text-slate-900 border-2 border-slate-900-300 rounded-lg focus:border-blue-700 focus:ring-4 focus:ring-blue-100 placeholder:text-slate-600"
               placeholder="https://yourbusiness.ca"
             />
           </div>
@@ -963,19 +963,19 @@ export function NewListingForm() {
 
         {/* Cost (optional) — useful for services with a set price */}
         <fieldset>
-          <legend className="text-base font-bold text-navy mb-1">
+          <legend className="text-base font-bold text-slate-900 mb-1">
             Cost (optional)
-            <span className="ml-2 text-base font-normal text-muted">
+            <span className="ml-2 text-base font-normal text-slate-600">
               If you have a set price, list it here
             </span>
           </legend>
           <div className="grid sm:grid-cols-[1fr_1fr] gap-4">
             <div>
-              <label htmlFor="nfield-cost" className="block text-base font-bold text-navy mb-2">
+              <label htmlFor="nfield-cost" className="block text-base font-bold text-slate-900 mb-2">
                 Amount
               </label>
               <div className="relative">
-                <span className="absolute left-3 top-1/2 -translate-y-1/2 text-lg text-muted font-bold">
+                <span className="absolute left-3 top-1/2 -translate-y-1/2 text-lg text-slate-600 font-bold">
                   $
                 </span>
                 <input
@@ -984,20 +984,20 @@ export function NewListingForm() {
                   inputMode="decimal"
                   value={form.cost}
                   onChange={onChange("cost")}
-                  className="w-full min-h-touch pl-9 pr-4 py-3 text-lg bg-white text-navy border-2 border-navy-300 rounded-lg focus:border-blue-700 focus:ring-4 focus:ring-blue-100 placeholder:text-muted"
+                  className="w-full min-h-touch pl-9 pr-4 py-3 text-lg bg-white text-slate-900 border-2 border-slate-900-300 rounded-lg focus:border-blue-700 focus:ring-4 focus:ring-blue-100 placeholder:text-slate-600"
                   placeholder="e.g. 75"
                 />
               </div>
             </div>
             <div>
-              <label htmlFor="nfield-costUnit" className="block text-base font-bold text-navy mb-2">
+              <label htmlFor="nfield-costUnit" className="block text-base font-bold text-slate-900 mb-2">
                 Per
               </label>
               <select
                 id="nfield-costUnit"
                 value={form.costUnit}
                 onChange={onChange("costUnit")}
-                className="w-full min-h-touch px-4 py-3 text-lg bg-white text-navy border-2 border-navy-300 rounded-lg focus:border-blue-700 focus:ring-4 focus:ring-blue-100"
+                className="w-full min-h-touch px-4 py-3 text-lg bg-white text-slate-900 border-2 border-slate-900-300 rounded-lg focus:border-blue-700 focus:ring-4 focus:ring-blue-100"
               >
                 <option value="">Choose…</option>
                 <option value="per-hour">Per hour</option>
@@ -1011,9 +1011,9 @@ export function NewListingForm() {
             </div>
             {form.costUnit === "other" && (
               <div className="sm:col-span-2">
-                <label htmlFor="nfield-costUnitOther" className="block text-base font-bold text-navy mb-2">
+                <label htmlFor="nfield-costUnitOther" className="block text-base font-bold text-slate-900 mb-2">
                   Type your unit
-                  <span className="ml-2 text-base font-normal text-muted">
+                  <span className="ml-2 text-base font-normal text-slate-600">
                     e.g. "per visit", "per class", "per month"
                   </span>
                 </label>
@@ -1023,7 +1023,7 @@ export function NewListingForm() {
                   maxLength={40}
                   value={form.costUnitOther}
                   onChange={onChange("costUnitOther")}
-                  className="w-full min-h-touch px-4 py-3 text-lg bg-white text-navy border-2 border-navy-300 rounded-lg focus:border-blue-700 focus:ring-4 focus:ring-blue-100 placeholder:text-muted"
+                  className="w-full min-h-touch px-4 py-3 text-lg bg-white text-slate-900 border-2 border-slate-900-300 rounded-lg focus:border-blue-700 focus:ring-4 focus:ring-blue-100 placeholder:text-slate-600"
                   placeholder="per visit"
                 />
               </div>
@@ -1034,11 +1034,11 @@ export function NewListingForm() {
         {/* Capacity — only relevant for events. User picks "Unlimited"
             or "Limited to" with a number of guests. */}
         {form.type === "event" && (
-          <fieldset className="rounded-lg border-2 border-border bg-white p-4 space-y-3">
-            <legend className="text-base font-bold text-navy px-2">
+          <fieldset className="rounded-lg border-2 border-slate-200 bg-white p-4 space-y-3">
+            <legend className="text-base font-bold text-slate-900 px-2">
               Space Limited to
             </legend>
-            <p className="text-base text-muted -mt-1">
+            <p className="text-base text-slate-600 -mt-1">
               Tell families if there's a cap on how many guests can attend.
             </p>
             <div className="flex flex-wrap gap-4">
@@ -1053,7 +1053,7 @@ export function NewListingForm() {
                   }
                   className="w-5 h-5"
                 />
-                <span className="text-base font-semibold text-navy">
+                <span className="text-base font-semibold text-slate-900">
                   Unlimited — anyone can come
                 </span>
               </label>
@@ -1066,7 +1066,7 @@ export function NewListingForm() {
                   onChange={() => setForm((prev) => ({ ...prev, capacityMode: "limited" }))}
                   className="w-5 h-5"
                 />
-                <span className="text-base font-semibold text-navy">Limited to</span>
+                <span className="text-base font-semibold text-slate-900">Limited to</span>
                 {form.capacityMode === "limited" && (
                   <input
                     id="nfield-capacityLimit"
@@ -1075,13 +1075,13 @@ export function NewListingForm() {
                     max={1000}
                     value={form.capacityLimit}
                     onChange={onChange("capacityLimit")}
-                    className="ml-1 w-28 min-h-touch px-3 py-2 text-lg bg-white text-navy border-2 border-navy-300 rounded-lg focus:border-blue-700 focus:ring-4 focus:ring-blue-100 placeholder:text-muted"
+                    className="ml-1 w-28 min-h-touch px-3 py-2 text-lg bg-white text-slate-900 border-2 border-slate-900-300 rounded-lg focus:border-blue-700 focus:ring-4 focus:ring-blue-100 placeholder:text-slate-600"
                     placeholder="e.g. 20"
                     aria-label="Maximum number of guests"
                   />
                 )}
                 {form.capacityMode === "limited" && (
-                  <span className="text-base text-muted">guests</span>
+                  <span className="text-base text-slate-600">guests</span>
                 )}
               </label>
             </div>
@@ -1091,11 +1091,11 @@ export function NewListingForm() {
         {/* Accessibility — for both events and in-person services.
             Common access checkboxes + a free-text "Other" notes field. */}
         {(form.type === "event" || form.type === "service") && (
-          <fieldset className="rounded-lg border-2 border-border bg-white p-4 space-y-4">
-            <legend className="text-base font-bold text-navy px-2 flex items-center gap-2">
+          <fieldset className="rounded-lg border-2 border-slate-200 bg-white p-4 space-y-4">
+            <legend className="text-base font-bold text-slate-900 px-2 flex items-center gap-2">
               <Accessibility className="w-5 h-5" /> Accessibility
             </legend>
-            <p className="text-base text-muted -mt-1">
+            <p className="text-base text-slate-600 -mt-1">
               Check everything that's true. Helps families with mobility, hearing, vision, or sensory needs decide if this is right for them.
             </p>
             <div className="grid sm:grid-cols-2 gap-3">
@@ -1115,7 +1115,7 @@ export function NewListingForm() {
                     "flex items-center gap-3 p-3 rounded-lg border-2 cursor-pointer transition-colors",
                     form.accessibility[key]
                       ? "border-blue-700 bg-blue-50"
-                      : "border-border bg-white hover:bg-stone-50",
+                      : "border-slate-200 bg-white hover:bg-stone-50",
                   ].join(" ")}
                 >
                   <input
@@ -1129,13 +1129,13 @@ export function NewListingForm() {
                     }
                     className="w-5 h-5 shrink-0"
                   />
-                  <span className="text-base font-semibold text-navy">{label}</span>
+                  <span className="text-base font-semibold text-slate-900">{label}</span>
                 </label>
               ))}
             </div>
             <div>
-              <label htmlFor="nfield-accessibilityNotes" className="block text-base font-bold text-navy mb-2">
-                Other accessibility notes <span className="font-normal text-muted">(optional)</span>
+              <label htmlFor="nfield-accessibilityNotes" className="block text-base font-bold text-slate-900 mb-2">
+                Other accessibility notes <span className="font-normal text-slate-600">(optional)</span>
               </label>
               <textarea
                 id="nfield-accessibilityNotes"
@@ -1143,7 +1143,7 @@ export function NewListingForm() {
                 maxLength={300}
                 value={form.accessibilityNotes}
                 onChange={onChange("accessibilityNotes")}
-                className="w-full min-h-touch px-4 py-3 text-lg bg-white text-navy border-2 border-navy-300 rounded-lg focus:border-blue-700 focus:ring-4 focus:ring-blue-100 placeholder:text-muted"
+                className="w-full min-h-touch px-4 py-3 text-lg bg-white text-slate-900 border-2 border-slate-900-300 rounded-lg focus:border-blue-700 focus:ring-4 focus:ring-blue-100 placeholder:text-slate-600"
                 placeholder="e.g. Sign-language interpreter on request, scent-free environment, step-free entrance at the side door."
               />
             </div>
@@ -1154,10 +1154,10 @@ export function NewListingForm() {
             hidden until the user clicks "Pick languages". Picked languages
             appear in a separate "Selected" panel with × buttons to remove. */}
         <fieldset>
-          <legend className="text-base font-bold text-navy mb-1 flex items-center gap-2">
+          <legend className="text-base font-bold text-slate-900 mb-1 flex items-center gap-2">
             <Languages className="w-5 h-5" /> Languages spoken
           </legend>
-          <p className="text-base text-muted mb-3">
+          <p className="text-base text-slate-600 mb-3">
             Helps families find you. You can pick more than one.
           </p>
 
@@ -1171,7 +1171,7 @@ export function NewListingForm() {
               "inline-flex items-center gap-2 min-h-touch px-5 py-3 text-base font-semibold border-2 rounded-lg",
               langPanelOpen
                 ? "border-blue-700 bg-blue-50 text-blue-800"
-                : "border-navy-300 bg-white text-navy-600 hover:bg-stone-100",
+                : "border-slate-900-300 bg-white text-slate-900-600 hover:bg-stone-100",
             ].join(" ")}
           >
             <Languages className="w-5 h-5" />
@@ -1187,9 +1187,9 @@ export function NewListingForm() {
           {langPanelOpen && (
             <div
               id="nfield-languages-panel"
-              className="mt-3 rounded-lg border-2 border-border bg-stone-50 p-4"
+              className="mt-3 rounded-lg border-2 border-slate-200 bg-stone-50 p-4"
             >
-              <p className="text-base font-semibold text-navy mb-2">
+              <p className="text-base font-semibold text-slate-900 mb-2">
                 Tap a language to add it. Tap again to remove.
               </p>
               <div className="flex flex-wrap gap-2">
@@ -1212,7 +1212,7 @@ export function NewListingForm() {
                         "min-h-touch px-3 py-2 text-base font-semibold border-2 rounded-lg transition-colors",
                         active
                           ? "bg-blue-700 text-white border-blue-700"
-                          : "bg-white text-navy-600 border-navy-300 hover:bg-stone-100",
+                          : "bg-white text-slate-900-600 border-slate-900-300 hover:bg-stone-100",
                       ].join(" ")}
                     >
                       {active && <Check className="w-4 h-4 inline mr-1" strokeWidth={3} />}
@@ -1227,10 +1227,10 @@ export function NewListingForm() {
           {/* Selected-languages panel — shows what was picked, with × to remove */}
           {(form.languages.length > 0 || form.otherLanguage.trim().length > 0) && (
             <div className="mt-3 rounded-lg border-2 border-blue-700 bg-blue-50 p-4">
-              <p className="text-base font-semibold text-navy mb-2 flex items-center gap-2">
+              <p className="text-base font-semibold text-slate-900 mb-2 flex items-center gap-2">
                 <Check className="w-4 h-4 text-blue-700" />
                 You speak
-                <span className="text-base font-normal text-muted">
+                <span className="text-base font-normal text-slate-600">
                   ({form.languages.length + (form.otherLanguage.trim() ? 1 : 0)})
                 </span>
               </p>
@@ -1238,7 +1238,7 @@ export function NewListingForm() {
                 {form.languages.map((code) => (
                   <span
                     key={code}
-                    className="inline-flex items-center gap-1 min-h-touch pl-3 pr-1 py-1 text-base font-semibold bg-white text-navy border-2 border-blue-700 rounded-lg"
+                    className="inline-flex items-center gap-1 min-h-touch pl-3 pr-1 py-1 text-base font-semibold bg-white text-slate-900 border-2 border-blue-700 rounded-lg"
                   >
                     {languageName(code)}
                     <button
@@ -1250,20 +1250,20 @@ export function NewListingForm() {
                           languages: prev.languages.filter((c) => c !== code),
                         }))
                       }
-                      className="ml-1 w-7 h-7 inline-flex items-center justify-center text-muted hover:text-red-700 hover:bg-red-50 rounded"
+                      className="ml-1 w-7 h-7 inline-flex items-center justify-center text-slate-600 hover:text-red-700 hover:bg-red-50 rounded"
                     >
                       <X className="w-4 h-4" strokeWidth={2.5} />
                     </button>
                   </span>
                 ))}
                 {form.otherLanguage.trim() && (
-                  <span className="inline-flex items-center gap-1 min-h-touch pl-3 pr-1 py-1 text-base font-semibold bg-white text-navy border-2 border-blue-700 rounded-lg">
+                  <span className="inline-flex items-center gap-1 min-h-touch pl-3 pr-1 py-1 text-base font-semibold bg-white text-slate-900 border-2 border-blue-700 rounded-lg">
                     {form.otherLanguage}
                     <button
                       type="button"
                       aria-label={`Remove ${form.otherLanguage}`}
                       onClick={() => setForm((prev) => ({ ...prev, otherLanguage: "" }))}
-                      className="ml-1 w-7 h-7 inline-flex items-center justify-center text-muted hover:text-red-700 hover:bg-red-50 rounded"
+                      className="ml-1 w-7 h-7 inline-flex items-center justify-center text-slate-600 hover:text-red-700 hover:bg-red-50 rounded"
                     >
                       <X className="w-4 h-4" strokeWidth={2.5} />
                     </button>
@@ -1276,8 +1276,8 @@ export function NewListingForm() {
           {/* Free-text "Other language" — always visible so the user can type
               even without opening the chip list */}
           <div className="mt-4">
-            <label htmlFor="nfield-otherLanguage" className="block text-base font-bold text-navy mb-2">
-              Other language <span className="font-normal text-muted">(optional, type your own)</span>
+            <label htmlFor="nfield-otherLanguage" className="block text-base font-bold text-slate-900 mb-2">
+              Other language <span className="font-normal text-slate-600">(optional, type your own)</span>
             </label>
             <input
               id="nfield-otherLanguage"
@@ -1285,7 +1285,7 @@ export function NewListingForm() {
               list="other-languages"
               value={form.otherLanguage}
               onChange={onChange("otherLanguage")}
-              className="w-full min-h-touch px-4 py-3 text-lg bg-white text-navy border-2 border-navy-300 rounded-lg focus:border-blue-700 focus:ring-4 focus:ring-blue-100 placeholder:text-muted"
+              className="w-full min-h-touch px-4 py-3 text-lg bg-white text-slate-900 border-2 border-slate-900-300 rounded-lg focus:border-blue-700 focus:ring-4 focus:ring-blue-100 placeholder:text-slate-600"
               placeholder="e.g. Maltese"
             />
             <datalist id="other-languages">
@@ -1297,50 +1297,50 @@ export function NewListingForm() {
         </fieldset>
 
         <div>
-          <label htmlFor="nfield-image" className="block text-base font-bold text-navy mb-2">
+          <label htmlFor="nfield-image" className="block text-base font-bold text-slate-900 mb-2">
             Image URL (optional)
           </label>
           <div className="relative">
-            <ImageIcon className="w-5 h-5 absolute left-3 top-1/2 -translate-y-1/2 text-muted" />
+            <ImageIcon className="w-5 h-5 absolute left-3 top-1/2 -translate-y-1/2 text-slate-600" />
             <input
               id="nfield-image"
               type="url"
               value={form.image}
               onChange={onChange("image")}
-              className="w-full min-h-touch pl-11 pr-4 py-3 text-lg bg-white text-navy border-2 border-navy-300 rounded-lg focus:border-blue-700 focus:ring-4 focus:ring-blue-100 placeholder:text-muted"
+              className="w-full min-h-touch pl-11 pr-4 py-3 text-lg bg-white text-slate-900 border-2 border-slate-900-300 rounded-lg focus:border-blue-700 focus:ring-4 focus:ring-blue-100 placeholder:text-slate-600"
               placeholder="https://… (link to a photo of your service)"
             />
           </div>
-          <p className="mt-1 text-base text-muted">
+          <p className="mt-1 text-base text-slate-600">
             Paste a link to a photo (your website, Facebook, an image host). We&apos;ll show a placeholder until you add one.
           </p>
         </div>
 
         <div>
-          <label htmlFor="nfield-tags" className="block text-base font-bold text-navy mb-2">
+          <label htmlFor="nfield-tags" className="block text-base font-bold text-slate-900 mb-2">
             Tags (optional)
           </label>
           <div className="relative">
-            <TagIcon className="w-5 h-5 absolute left-3 top-1/2 -translate-y-1/2 text-muted" />
+            <TagIcon className="w-5 h-5 absolute left-3 top-1/2 -translate-y-1/2 text-slate-600" />
             <input
               id="nfield-tags"
               type="text"
               value={form.tags}
               onChange={onChange("tags")}
-              className="w-full min-h-touch pl-11 pr-4 py-3 text-lg bg-white text-navy border-2 border-navy-300 rounded-lg focus:border-blue-700 focus:ring-4 focus:ring-blue-100 placeholder:text-muted"
+              className="w-full min-h-touch pl-11 pr-4 py-3 text-lg bg-white text-slate-900 border-2 border-slate-900-300 rounded-lg focus:border-blue-700 focus:ring-4 focus:ring-blue-100 placeholder:text-slate-600"
               placeholder="e.g. 24/7, Mobile, Veterans, Wheelchair-accessible"
             />
           </div>
-          <p className="mt-1 text-base text-muted">
+          <p className="mt-1 text-base text-slate-600">
             Up to 8 short tags, separated by commas. Helps seniors find you in search.
           </p>
         </div>
 
         {/* Refund + clarify policy */}
-        <div className="rounded-lg border-2 border-navy-300 bg-stone-50 p-5 space-y-4">
+        <div className="rounded-lg border-2 border-slate-900-300 bg-stone-50 p-5 space-y-4">
           <div className="flex items-start gap-3">
             <ShieldCheck className="w-5 h-5 mt-0.5 text-blue-700 shrink-0" />
-            <p className="text-base text-navy-600">
+            <p className="text-base text-slate-900-600">
               Listings are reviewed by our team within 24 hours.{" "}
               <strong>Should your posting not be approved, you will receive a full refund.</strong>{" "}
               Thank you for choosing to enhance the lives of seniors.
@@ -1357,7 +1357,7 @@ export function NewListingForm() {
               onBlur={() => setTouched((t) => ({ ...t, agreed: true }))}
               className="mt-1 w-5 h-5 shrink-0"
             />
-            <span className="text-base text-navy-600">
+            <span className="text-base text-slate-900-600">
               I understand I may be contacted for clarification.
             </span>
           </label>
@@ -1372,7 +1372,7 @@ export function NewListingForm() {
               onBlur={() => setTouched((t) => ({ ...t, agreed: true }))}
               className="mt-1 w-5 h-5 shrink-0"
             />
-            <span className="text-base text-navy-600">
+            <span className="text-base text-slate-900-600">
               I agree to the listing guidelines and the{" "}
               <Link href="/terms/" className="font-semibold text-blue-700 underline hover:text-blue-800">
                 Terms of Service
@@ -1383,8 +1383,8 @@ export function NewListingForm() {
           {errFor("agreed") && <p className="text-base text-red-700 font-semibold">{errFor("agreed")}</p>}
         </div>
 
-        <div className="flex items-start gap-2 text-base text-muted">
-          <Info className="w-4 h-4 mt-0.5 text-muted shrink-0" />
+        <div className="flex items-start gap-2 text-base text-slate-600">
+          <Info className="w-4 h-4 mt-0.5 text-slate-600 shrink-0" />
           <span>
             You can edit or delete this listing any time from your dashboard.
           </span>
@@ -1393,7 +1393,7 @@ export function NewListingForm() {
         <div className="pt-2 flex flex-col-reverse sm:flex-row gap-3 sm:items-center sm:justify-between">
           <Link
             href="/list-business/dashboard/"
-            className="inline-flex items-center justify-center gap-2 min-h-touch px-5 py-3 text-base font-semibold text-navy-600 bg-white border-2 border-navy-300 rounded-lg hover:bg-stone-100"
+            className="inline-flex items-center justify-center gap-2 min-h-touch px-5 py-3 text-base font-semibold text-slate-900-600 bg-white border-2 border-slate-900-300 rounded-lg hover:bg-stone-100"
           >
             Cancel
           </Link>
@@ -1409,7 +1409,7 @@ export function NewListingForm() {
             <ArrowRight className="w-5 h-5" />
           </button>
         </div>
-        <p className="text-base text-muted sm:text-right -mt-1">
+        <p className="text-base text-slate-600 sm:text-right -mt-1">
           Step 1 of 2 — you'll review the preview, then approve before we send it.
         </p>
       </form>
@@ -1513,10 +1513,10 @@ function PreviewModal({
         className="bg-white rounded-lg max-w-3xl w-full my-4 sm:my-8"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center justify-between p-4 border-b-2 border-border sticky top-0 bg-white rounded-t-lg z-10">
+        <div className="flex items-center justify-between p-4 border-b-2 border-slate-200 sticky top-0 bg-white rounded-t-lg z-10">
           <div>
             <p className="text-base font-semibold text-blue-700">Preview</p>
-            <h2 id="preview-title" className="text-xl font-display font-medium text-navy">
+            <h2 id="preview-title" className="text-xl font-display font-medium text-slate-900">
               How seniors will see your listing
             </h2>
           </div>
@@ -1524,7 +1524,7 @@ function PreviewModal({
             type="button"
             onClick={onClose}
             aria-label="Close preview"
-            className="p-2 text-navy-600 hover:text-navy"
+            className="p-2 text-slate-900-600 hover:text-slate-900"
           >
             <X className="w-6 h-6" />
           </button>
@@ -1532,8 +1532,8 @@ function PreviewModal({
 
         <div className="p-4 sm:p-6 space-y-6">
           {/* Directory card preview */}
-          <article className="bg-white border-2 border-navy rounded-lg overflow-hidden">
-            <div className="relative aspect-[4/3] bg-stone-100 border-b-2 border-navy">
+          <article className="bg-white border-2 border-slate-900 rounded-lg overflow-hidden">
+            <div className="relative aspect-[4/3] bg-stone-100 border-b-2 border-slate-900">
               {/* Using a regular <img> so we don't need to know the next/image
                   remote-pattern config. */}
               {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -1548,14 +1548,14 @@ function PreviewModal({
             </div>
             <div className="p-4 space-y-3">
               <div className="flex items-start justify-between gap-2">
-                <h3 className="text-xl font-display font-medium text-navy">
+                <h3 className="text-xl font-display font-medium text-slate-900">
                   {form.name || "Listing name"}
                 </h3>
               </div>
               {form.tagline && (
-                <p className="text-base text-muted">{form.tagline}</p>
+                <p className="text-base text-slate-600">{form.tagline}</p>
               )}
-              <div className="flex items-center gap-1 text-base text-navy-600 flex-wrap">
+              <div className="flex items-center gap-1 text-base text-slate-900-600 flex-wrap">
                 <MapPin className="w-4 h-4" />
                 <span>
                   {form.city || "City"}
@@ -1569,18 +1569,18 @@ function PreviewModal({
                 )}
               </div>
               {form.description && (
-                <p className="text-base text-navy-600 whitespace-pre-line">
+                <p className="text-base text-slate-900-600 whitespace-pre-line">
                   {form.description}
                 </p>
               )}
-              <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-border">
+              <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-slate-200">
                 {costLabel && (
                   <span className="text-base font-bold text-blue-700">
                     {costLabel}
                   </span>
                 )}
                 {(signup?.account?.businessName || "Your business") && (
-                  <span className="text-base text-muted">
+                  <span className="text-base text-slate-600">
                     · {signup?.account?.businessName || "Your business"}
                   </span>
                 )}
@@ -1595,7 +1595,7 @@ function PreviewModal({
                     .map((tag) => (
                       <span
                         key={tag}
-                        className="text-base px-2 py-0.5 bg-stone-100 border border-navy-300 rounded"
+                        className="text-base px-2 py-0.5 bg-stone-100 border border-slate-900-300 rounded"
                       >
                         {tag}
                       </span>
@@ -1603,18 +1603,18 @@ function PreviewModal({
                 </div>
               )}
               {languageChips.length > 0 && (
-                <div className="flex items-start gap-2 pt-2 border-t border-border">
+                <div className="flex items-start gap-2 pt-2 border-t border-slate-200">
                   <Languages className="w-4 h-4 mt-0.5 text-blue-700 shrink-0" />
-                  <p className="text-base text-navy-600">
+                  <p className="text-base text-slate-900-600">
                     <span className="font-bold">Speaks: </span>
                     {languageChips.join(", ")}
                   </p>
                 </div>
               )}
               {form.type === "event" && (form.capacityMode === "unlimited" || (form.capacityMode === "limited" && form.capacityLimit)) && (
-                <div className="flex items-start gap-2 pt-2 border-t border-border">
+                <div className="flex items-start gap-2 pt-2 border-t border-slate-200">
                   <Users className="w-4 h-4 mt-0.5 text-blue-700 shrink-0" />
-                  <p className="text-base text-navy-600">
+                  <p className="text-base text-slate-900-600">
                     {form.capacityMode === "unlimited" ? (
                       <><span className="font-bold">Capacity:</span> unlimited</>
                     ) : (
@@ -1624,15 +1624,15 @@ function PreviewModal({
                 </div>
               )}
               {(pickedAccess.length > 0 || form.accessibilityNotes.trim()) && (
-                <div className="flex items-start gap-2 pt-2 border-t border-border">
+                <div className="flex items-start gap-2 pt-2 border-t border-slate-200">
                   <Accessibility className="w-4 h-4 mt-0.5 text-blue-700 shrink-0" />
-                  <p className="text-base text-navy-600">
+                  <p className="text-base text-slate-900-600">
                     <span className="font-bold">Accessibility: </span>
                     {[...pickedAccess, form.accessibilityNotes.trim()].filter(Boolean).join("; ")}
                   </p>
                 </div>
               )}
-              <div className="flex flex-col sm:flex-row gap-2 pt-3 border-t border-border">
+              <div className="flex flex-col sm:flex-row gap-2 pt-3 border-t border-slate-200">
                 <a
                   href={`tel:${form.phone.replace(/\D/g, "")}`}
                   aria-label={`Call ${form.name} at ${form.phone}`}
@@ -1643,7 +1643,7 @@ function PreviewModal({
                 <a
                   href={`mailto:${form.email}`}
                   aria-label={`Email ${form.name}`}
-                  className="inline-flex items-center justify-center gap-2 min-h-touch px-4 py-2 text-base font-bold bg-white text-navy border-2 border-navy rounded-lg"
+                  className="inline-flex items-center justify-center gap-2 min-h-touch px-4 py-2 text-base font-bold bg-white text-slate-900 border-2 border-slate-900 rounded-lg"
                 >
                   <Mail className="w-4 h-4" /> Email
                 </a>
@@ -1651,7 +1651,7 @@ function PreviewModal({
                   <a
                     href={`tel:${form.contactPhone.replace(/\D/g, "")}`}
                     aria-label={`Call the contact at ${form.contactPhone}`}
-                    className="inline-flex items-center justify-center gap-2 min-h-touch px-4 py-2 text-base font-bold bg-white text-navy border-2 border-navy-300 rounded-lg"
+                    className="inline-flex items-center justify-center gap-2 min-h-touch px-4 py-2 text-base font-bold bg-white text-slate-900 border-2 border-slate-900-300 rounded-lg"
                   >
                     <Phone className="w-4 h-4" /> {form.contactPhone}
                   </a>
@@ -1661,7 +1661,7 @@ function PreviewModal({
                     href={form.website}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-2 min-h-touch px-4 py-2 text-base font-bold bg-white text-navy border-2 border-navy-300 rounded-lg"
+                    className="inline-flex items-center justify-center gap-2 min-h-touch px-4 py-2 text-base font-bold bg-white text-slate-900 border-2 border-slate-900-300 rounded-lg"
                   >
                     Website
                   </a>
@@ -1671,7 +1671,7 @@ function PreviewModal({
           </article>
 
           {/* Category + service area line */}
-          <div className="bg-stone-50 border-2 border-border rounded-lg p-4 text-base text-navy-600">
+          <div className="bg-stone-50 border-2 border-slate-200 rounded-lg p-4 text-base text-slate-900-600">
             <p className="flex items-center gap-2 flex-wrap">
               <span className="font-bold">Category:</span>
               {cat ? (
@@ -1682,7 +1682,7 @@ function PreviewModal({
               ) : (
                 <span>Not selected</span>
               )}
-              {sub && <span className="text-muted">· {sub.name}</span>}
+              {sub && <span className="text-slate-600">· {sub.name}</span>}
             </p>
             {form.serviceArea && (
               <p className="mt-1">
@@ -1696,7 +1696,7 @@ function PreviewModal({
             </p>
           </div>
 
-          <p className="text-base text-muted">
+          <p className="text-base text-slate-600">
             This is a preview. Your listing will look like this on{" "}
             <Link href="/" className="font-semibold text-blue-700 underline hover:text-blue-800">
               onlyforseniors.ca
@@ -1705,15 +1705,15 @@ function PreviewModal({
           </p>
         </div>
 
-        <div className="flex flex-col sm:flex-row gap-3 sm:items-center sm:justify-between p-4 border-t-2 border-border bg-stone-50 rounded-b-lg">
-          <p className="text-base text-muted">
-            <span className="font-bold text-navy">Step 2 of 2</span> — review carefully, then approve to send.
+        <div className="flex flex-col sm:flex-row gap-3 sm:items-center sm:justify-between p-4 border-t-2 border-slate-200 bg-stone-50 rounded-b-lg">
+          <p className="text-base text-slate-600">
+            <span className="font-bold text-slate-900">Step 2 of 2</span> — review carefully, then approve to send.
           </p>
           <div className="flex flex-col sm:flex-row gap-3">
             <button
               type="button"
               onClick={onClose}
-              className="inline-flex items-center justify-center min-h-touch px-5 py-3 text-base font-semibold text-navy-600 bg-white border-2 border-navy-300 rounded-lg hover:bg-stone-100"
+              className="inline-flex items-center justify-center min-h-touch px-5 py-3 text-base font-semibold text-slate-900-600 bg-white border-2 border-slate-900-300 rounded-lg hover:bg-stone-100"
             >
               Back to edit
             </button>
@@ -1721,7 +1721,7 @@ function PreviewModal({
               type="button"
               onClick={onApprove}
               disabled={submitting}
-              className="inline-flex items-center justify-center gap-2 min-h-touch px-7 py-3 text-lg font-bold text-white bg-blue-700 border-2 border-blue-700 rounded-lg hover:bg-blue-800 disabled:bg-stone-500 disabled:border-navy-300"
+              className="inline-flex items-center justify-center gap-2 min-h-touch px-7 py-3 text-lg font-bold text-white bg-blue-700 border-2 border-blue-700 rounded-lg hover:bg-blue-800 disabled:bg-stone-500 disabled:border-slate-900-300"
             >
               {submitting ? (
                 "Approving & sending…"

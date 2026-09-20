@@ -14,20 +14,20 @@ export default function ListBusinessPage() {
 
       <div className="max-w-3xl mx-auto px-4 py-10">
         <div className="mb-6">
-          <p className="text-base font-semibold text-navy-600 mb-2">
+          <p className="text-base font-semibold text-slate-900-600 mb-2">
             Step 1 of 4
           </p>
-          <h1 className="text-3xl sm:text-4xl font-display font-medium text-navy">
+          <h1 className="text-3xl sm:text-4xl font-display font-medium text-slate-900">
             Create your business account
           </h1>
-          <p className="mt-3 text-lg text-muted">
+          <p className="mt-3 text-lg text-slate-600">
             This takes about 60 seconds. You can save and come back any time.
           </p>
         </div>
 
         <SignupForm />
 
-        <p className="mt-6 text-base text-muted">
+        <p className="mt-6 text-base text-slate-600">
           Already have an account?{" "}
           <a
             href="mailto:hello@onlyforseniors.ca"

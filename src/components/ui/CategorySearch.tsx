@@ -51,7 +51,7 @@ export function CategorySearch({ categories, placeholder }: Props) {
       className="flex flex-col sm:flex-row gap-2"
     >
       <div className="flex-1 flex items-center bg-white border-2 border-stone-900 rounded-full min-h-touch px-4">
-        <Search className="w-5 h-5 text-muted flex-shrink-0" strokeWidth={2} />
+        <Search className="w-5 h-5 text-slate-600 flex-shrink-0" strokeWidth={2} />
         <input
           ref={inputRef}
           type="text"
@@ -67,7 +67,7 @@ export function CategorySearch({ categories, placeholder }: Props) {
       </div>
       <button
         type="submit"
-        className="px-6 py-3 bg-navy text-white border-2 border-navy rounded-full font-display font-medium text-lg hover:bg-stone-800 min-h-touch"
+        className="px-6 py-3 bg-navy text-white border-2 border-slate-900 rounded-full font-display font-medium text-lg hover:bg-stone-800 min-h-touch"
       >
         Search
       </button>

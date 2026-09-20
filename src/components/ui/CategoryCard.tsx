@@ -31,7 +31,7 @@ export function CategoryCard({ category, description }: Props) {
   return (
     <Link
       href={`/categories/${category.slug}/`}
-      className="group flex flex-col bg-white rounded-xl border border-border p-5 sm:p-6 shadow-soft hover:shadow-card hover:-translate-y-0.5 hover:border-brand-300 transition-all duration-200"
+      className="group flex flex-col bg-white rounded-xl border border-slate-200 p-5 sm:p-6 shadow-soft hover:shadow-card hover:-translate-y-0.5 hover:border-brand-300 transition-all duration-200"
     >
       {/* Icon row */}
       <div className="flex items-center gap-3 mb-4">
@@ -39,10 +39,10 @@ export function CategoryCard({ category, description }: Props) {
           <Icon className="w-6 h-6 text-brand" strokeWidth={1.5} aria-hidden="true" />
         </div>
         <div className="min-w-0">
-          <h3 className="font-display font-bold text-lg text-navy leading-tight group-hover:text-brand transition-colors">
+          <h3 className="font-display font-bold text-lg text-slate-900 leading-tight group-hover:text-brand transition-colors">
             {category.name}
           </h3>
-          <p className="text-xs uppercase tracking-wider font-bold text-muted">
+          <p className="text-xs uppercase tracking-wider font-bold text-slate-600">
             {subCount > 0 ? `${subCount} service${subCount === 1 ? "" : "s"}` : "Category"}
           </p>
         </div>
@@ -51,11 +51,11 @@ export function CategoryCard({ category, description }: Props) {
       {/* Description (optional) — clamped to 3 lines so cards stay
           scannable on mobile. Full text is in the category description. */}
       {description ? (
-        <p className="text-base text-muted leading-relaxed line-clamp-3">
+        <p className="text-base text-slate-600 leading-relaxed line-clamp-3">
           {description}
         </p>
       ) : category.description ? (
-        <p className="text-base text-muted leading-relaxed line-clamp-3">
+        <p className="text-base text-slate-600 leading-relaxed line-clamp-3">
           {category.description}
         </p>
       ) : null}

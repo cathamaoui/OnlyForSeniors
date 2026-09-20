@@ -76,11 +76,11 @@ export default function HomePage() {
     .sort((a, b) => a.name.localeCompare(b.name));
 
   return (
-    <div className="min-h-screen bg-page">
+    <div className="min-h-screen bg-white">
       {/* HERO */}
-      <section className="bg-page border-b border-border">
+      <section className="bg-white border-b border-slate-200">
         <div className="max-w-6xl mx-auto px-4 pt-10 pb-12 md:pt-14 md:pb-16">
-          <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-display font-bold leading-[1.1] tracking-tight max-w-4xl text-navy text-balance">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-display font-bold leading-[1.1] tracking-tight max-w-4xl text-slate-900 text-balance">
             Your Trusted Hub for{" "}
             <span className="italic font-display font-bold text-brand">
               Senior Living
@@ -88,7 +88,7 @@ export default function HomePage() {
             &amp; Local Care.
           </h1>
 
-          <h2 className="mt-4 text-lg md:text-xl text-muted max-w-2xl leading-relaxed">
+          <h2 className="mt-4 text-lg md:text-xl text-slate-600 max-w-2xl leading-relaxed">
             Connecting adults with high-trust local services, independent
             living resources, and vibrant social events right in your
             neighborhood.
@@ -111,13 +111,13 @@ export default function HomePage() {
             </Link>
             <Link
               href="/how-it-works/"
-              className="inline-flex items-center justify-center gap-2 min-h-touch px-7 py-3.5 bg-white text-navy font-display font-semibold text-lg rounded-md border-2 border-navy hover:bg-navy hover:text-white transition-all duration-150"
+              className="inline-flex items-center justify-center gap-2 min-h-touch px-7 py-3.5 bg-white text-slate-900 font-display font-semibold text-lg rounded-md border-2 border-slate-900 hover:bg-navy hover:text-white transition-all duration-150"
             >
               How it works
             </Link>
             <a
               href="tel:1-855-555-0123"
-              className="inline-flex items-center justify-center gap-2 min-h-touch px-5 py-3.5 bg-white text-navy font-display font-semibold text-base rounded-md border-2 border-border hover:border-brand hover:text-brand transition-all duration-150"
+              className="inline-flex items-center justify-center gap-2 min-h-touch px-5 py-3.5 bg-white text-slate-900 font-display font-semibold text-base rounded-md border-2 border-slate-200 hover:border-brand hover:text-brand transition-all duration-150"
             >
               <Phone className="w-4 h-4" strokeWidth={1.75} />
               Call the help line
@@ -129,22 +129,22 @@ export default function HomePage() {
             <div className="flex items-start gap-3 text-base">
               <BadgeCheck className="w-6 h-6 text-brand flex-shrink-0 mt-0.5" strokeWidth={1.5} />
               <div>
-                <p className="font-bold text-navy">Verified businesses</p>
-                <p className="text-muted">Every listing is reviewed.</p>
+                <p className="font-bold text-slate-900">Verified businesses</p>
+                <p className="text-slate-600">Every listing is reviewed.</p>
               </div>
             </div>
             <div className="flex items-start gap-3 text-base">
               <Heart className="w-6 h-6 text-brand flex-shrink-0 mt-0.5" strokeWidth={1.5} />
               <div>
-                <p className="font-bold text-navy">No ads, ever</p>
-                <p className="text-muted">We never sell your data.</p>
+                <p className="font-bold text-slate-900">No ads, ever</p>
+                <p className="text-slate-600">We never sell your data.</p>
               </div>
             </div>
             <div className="flex items-start gap-3 text-base">
               <MapPin className="w-6 h-6 text-brand flex-shrink-0 mt-0.5" strokeWidth={1.5} />
               <div>
-                <p className="font-bold text-navy">Local to you</p>
-                <p className="text-muted">Filter by city and province.</p>
+                <p className="font-bold text-slate-900">Local to you</p>
+                <p className="text-slate-600">Filter by city and province.</p>
               </div>
             </div>
           </div>
@@ -155,10 +155,10 @@ export default function HomePage() {
       <section className="bg-brand-50 border-b border-brand-100">
         <div className="max-w-6xl mx-auto px-4 py-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
           <div>
-            <p className="text-base text-navy-600 font-semibold">
+            <p className="text-base text-slate-900-600 font-semibold">
               Not sure where to start?
             </p>
-            <p className="text-sm text-muted">
+            <p className="text-sm text-slate-600">
               Talk to a real human at our free Canadian senior help line.
             </p>
           </div>
@@ -173,16 +173,16 @@ export default function HomePage() {
       </section>
 
       {/* CATEGORIES — 4 columns on desktop, 2 on tablet, 1 on mobile. */}
-      <section className="bg-page">
+      <section className="bg-white">
         <div className="max-w-6xl mx-auto px-4 py-14 sm:py-20">
           <div className="mb-8 sm:mb-10">
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-display font-bold text-navy leading-[1.1] tracking-tight">
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-display font-bold text-slate-900 leading-[1.1] tracking-tight">
               Browse{" "}
               <span className="italic font-display font-bold text-brand">
                 categories.
               </span>
             </h2>
-            <p className="mt-3 text-base sm:text-lg text-muted max-w-2xl leading-relaxed">
+            <p className="mt-3 text-base sm:text-lg text-slate-600 max-w-2xl leading-relaxed">
               Pick the right service for what you need — every card below leads
               to a verified category page.
             </p>
@@ -201,16 +201,16 @@ export default function HomePage() {
       </section>
 
       {/* TESTIMONIALS — DomainMarket "Trusted by industry leaders" pattern */}
-      <section className="bg-page border-t border-border">
+      <section className="bg-white border-t border-slate-200">
         <div className="max-w-6xl mx-auto px-4 py-14 sm:py-20">
           <div className="text-center mb-10 sm:mb-12">
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-display font-bold text-navy leading-[1.1] tracking-tight">
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-display font-bold text-slate-900 leading-[1.1] tracking-tight">
               Trusted by families.{" "}
               <span className="italic font-display font-bold text-brand">
                 Chosen by seniors.
               </span>
             </h2>
-            <p className="mt-3 text-base sm:text-lg text-muted max-w-2xl mx-auto leading-relaxed">
+            <p className="mt-3 text-base sm:text-lg text-slate-600 max-w-2xl mx-auto leading-relaxed">
               Real stories from across Canada.
             </p>
           </div>
@@ -241,14 +241,14 @@ export default function HomePage() {
             ].map((t) => (
               <div
                 key={t.name}
-                className="bg-white border border-border rounded-xl p-6 shadow-soft"
+                className="bg-white border border-slate-200 rounded-xl p-6 shadow-soft"
               >
-                <p className="text-base text-navy leading-relaxed">
+                <p className="text-base text-slate-900 leading-relaxed">
                   &ldquo;{t.quote}&rdquo;
                 </p>
-                <div className="mt-5 pt-5 border-t border-border">
-                  <p className="font-display font-bold text-navy">{t.name}</p>
-                  <p className="text-sm text-muted">{t.role}</p>
+                <div className="mt-5 pt-5 border-t border-slate-200">
+                  <p className="font-display font-bold text-slate-900">{t.name}</p>
+                  <p className="text-sm text-slate-600">{t.role}</p>
                   <p className="text-xs text-brand mt-1">{t.city}</p>
                 </div>
               </div>

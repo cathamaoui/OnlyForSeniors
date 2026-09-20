@@ -29,7 +29,7 @@ export function EventCard({ event, variant = "list" }: Props) {
         rel={event.url ? "noopener noreferrer" : undefined}
         className={[
           "block bg-white rounded-lg border-2 p-3 hover:shadow-sm transition",
-          isBoosted ? "border-amber-500" : "border-border",
+          isBoosted ? "border-amber-500" : "border-slate-200",
         ].join(" ")}
       >
         <div className="flex items-start gap-2">
@@ -37,10 +37,10 @@ export function EventCard({ event, variant = "list" }: Props) {
             <Sparkles className="w-3.5 h-3.5 text-amber-600 mt-0.5 flex-shrink-0" />
           )}
           <div className="min-w-0 flex-1">
-            <p className="font-semibold text-sm text-navy line-clamp-1">
+            <p className="font-semibold text-sm text-slate-900 line-clamp-1">
               {event.title}
             </p>
-            <p className="text-xs text-muted line-clamp-1">
+            <p className="text-xs text-slate-600 line-clamp-1">
               {formatEventTimeRange(event.startTime, event.endTime)} · {event.venue}
             </p>
           </div>
@@ -57,7 +57,7 @@ export function EventCard({ event, variant = "list" }: Props) {
       rel={event.url ? "noopener noreferrer" : undefined}
       className={[
         "group block bg-white rounded-2xl overflow-hidden border-2 transition hover:shadow-lg",
-        isBoosted ? "border-amber-500" : "border-border",
+        isBoosted ? "border-amber-500" : "border-slate-200",
       ].join(" ")}
     >
       <div className="relative aspect-[16/9] bg-stone-100">
@@ -69,7 +69,7 @@ export function EventCard({ event, variant = "list" }: Props) {
           className="object-cover"
         />
         {isBoosted && (
-          <span className="absolute top-3 left-3 inline-flex items-center gap-1 bg-amber-500 text-navy text-sm font-bold px-2.5 py-1 rounded-full">
+          <span className="absolute top-3 left-3 inline-flex items-center gap-1 bg-amber-500 text-slate-900 text-sm font-bold px-2.5 py-1 rounded-full">
             <Sparkles className="w-3.5 h-3.5" />
             Featured
           </span>
@@ -78,7 +78,7 @@ export function EventCard({ event, variant = "list" }: Props) {
           className={[
             "absolute top-3 right-3 text-sm font-bold px-2.5 py-1 rounded-full",
             event.isFree
-              ? "bg-white text-navy border-2 border-navy"
+              ? "bg-white text-slate-900 border-2 border-slate-900"
               : "bg-navy text-white",
           ].join(" ")}
         >
@@ -91,15 +91,15 @@ export function EventCard({ event, variant = "list" }: Props) {
             {subName}
           </p>
         )}
-        <h3 className="text-xl font-display font-medium text-navy leading-tight group-hover:underline">
+        <h3 className="text-xl font-display font-medium text-slate-900 leading-tight group-hover:underline">
           {event.title}
         </h3>
-        <p className="mt-2 text-base text-muted line-clamp-2">
+        <p className="mt-2 text-base text-slate-600 line-clamp-2">
           {event.description}
         </p>
-        <div className="mt-4 space-y-1.5 text-base text-muted">
+        <div className="mt-4 space-y-1.5 text-base text-slate-600">
           <p className="flex items-center gap-2">
-            <Calendar className="w-4 h-4 text-navy flex-shrink-0" strokeWidth={1.5} />
+            <Calendar className="w-4 h-4 text-slate-900 flex-shrink-0" strokeWidth={1.5} />
             <span>
               {event.startDate === event.endDate
                 ? formatEventDate(event.startDate)
@@ -107,19 +107,19 @@ export function EventCard({ event, variant = "list" }: Props) {
             </span>
           </p>
           <p className="flex items-center gap-2">
-            <Clock className="w-4 h-4 text-navy flex-shrink-0" strokeWidth={1.5} />
+            <Clock className="w-4 h-4 text-slate-900 flex-shrink-0" strokeWidth={1.5} />
             <span>
               {formatEventTimeRange(event.startTime, event.endTime)}
             </span>
           </p>
           <p className="flex items-center gap-2">
-            <MapPin className="w-4 h-4 text-navy flex-shrink-0" strokeWidth={1.5} />
+            <MapPin className="w-4 h-4 text-slate-900 flex-shrink-0" strokeWidth={1.5} />
             <span className="line-clamp-1">
               {event.venue}, {event.city}, {event.province}
             </span>
           </p>
           <p className="flex items-center gap-2">
-            <Tag className="w-4 h-4 text-navy flex-shrink-0" strokeWidth={1.5} />
+            <Tag className="w-4 h-4 text-slate-900 flex-shrink-0" strokeWidth={1.5} />
             <span>By {event.organizer}</span>
           </p>
         </div>

@@ -14,10 +14,10 @@ export function BusinessCard({ business }: Props) {
   return (
     <Link
       href={`/businesses/${business.id}`}
-      className="group flex flex-col bg-white border-2 border-navy rounded-lg overflow-hidden transition-all duration-150 hover:shadow-lg hover:border-blue-700 hover:-translate-y-0.5 cursor-pointer"
+      className="group flex flex-col bg-white border-2 border-slate-900 rounded-lg overflow-hidden transition-all duration-150 hover:shadow-lg hover:border-blue-700 hover:-translate-y-0.5 cursor-pointer"
     >
       {/* Image */}
-      <div className="relative aspect-[4/3] bg-stone-100 border-b-2 border-navy">
+      <div className="relative aspect-[4/3] bg-stone-100 border-b-2 border-slate-900">
         <Image
           src={business.image}
           alt={business.name}
@@ -26,7 +26,7 @@ export function BusinessCard({ business }: Props) {
           className="object-cover"
         />
         {business.isFeatured && (
-          <span className="absolute top-2 left-2 bg-white text-navy text-base font-bold px-2 py-1 rounded border border-navy">
+          <span className="absolute top-2 left-2 bg-white text-slate-900 text-base font-bold px-2 py-1 rounded border border-slate-900">
             Featured
           </span>
         )}
@@ -35,7 +35,7 @@ export function BusinessCard({ business }: Props) {
           className="absolute top-2 right-2 inline-flex items-center justify-center w-8 h-8 /95 opacity-0 group-hover:opacity-100 transition-opacity hover:underline"
           aria-hidden="true"
         >
-          <ArrowUpRight className="w-4 h-4 text-navy" strokeWidth={2.5} />
+          <ArrowUpRight className="w-4 h-4 text-slate-900" strokeWidth={2.5} />
         </span>
         <SaveButton />
       </div>
@@ -54,11 +54,11 @@ export function BusinessCard({ business }: Props) {
           )}
         </div>
         {business.tagline && (
-          <p className="text-base text-muted line-clamp-2">
+          <p className="text-base text-slate-600 line-clamp-2">
             {business.tagline}
           </p>
         )}
-        <div className="flex items-center gap-1 text-base text-navy-600 flex-wrap">
+        <div className="flex items-center gap-1 text-base text-slate-900-600 flex-wrap">
           <MapPin className="w-3.5 h-3.5" />
           <span>
             {business.city}, {business.province}
@@ -75,7 +75,7 @@ export function BusinessCard({ business }: Props) {
             <Star className="w-4 h-4 fill-stone-900 stroke-black" />
             <span className="font-semibold">{business.rating.toFixed(1)}</span>
             {business.reviewCount !== undefined && (
-              <span className="text-navy-600">({business.reviewCount})</span>
+              <span className="text-slate-900-600">({business.reviewCount})</span>
             )}
           </div>
         )}

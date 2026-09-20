@@ -90,18 +90,18 @@ const faqs = [
 
 export default function ForBusinessesPage() {
   return (
-    <div className="min-h-screen bg-page">
+    <div className="min-h-screen bg-white">
       {/* HERO */}
-      <section className="bg-white border-b border-border">
+      <section className="bg-white border-b border-slate-200">
         <div className="max-w-5xl mx-auto px-4 py-12 sm:py-16 text-center">
-          <p className="text-base font-bold text-muted mb-3">
+          <p className="text-base font-bold text-slate-600 mb-3">
             For businesses
           </p>
-          <h1 className="text-4xl sm:text-5xl md:text-6xl font-display font-medium text-navy leading-tight">
+          <h1 className="text-4xl sm:text-5xl md:text-6xl font-display font-medium text-slate-900 leading-tight">
             Reach the seniors <br className="hidden sm:block" />
             who actually need you.
           </h1>
-          <p className="mt-6 text-lg sm:text-xl text-muted max-w-2xl mx-auto">
+          <p className="mt-6 text-lg sm:text-xl text-slate-600 max-w-2xl mx-auto">
             Only For Seniors is Canada&apos;s quiet, ad-free directory for
             home care, health, transportation, and daily-living services. One flat
             fee. Direct contact. No lead auctions.
@@ -115,12 +115,12 @@ export default function ForBusinessesPage() {
             </Link>
             <a
               href="mailto:hello@onlyforseniors.ca"
-              className="inline-flex items-center justify-center gap-2 min-h-touch px-7 py-4 bg-white text-navy text-lg font-bold rounded-full border border-border hover:bg-stone-50 hover:border-stone-900 transition-colors"
+              className="inline-flex items-center justify-center gap-2 min-h-touch px-7 py-4 bg-white text-slate-900 text-lg font-bold rounded-full border border-slate-200 hover:bg-stone-50 hover:border-stone-900 transition-colors"
             >
               <Mail className="w-5 h-5" /> Talk to a human
             </a>
           </div>
-          <p className="mt-5 text-base text-muted">
+          <p className="mt-5 text-base text-slate-600">
             Free setup during launch · No contract · Cancel anytime
           </p>
         </div>
@@ -148,13 +148,13 @@ export default function ForBusinessesPage() {
       {/* WHAT YOU GET */}
       <section className="max-w-6xl mx-auto px-4 py-16 sm:py-20">
         <div className="text-center mb-10">
-          <p className="text-base font-bold text-muted mb-2">
+          <p className="text-base font-bold text-slate-600 mb-2">
             What you get
           </p>
-          <h2 className="text-3xl sm:text-4xl font-display font-medium text-navy">
+          <h2 className="text-3xl sm:text-4xl font-display font-medium text-slate-900">
             A real profile. Real seniors. Real calls.
           </h2>
-          <p className="mt-3 text-lg text-muted max-w-2xl mx-auto">
+          <p className="mt-3 text-lg text-slate-600 max-w-2xl mx-auto">
             Every business on the directory gets the same set of tools to earn
             trust and make it easy for seniors to reach them.
           </p>
@@ -170,10 +170,10 @@ export default function ForBusinessesPage() {
                 <span aria-hidden="true" className="inline-flex items-center justify-center w-10 h-10 bg-stone-900 text-white rounded-lg mb-3">
                   <Icon className="w-5 h-5" strokeWidth={2.25} />
                 </span>
-                <h3 className="text-lg font-display font-medium text-navy mb-2">
+                <h3 className="text-lg font-display font-medium text-slate-900 mb-2">
                   {item.title}
                 </h3>
-                <p className="text-muted leading-relaxed">{item.body}</p>
+                <p className="text-slate-600 leading-relaxed">{item.body}</p>
               </div>
             );
           })}
@@ -181,16 +181,16 @@ export default function ForBusinessesPage() {
       </section>
 
       {/* WHO POSTS */}
-      <section className="bg-white border-y border-border">
+      <section className="bg-white border-y border-slate-200">
         <div className="max-w-5xl mx-auto px-4 py-16 grid grid-cols-1 md:grid-cols-2 gap-10 items-center">
           <div>
-            <p className="text-base font-bold text-muted mb-2">
+            <p className="text-base font-bold text-slate-600 mb-2">
               Who lists here
             </p>
-            <h2 className="text-3xl sm:text-4xl font-display font-medium text-navy mb-4">
+            <h2 className="text-3xl sm:text-4xl font-display font-medium text-slate-900 mb-4">
               The businesses seniors actually hire.
             </h2>
-            <p className="text-lg text-muted">
+            <p className="text-lg text-slate-600">
               From home care to mobile dental, from snow removal to pastoral
               visits — if a senior might need you, you belong in the directory.
             </p>
@@ -199,12 +199,12 @@ export default function ForBusinessesPage() {
             {whoPosts.map((w) => (
               <li
                 key={w}
-                className="flex items-start gap-3 bg-stone-50 border border-border rounded-xl px-4 py-3"
+                className="flex items-start gap-3 bg-stone-50 border border-slate-200 rounded-xl px-4 py-3"
               >
                 <span aria-hidden="true" className="inline-flex items-center justify-center w-5 h-5 bg-stone-900 text-white rounded-md flex-shrink-0 mt-0.5">
                   <Check className="w-3 h-3" strokeWidth={3} />
                 </span>
-                <span className="text-navy font-medium">{w}</span>
+                <span className="text-slate-900 font-medium">{w}</span>
               </li>
             ))}
           </ul>
@@ -214,10 +214,10 @@ export default function ForBusinessesPage() {
       {/* HOW IT WORKS */}
       <section className="max-w-5xl mx-auto px-4 py-16 sm:py-20">
         <div className="text-center mb-10">
-          <p className="text-base font-bold text-muted mb-2">
+          <p className="text-base font-bold text-slate-600 mb-2">
             How it works
           </p>
-          <h2 className="text-3xl sm:text-4xl font-display font-medium text-navy">
+          <h2 className="text-3xl sm:text-4xl font-display font-medium text-slate-900">
             From email to live in 24 hours.
           </h2>
         </div>
@@ -230,36 +230,36 @@ export default function ForBusinessesPage() {
               <div className="w-10 h-10 bg-stone-900 text-white rounded-lg flex items-center justify-center font-display font-black text-lg mb-3">
                 {s.n}
               </div>
-              <h3 className="text-lg font-display font-medium text-navy mb-2">
+              <h3 className="text-lg font-display font-medium text-slate-900 mb-2">
                 {s.title}
               </h3>
-              <p className="text-muted leading-relaxed">{s.body}</p>
+              <p className="text-slate-600 leading-relaxed">{s.body}</p>
             </div>
           ))}
         </div>
       </section>
 
       {/* PRICING RECAP */}
-      <section className="bg-white border-y border-border">
+      <section className="bg-white border-y border-slate-200">
         <div className="max-w-4xl mx-auto px-4 py-16 text-center">
-          <p className="text-base font-bold text-muted mb-2">
+          <p className="text-base font-bold text-slate-600 mb-2">
             Pricing
           </p>
-          <h2 className="text-3xl sm:text-4xl font-display font-medium text-navy mb-4">
+          <h2 className="text-3xl sm:text-4xl font-display font-medium text-slate-900 mb-4">
             One flat rate. No surprises.
           </h2>
-          <p className="text-lg text-muted mb-8 max-w-xl mx-auto">
+          <p className="text-lg text-slate-600 mb-8 max-w-xl mx-auto">
             $10/month covers your full profile, all categories, and all the
             tools. We don&apos;t take a cut of your work.
           </p>
-          <div className="bg-stone-50 border border-border rounded-2xl p-8 max-w-md mx-auto text-left">
+          <div className="bg-stone-50 border border-slate-200 rounded-2xl p-8 max-w-md mx-auto text-left">
             <div className="flex items-baseline gap-2">
-              <span className="text-5xl font-display font-black text-navy">
+              <span className="text-5xl font-display font-black text-slate-900">
                 $10
               </span>
-              <span className="text-muted">/ month</span>
+              <span className="text-slate-600">/ month</span>
             </div>
-            <ul className="mt-5 space-y-3 text-navy">
+            <ul className="mt-5 space-y-3 text-slate-900">
               {[
                 "Full business profile",
                 "Listed in all relevant categories",
@@ -289,10 +289,10 @@ export default function ForBusinessesPage() {
       {/* FAQ */}
       <section className="max-w-3xl mx-auto px-4 py-16 sm:py-20">
         <div className="text-center mb-8">
-          <p className="text-base font-bold text-muted mb-2">
+          <p className="text-base font-bold text-slate-600 mb-2">
             FAQ
           </p>
-          <h2 className="text-3xl sm:text-4xl font-display font-medium text-navy">
+          <h2 className="text-3xl sm:text-4xl font-display font-medium text-slate-900">
             Common questions
           </h2>
         </div>
@@ -302,13 +302,13 @@ export default function ForBusinessesPage() {
               key={f.q}
               className="bg-white rounded-2xl shadow-sm group"
             >
-              <summary className="cursor-pointer list-none px-5 py-4 font-bold text-navy flex items-center justify-between">
+              <summary className="cursor-pointer list-none px-5 py-4 font-bold text-slate-900 flex items-center justify-between">
                 {f.q}
                 <span aria-hidden="true" className="ml-3 text-stone-500 group-open:rotate-45 transition-transform text-2xl leading-none">
                   +
                 </span>
               </summary>
-              <p className="px-5 pb-5 text-muted leading-relaxed">{f.a}</p>
+              <p className="px-5 pb-5 text-slate-600 leading-relaxed">{f.a}</p>
             </details>
           ))}
         </div>
@@ -326,7 +326,7 @@ export default function ForBusinessesPage() {
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
             <Link
               href="/list-business/"
-              className="inline-flex items-center justify-center gap-2 min-h-touch px-7 py-4 bg-white text-navy text-lg font-bold rounded-full border border-white hover:bg-stone-100"
+              className="inline-flex items-center justify-center gap-2 min-h-touch px-7 py-4 bg-white text-slate-900 text-lg font-bold rounded-full border border-white hover:bg-stone-100"
             >
               Post a Listing — $10/mo <ArrowRight className="w-5 h-5" />
             </Link>

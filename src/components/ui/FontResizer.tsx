@@ -16,9 +16,10 @@ const SIZES: { label: string; value: number }[] = [
 ];
 
 function applyScale(scale: number) {
-  // 1rem is anchored to 18px in :root. We scale that anchor so the entire
-  // rem-based type scale scales together.
-  const baseRem = 18 * scale;
+  // 1rem is anchored to 16px in :root (matches the DomainMarket-style
+  // reference scale). We scale that anchor so the entire rem-based
+  // type scale scales together.
+  const baseRem = 16 * scale;
   document.documentElement.style.fontSize = `${baseRem}px`;
 }
 
@@ -82,7 +83,7 @@ export function FontResizer() {
         aria-haspopup="menu"
         aria-expanded={open}
         aria-label="Adjust text size"
-        className="inline-flex items-center gap-1 text-base font-semibold text-navy-600 hover:text-navy hover:underline"
+        className="inline-flex items-center gap-1 text-base font-semibold text-slate-900-600 hover:text-slate-900 hover:underline"
       >
         Text size
       </button>
@@ -91,9 +92,9 @@ export function FontResizer() {
         <div
           role="menu"
           aria-label="Text size"
-          className="absolute right-0 mt-2 w-64 bg-white border-2 border-navy rounded-lg shadow-lg overflow-hidden z-30"
+          className="absolute right-0 mt-2 w-64 bg-white border-2 border-slate-900 rounded-lg shadow-lg overflow-hidden z-30"
         >
-          <p className="px-4 py-2 text-base font-bold text-navy border-b border-border bg-cream-100">
+          <p className="px-4 py-2 text-base font-bold text-slate-900 border-b border-slate-200 bg-cream-100">
             Pick a text size
           </p>
           <ul className="py-1">
@@ -106,7 +107,7 @@ export function FontResizer() {
                     role="menuitemradio"
                     aria-checked={active}
                     onClick={() => choose(s.value)}
-                    className={`w-full flex items-center justify-between gap-3 px-4 py-3 text-left text-navy hover:bg-stone-100 ${
+                    className={`w-full flex items-center justify-between gap-3 px-4 py-3 text-left text-slate-900 hover:bg-stone-100 ${
                       active ? "bg-stone-100" : ""
                     }`}
                   >
@@ -127,13 +128,13 @@ export function FontResizer() {
                         {s.label}
                       </span>
                     </span>
-                    {active && <Check className="w-5 h-5 text-navy shrink-0" />}
+                    {active && <Check className="w-5 h-5 text-slate-900 shrink-0" />}
                   </button>
                 </li>
               );
             })}
           </ul>
-          <p className="px-4 py-2 text-sm text-muted border-t border-border bg-cream-100">
+          <p className="px-4 py-2 text-sm text-slate-600 border-t border-slate-200 bg-cream-100">
             We&apos;ll remember your choice.
           </p>
         </div>

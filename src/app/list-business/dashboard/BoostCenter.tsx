@@ -70,13 +70,13 @@ function iconFor(addonId: string) {
 
 export function BoostCenter({ cards, listings }: Props) {
   return (
-    <section className="bg-white border-2 border-border rounded-lg p-6 sm:p-8">
+    <section className="bg-white border-2 border-slate-200 rounded-lg p-6 sm:p-8">
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-5">
         <div>
-          <h2 className="text-xl font-display font-medium text-navy flex items-center gap-2">
+          <h2 className="text-xl font-display font-medium text-slate-900 flex items-center gap-2">
             <Sparkles className="w-5 h-5 text-blue-700" /> Boost Center
           </h2>
-          <p className="text-base text-muted mt-1 max-w-2xl">
+          <p className="text-base text-slate-600 mt-1 max-w-2xl">
             Promotional add-ons that put your listings in front of more seniors. Bought boosts that need extra info glow until you finish setting them up.
           </p>
         </div>
@@ -112,19 +112,19 @@ function BoostCardView({ card, listings }: { card: BoostCard; listings: UserList
   // ---------- NOT PURCHASED ----------
   if (!card.purchased) {
     return (
-      <div className="rounded-lg border-2 border-border bg-stone-50 p-5 flex flex-col">
+      <div className="rounded-lg border-2 border-slate-200 bg-stone-50 p-5 flex flex-col">
         <div className="flex items-start gap-3">
           <div className={`w-10 h-10 rounded-lg ${palette.bg} ${palette.icon} flex items-center justify-center shrink-0`}>
             <Icon className="w-5 h-5" strokeWidth={2.25} />
           </div>
           <div className="flex-1 min-w-0">
-            <h3 className="text-base font-bold text-navy">{card.addon.title}</h3>
-            <p className="text-base text-muted mt-1">{card.addon.blurb}</p>
+            <h3 className="text-base font-bold text-slate-900">{card.addon.title}</h3>
+            <p className="text-base text-slate-600 mt-1">{card.addon.blurb}</p>
           </div>
         </div>
         <div className="mt-4 flex items-center justify-between">
-          <span className="text-base font-bold text-navy">
-            ${card.addon.price}<span className="font-normal text-muted">{formatInterval(card.addon.interval)}</span>
+          <span className="text-base font-bold text-slate-900">
+            ${card.addon.price}<span className="font-normal text-slate-600">{formatInterval(card.addon.interval)}</span>
           </span>
           <Link
             href="/list-business/checkout/"
@@ -146,13 +146,13 @@ function BoostCardView({ card, listings }: { card: BoostCard; listings: UserList
             <Icon className="w-5 h-5" strokeWidth={2.25} />
           </div>
           <div className="flex-1 min-w-0">
-            <h3 className="text-base font-bold text-navy flex items-center gap-2">
+            <h3 className="text-base font-bold text-slate-900 flex items-center gap-2">
               {card.addon.title}
               <span className="inline-flex items-center gap-1 text-base font-semibold text-emerald-900 bg-emerald-200 border-2 border-emerald-500 rounded-full px-2 py-0.5">
                 <Check className="w-4 h-4" /> Active
               </span>
             </h3>
-            <p className="text-base text-muted mt-1">
+            <p className="text-base text-slate-600 mt-1">
               {card.addon.interval === "per-event"
                 ? `Live on ${formatDateShort(card.startDate)}`
                 : `Live ${formatDateShort(card.startDate)} – ${formatDateShort(card.endDate)}`}
@@ -163,7 +163,7 @@ function BoostCardView({ card, listings }: { card: BoostCard; listings: UserList
           <button
             type="button"
             onClick={() => setOpen((v) => !v)}
-            className="inline-flex items-center gap-1 min-h-touch px-4 py-2 text-base font-semibold text-navy bg-white border-2 border-navy-300 rounded-lg hover:bg-stone-100"
+            className="inline-flex items-center gap-1 min-h-touch px-4 py-2 text-base font-semibold text-slate-900 bg-white border-2 border-slate-900-300 rounded-lg hover:bg-stone-100"
           >
             {open ? <>Hide <ChevronUp className="w-4 h-4" /></> : <>Edit <ChevronDown className="w-4 h-4" /></>}
           </button>
@@ -201,21 +201,21 @@ function BoostCardView({ card, listings }: { card: BoostCard; listings: UserList
           <Icon className="w-5 h-5" strokeWidth={2.25} />
         </div>
         <div className="flex-1 min-w-0">
-          <h3 className="text-base font-bold text-navy flex items-center gap-2 flex-wrap">
+          <h3 className="text-base font-bold text-slate-900 flex items-center gap-2 flex-wrap">
             {card.addon.title}
             <span className={`text-base font-semibold ${palette.chip} border-2 rounded-full px-2 py-0.5`}>
               Action needed
             </span>
           </h3>
-          <p className="text-base text-navy-600 mt-1">
+          <p className="text-base text-slate-900-600 mt-1">
             {card.addon.interval === "per-event"
               ? `Live on ${formatDateShort(card.startDate)}`
               : `Live ${formatDateShort(card.startDate)} – ${formatDateShort(card.endDate)}`}
           </p>
-          <p className="text-base text-navy-600 mt-1">
+          <p className="text-base text-slate-900-600 mt-1">
             Finish setting up to publish. Still to do:
           </p>
-          <ul className="mt-1 space-y-1 text-base text-navy-600">
+          <ul className="mt-1 space-y-1 text-base text-slate-900-600">
             {card.missing.map((f) => (
               <li key={f} className="flex items-start gap-2">
                 <span className="mt-1 w-1.5 h-1.5 rounded-full bg-stone-700 shrink-0" />
@@ -236,7 +236,7 @@ function BoostCardView({ card, listings }: { card: BoostCard; listings: UserList
         </button>
       </div>
       {open && (
-        <div className="mt-4 pt-4 border-t border-border">
+        <div className="mt-4 pt-4 border-t border-slate-200">
           <BoostFormFields
             card={card}
             details={details}
@@ -276,7 +276,7 @@ function BoostFormFields({
     setDetails({ ...details, [k]: v });
 
   const inputClass =
-    "w-full min-h-touch px-3 py-2 text-base bg-white text-navy border-2 border-navy-300 rounded-lg focus:border-blue-700 focus:ring-4 focus:ring-blue-100";
+    "w-full min-h-touch px-3 py-2 text-base bg-white text-slate-900 border-2 border-slate-900-300 rounded-lg focus:border-blue-700 focus:ring-4 focus:ring-blue-100";
 
   return (
     <div className="space-y-3">
@@ -478,7 +478,7 @@ function BoostFormFields({
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <label className="block">
-      <span className="block text-base font-bold text-navy mb-1">{label}</span>
+      <span className="block text-base font-bold text-slate-900 mb-1">{label}</span>
       {children}
     </label>
   );
