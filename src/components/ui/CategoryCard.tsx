@@ -35,11 +35,11 @@ export function CategoryCard({ category, description }: Props) {
     >
       {/* Icon — transparent background, black stroke. No tile, no border. */}
       <div className="mb-5">
-        <Icon className="w-12 h-12 text-black" strokeWidth={1.5} aria-hidden="true" />
+        <Icon className="w-12 h-12 text-navy" strokeWidth={1.5} aria-hidden="true" />
       </div>
 
       {/* Title */}
-      <h3 className="font-display font-medium text-xl text-black leading-tight">
+      <h3 className="font-display font-medium text-xl text-navy leading-tight">
         {category.name}
       </h3>
 
@@ -51,11 +51,11 @@ export function CategoryCard({ category, description }: Props) {
       {/* Description (optional) — clamped to 3 lines so cards stay
           scannable on mobile. Full text is in the category description. */}
       {description ? (
-        <p className="mt-4 text-base text-stone-700 leading-relaxed line-clamp-3">
+        <p className="mt-4 text-base text-muted leading-relaxed line-clamp-3">
           {description}
         </p>
       ) : category.description ? (
-        <p className="mt-4 text-base text-stone-700 leading-relaxed line-clamp-3">
+        <p className="mt-4 text-base text-muted leading-relaxed line-clamp-3">
           {category.description}
         </p>
       ) : null}

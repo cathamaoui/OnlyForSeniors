@@ -76,19 +76,19 @@ export default function HomePage() {
     .sort((a, b) => a.name.localeCompare(b.name));
 
   return (
-    <div className="min-h-screen bg-cream">
+    <div className="min-h-screen bg-page">
       {/* HERO */}
       <section className="bg-cream">
         <div className="max-w-6xl mx-auto px-4 pt-6 pb-10 md:pt-10 md:pb-14">
-          <h1 className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-display font-medium leading-[1.05] sm:leading-[0.95] tracking-tight max-w-4xl text-black text-balance">
+          <h1 className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-display font-medium leading-[1.05] sm:leading-[0.95] tracking-tight max-w-4xl text-navy text-balance">
             Your Trusted Hub for{" "}
-            <span className="italic font-display font-medium text-black">
+            <span className="italic font-display font-medium text-navy">
               Senior Living
             </span>{" "}
             &amp; Local Care.
           </h1>
 
-          <h2 className="mt-5 text-lg md:text-xl text-stone-700 max-w-2xl leading-relaxed">
+          <h2 className="mt-5 text-lg md:text-xl text-muted max-w-2xl leading-relaxed">
             Connecting adults with high-trust local services, independent
             living resources, and vibrant social events right in your
             neighborhood.
@@ -103,24 +103,24 @@ export default function HomePage() {
           {/* Trust strip */}
           <div className="mt-10 grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-4xl">
             <div className="flex items-start gap-3 text-base">
-              <BadgeCheck className="w-6 h-6 text-black flex-shrink-0 mt-0.5" strokeWidth={1.5} />
+              <BadgeCheck className="w-6 h-6 text-navy flex-shrink-0 mt-0.5" strokeWidth={1.5} />
               <div>
-                <p className="font-bold text-black">Verified businesses</p>
-                <p className="text-stone-700">Every listing is reviewed.</p>
+                <p className="font-bold text-navy">Verified businesses</p>
+                <p className="text-muted">Every listing is reviewed.</p>
               </div>
             </div>
             <div className="flex items-start gap-3 text-base">
-              <Heart className="w-6 h-6 text-black flex-shrink-0 mt-0.5" strokeWidth={1.5} />
+              <Heart className="w-6 h-6 text-navy flex-shrink-0 mt-0.5" strokeWidth={1.5} />
               <div>
-                <p className="font-bold text-black">No ads, ever</p>
-                <p className="text-stone-700">We never sell your data.</p>
+                <p className="font-bold text-navy">No ads, ever</p>
+                <p className="text-muted">We never sell your data.</p>
               </div>
             </div>
             <div className="flex items-start gap-3 text-base">
-              <MapPin className="w-6 h-6 text-black flex-shrink-0 mt-0.5" strokeWidth={1.5} />
+              <MapPin className="w-6 h-6 text-navy flex-shrink-0 mt-0.5" strokeWidth={1.5} />
               <div>
-                <p className="font-bold text-black">Local to you</p>
-                <p className="text-stone-700">Filter by city and province.</p>
+                <p className="font-bold text-navy">Local to you</p>
+                <p className="text-muted">Filter by city and province.</p>
               </div>
             </div>
           </div>
@@ -132,13 +132,13 @@ export default function HomePage() {
           landing page. 21 categories (news excluded), alphabetical. */}
       <section className="max-w-6xl mx-auto px-4 pb-14 sm:pb-20">
         <div className="mb-8 sm:mb-10">
-          <h2 className="text-4xl sm:text-5xl md:text-6xl font-display font-medium text-black leading-[1.05] tracking-tight">
+          <h2 className="text-4xl sm:text-5xl md:text-6xl font-display font-medium text-navy leading-[1.05] tracking-tight">
             Current{" "}
-            <span className="italic font-display font-black text-black">
+            <span className="italic font-display font-black text-navy">
               categories.
             </span>
           </h2>
-          <p className="mt-3 text-base sm:text-lg text-stone-700 max-w-2xl leading-relaxed">
+          <p className="mt-3 text-base sm:text-lg text-muted max-w-2xl leading-relaxed">
             Pick the right service for what you need — every card below leads
             to a verified category page.
           </p>
@@ -156,19 +156,19 @@ export default function HomePage() {
       </section>
 
       {/* Help line */}
-      <section className="max-w-4xl mx-auto px-4 py-8 sm:py-10 text-center border-t border-stone-200">
-        <div className="inline-flex flex-col items-center gap-2 text-stone-700">
+      <section className="max-w-4xl mx-auto px-4 py-8 sm:py-10 text-center border-t border-border">
+        <div className="inline-flex flex-col items-center gap-2 text-muted">
           <div className="inline-flex items-center gap-2 text-base">
-            <Phone className="w-5 h-5 text-black" strokeWidth={1.5} />
+            <Phone className="w-5 h-5 text-navy" strokeWidth={1.5} />
             <span>Need help? Call our free senior help line.</span>
           </div>
           <a
             href="tel:1-855-555-0123"
-            className="font-display font-black text-black text-3xl sm:text-4xl hover:underline whitespace-nowrap"
+            className="font-display font-black text-navy text-3xl sm:text-4xl hover:underline whitespace-nowrap"
           >
             1-855-555-0123
           </a>
-          <p className="text-base text-stone-600">Mon–Fri 8am–8pm ET</p>
+          <p className="text-base text-muted">Mon–Fri 8am–8pm ET</p>
         </div>
       </section>
     </div>

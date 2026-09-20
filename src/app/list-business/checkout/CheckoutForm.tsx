@@ -256,7 +256,7 @@ export function CheckoutForm() {
   };
 
   if (!mounted) {
-    return <div className="bg-white border-2 border-stone-200 rounded-lg p-8 h-96" aria-hidden="true" />;
+    return <div className="bg-white border-2 border-border rounded-lg p-8 h-96" aria-hidden="true" />;
   }
 
   const errFor = (k: keyof Checkout) => (touched[k] ? errors[k] : undefined);
@@ -268,14 +268,14 @@ export function CheckoutForm() {
       className="grid grid-cols-1 lg:grid-cols-[1fr_360px] gap-6"
     >
       {/* LEFT — payment + billing */}
-      <div className="bg-white border-2 border-stone-200 rounded-lg p-6 sm:p-8 space-y-6">
+      <div className="bg-white border-2 border-border rounded-lg p-6 sm:p-8 space-y-6">
         <fieldset>
-          <legend className="text-lg font-display font-bold text-stone-900 mb-3 flex items-center gap-2">
+          <legend className="text-lg font-display font-bold text-navy mb-3 flex items-center gap-2">
             <CreditCard className="w-5 h-5" /> Payment
           </legend>
           <div className="space-y-4">
             <div>
-              <label htmlFor="cfield-cardName" className="block text-base font-bold text-black mb-2">
+              <label htmlFor="cfield-cardName" className="block text-base font-bold text-navy mb-2">
                 Name on card
               </label>
               <input
@@ -286,14 +286,14 @@ export function CheckoutForm() {
                 onChange={onChange("cardName")}
                 onBlur={onBlur("cardName")}
                 aria-invalid={Boolean(errFor("cardName"))}
-                className="w-full min-h-touch px-4 py-3 text-lg bg-white text-black border-2 border-stone-500 rounded-lg focus:border-blue-700 focus:ring-4 focus:ring-blue-100 placeholder:text-stone-600"
+                className="w-full min-h-touch px-4 py-3 text-lg bg-white text-navy border-2 border-navy-300 rounded-lg focus:border-blue-700 focus:ring-4 focus:ring-blue-100 placeholder:text-muted"
                 placeholder="As shown on the card"
               />
               {errFor("cardName") && <p className="mt-2 text-base text-red-700 font-semibold">{errFor("cardName")}</p>}
             </div>
             <div className="grid sm:grid-cols-2 gap-4">
               <div>
-                <label htmlFor="cfield-cardNumberMasked" className="block text-base font-bold text-black mb-2">
+                <label htmlFor="cfield-cardNumberMasked" className="block text-base font-bold text-navy mb-2">
                   Card number
                 </label>
                 <input
@@ -305,13 +305,13 @@ export function CheckoutForm() {
                   onChange={onCardNumberChange}
                   onBlur={onBlur("cardNumberMasked")}
                   aria-invalid={Boolean(errFor("cardNumberMasked"))}
-                  className="w-full min-h-touch px-4 py-3 text-lg bg-white text-black border-2 border-stone-500 rounded-lg focus:border-blue-700 focus:ring-4 focus:ring-blue-100 placeholder:text-stone-600"
+                  className="w-full min-h-touch px-4 py-3 text-lg bg-white text-navy border-2 border-navy-300 rounded-lg focus:border-blue-700 focus:ring-4 focus:ring-blue-100 placeholder:text-muted"
                   placeholder="1234 5678 9012 3456"
                 />
                 {errFor("cardNumberMasked") && <p className="mt-2 text-base text-red-700 font-semibold">{errFor("cardNumberMasked")}</p>}
               </div>
               <div>
-                <label htmlFor="cfield-cardExp" className="block text-base font-bold text-black mb-2">
+                <label htmlFor="cfield-cardExp" className="block text-base font-bold text-navy mb-2">
                   Expiry (MM/YY)
                 </label>
                 <input
@@ -323,13 +323,13 @@ export function CheckoutForm() {
                   onChange={onExpChange}
                   onBlur={onBlur("cardExp")}
                   aria-invalid={Boolean(errFor("cardExp"))}
-                  className="w-full min-h-touch px-4 py-3 text-lg bg-white text-black border-2 border-stone-500 rounded-lg focus:border-blue-700 focus:ring-4 focus:ring-blue-100 placeholder:text-stone-600"
+                  className="w-full min-h-touch px-4 py-3 text-lg bg-white text-navy border-2 border-navy-300 rounded-lg focus:border-blue-700 focus:ring-4 focus:ring-blue-100 placeholder:text-muted"
                   placeholder="MM/YY"
                 />
                 {errFor("cardExp") && <p className="mt-2 text-base text-red-700 font-semibold">{errFor("cardExp")}</p>}
               </div>
             </div>
-            <div className="flex items-center gap-2 text-base text-stone-800">
+            <div className="flex items-center gap-2 text-base text-navy-600">
               <Lock className="w-4 h-4 text-blue-700" />
               <span>Card info is encrypted and never stored on our servers.</span>
             </div>
@@ -337,12 +337,12 @@ export function CheckoutForm() {
         </fieldset>
 
         <fieldset>
-          <legend className="text-lg font-display font-bold text-stone-900 mb-3">
+          <legend className="text-lg font-display font-bold text-navy mb-3">
             Billing address
           </legend>
           <div className="space-y-4">
             <div>
-              <label htmlFor="cfield-billingStreet" className="block text-base font-bold text-black mb-2">
+              <label htmlFor="cfield-billingStreet" className="block text-base font-bold text-navy mb-2">
                 Street
               </label>
               <input
@@ -353,13 +353,13 @@ export function CheckoutForm() {
                 onChange={onChange("billingStreet")}
                 onBlur={onBlur("billingStreet")}
                 aria-invalid={Boolean(errFor("billingStreet"))}
-                className="w-full min-h-touch px-4 py-3 text-lg bg-white text-black border-2 border-stone-500 rounded-lg focus:border-blue-700 focus:ring-4 focus:ring-blue-100 placeholder:text-stone-600"
+                className="w-full min-h-touch px-4 py-3 text-lg bg-white text-navy border-2 border-navy-300 rounded-lg focus:border-blue-700 focus:ring-4 focus:ring-blue-100 placeholder:text-muted"
               />
               {errFor("billingStreet") && <p className="mt-2 text-base text-red-700 font-semibold">{errFor("billingStreet")}</p>}
             </div>
             <div className="grid sm:grid-cols-3 gap-4">
               <div>
-                <label htmlFor="cfield-billingCity" className="block text-base font-bold text-black mb-2">
+                <label htmlFor="cfield-billingCity" className="block text-base font-bold text-navy mb-2">
                   City
                 </label>
                 <input
@@ -370,12 +370,12 @@ export function CheckoutForm() {
                   onChange={onChange("billingCity")}
                   onBlur={onBlur("billingCity")}
                   aria-invalid={Boolean(errFor("billingCity"))}
-                  className="w-full min-h-touch px-4 py-3 text-lg bg-white text-black border-2 border-stone-500 rounded-lg focus:border-blue-700 focus:ring-4 focus:ring-blue-100 placeholder:text-stone-600"
+                  className="w-full min-h-touch px-4 py-3 text-lg bg-white text-navy border-2 border-navy-300 rounded-lg focus:border-blue-700 focus:ring-4 focus:ring-blue-100 placeholder:text-muted"
                 />
                 {errFor("billingCity") && <p className="mt-2 text-base text-red-700 font-semibold">{errFor("billingCity")}</p>}
               </div>
               <div>
-                <label htmlFor="cfield-billingProvince" className="block text-base font-bold text-black mb-2">
+                <label htmlFor="cfield-billingProvince" className="block text-base font-bold text-navy mb-2">
                   Province
                 </label>
                 <select
@@ -384,7 +384,7 @@ export function CheckoutForm() {
                   onChange={onChange("billingProvince")}
                   onBlur={onBlur("billingProvince")}
                   aria-invalid={Boolean(errFor("billingProvince"))}
-                  className="w-full min-h-touch px-4 py-3 text-lg bg-white text-black border-2 border-stone-500 rounded-lg focus:border-blue-700 focus:ring-4 focus:ring-blue-100"
+                  className="w-full min-h-touch px-4 py-3 text-lg bg-white text-navy border-2 border-navy-300 rounded-lg focus:border-blue-700 focus:ring-4 focus:ring-blue-100"
                 >
                   <option value="">Choose…</option>
                   {PROVINCES.map((p) => (
@@ -396,7 +396,7 @@ export function CheckoutForm() {
                 {errFor("billingProvince") && <p className="mt-2 text-base text-red-700 font-semibold">{errFor("billingProvince")}</p>}
               </div>
               <div>
-                <label htmlFor="cfield-billingPostal" className="block text-base font-bold text-black mb-2">
+                <label htmlFor="cfield-billingPostal" className="block text-base font-bold text-navy mb-2">
                   Postal code
                 </label>
                 <input
@@ -407,7 +407,7 @@ export function CheckoutForm() {
                   onChange={onChange("billingPostal")}
                   onBlur={onBlur("billingPostal")}
                   aria-invalid={Boolean(errFor("billingPostal"))}
-                  className="w-full min-h-touch px-4 py-3 text-lg bg-white text-black border-2 border-stone-500 rounded-lg focus:border-blue-700 focus:ring-4 focus:ring-blue-100 placeholder:text-stone-600"
+                  className="w-full min-h-touch px-4 py-3 text-lg bg-white text-navy border-2 border-navy-300 rounded-lg focus:border-blue-700 focus:ring-4 focus:ring-blue-100 placeholder:text-muted"
                   placeholder="A1A 1A1"
                 />
                 {errFor("billingPostal") && <p className="mt-2 text-base text-red-700 font-semibold">{errFor("billingPostal")}</p>}
@@ -418,10 +418,10 @@ export function CheckoutForm() {
 
         {/* Add-on upgrades — opt-in, à la carte */}
         <fieldset>
-          <legend className="text-lg font-display font-bold text-stone-900 mb-1 flex items-center gap-2">
+          <legend className="text-lg font-display font-bold text-navy mb-1 flex items-center gap-2">
             <Sparkles className="w-5 h-5" /> Boost your listing
           </legend>
-          <p className="text-base text-stone-700 mb-3">
+          <p className="text-base text-muted mb-3">
             Optional add-ons. Pick what you need — change or cancel any of them any time.
           </p>
           <div className="space-y-3">
@@ -443,7 +443,7 @@ export function CheckoutForm() {
                     "rounded-lg border-2 transition-colors",
                     checked
                       ? "border-blue-700 bg-blue-50"
-                      : "border-stone-500 bg-white hover:bg-stone-50",
+                      : "border-navy-300 bg-white hover:bg-stone-50",
                   ].join(" ")}
                 >
                   <label className="flex items-start gap-3 p-4 cursor-pointer">
@@ -455,14 +455,14 @@ export function CheckoutForm() {
                       aria-describedby={`addon-${a.id}-title`}
                     />
                     <Icon
-                      className={`w-5 h-5 mt-0.5 shrink-0 ${checked ? "text-blue-700" : "text-stone-700"}`}
+                      className={`w-5 h-5 mt-0.5 shrink-0 ${checked ? "text-blue-700" : "text-muted"}`}
                       strokeWidth={2.25}
                     />
                     <span className="flex-1 min-w-0">
                       <span className="flex flex-wrap items-baseline gap-x-2">
                         <span
                           id={`addon-${a.id}-title`}
-                          className="text-base font-bold text-stone-900"
+                          className="text-base font-bold text-navy"
                         >
                           {a.title}
                         </span>
@@ -471,14 +471,14 @@ export function CheckoutForm() {
                             Popular
                           </span>
                         )}
-                        <span className="text-base font-bold text-stone-900 ml-auto whitespace-nowrap">
+                        <span className="text-base font-bold text-navy ml-auto whitespace-nowrap">
                           {formatCAD(a.price)}
-                          <span className="text-stone-700 font-normal">
+                          <span className="text-muted font-normal">
                             {formatInterval(a.interval)}
                           </span>
                         </span>
                       </span>
-                      <span className="block text-base text-stone-700 mt-1 leading-snug">
+                      <span className="block text-base text-muted mt-1 leading-snug">
                         {a.blurb}
                       </span>
                     </span>
@@ -490,11 +490,11 @@ export function CheckoutForm() {
                     <p
                       className={[
                         "flex items-start gap-2 text-base",
-                        checked ? "font-bold text-stone-900" : "font-semibold text-stone-800",
+                        checked ? "font-bold text-navy" : "font-semibold text-navy-600",
                       ].join(" ")}
                     >
                       <RefreshCw
-                        className={`w-4 h-4 mt-1 shrink-0 ${checked ? "text-blue-700" : "text-stone-700"}`}
+                        className={`w-4 h-4 mt-1 shrink-0 ${checked ? "text-blue-700" : "text-muted"}`}
                         strokeWidth={2.5}
                         aria-hidden="true"
                       />
@@ -518,7 +518,7 @@ export function CheckoutForm() {
                       <div className="flex flex-wrap items-center gap-3">
                         <label
                           htmlFor={`addon-date-${a.id}`}
-                          className="text-base font-semibold text-stone-900"
+                          className="text-base font-semibold text-navy"
                         >
                           {a.dateLabel ?? "Start date"}
                         </label>
@@ -528,11 +528,11 @@ export function CheckoutForm() {
                           min={todayIso()}
                           value={purchase?.startDate ?? todayIso()}
                           onChange={(e) => updateAddonDate(a.id, e.target.value)}
-                          className="min-h-touch px-3 py-2 text-base bg-white text-black border-2 border-stone-500 rounded-lg focus:border-blue-700 focus:ring-4 focus:ring-blue-100"
+                          className="min-h-touch px-3 py-2 text-base bg-white text-navy border-2 border-navy-300 rounded-lg focus:border-blue-700 focus:ring-4 focus:ring-blue-100"
                         />
                       </div>
                       {purchase?.startDate && (
-                        <p className="text-base text-stone-800">
+                        <p className="text-base text-navy-600">
                           <span className="font-semibold">
                             {a.interval === "per-event" ? "Listed on " : "Live "}
                             {formatDateShort(purchase.startDate)}
@@ -545,7 +545,7 @@ export function CheckoutForm() {
                           {a.interval !== "per-event" && (
                             <>
                               {" "}·{" "}
-                              <span className="text-stone-700">
+                              <span className="text-muted">
                                 Reminder email sent {formatDateShort(reminderDate)}
                               </span>
                             </>
@@ -564,10 +564,10 @@ export function CheckoutForm() {
         </fieldset>
 
         {/* Refund + acknowledgement box */}
-        <div className="rounded-lg border-2 border-stone-500 bg-stone-50 p-5 space-y-4">
+        <div className="rounded-lg border-2 border-navy-300 bg-stone-50 p-5 space-y-4">
           <div className="flex items-start gap-3">
             <ShieldCheck className="w-5 h-5 mt-0.5 text-blue-700 shrink-0" />
-            <p className="text-base text-stone-800">
+            <p className="text-base text-navy-600">
               Listings are reviewed by our team within 24 hours.{" "}
               <strong>Should your posting not be approved, you will receive a full refund.</strong>{" "}
               Thank you for choosing to enhance the lives of seniors.
@@ -583,7 +583,7 @@ export function CheckoutForm() {
               onBlur={onBlur("agreedToContact")}
               className="mt-1 w-5 h-5 shrink-0"
             />
-            <span className="text-base text-stone-800">
+            <span className="text-base text-navy-600">
               I understand I may be contacted for clarification.
             </span>
           </label>
@@ -602,7 +602,7 @@ export function CheckoutForm() {
               onBlur={onBlur("agreedToTerms")}
               className="mt-1 w-5 h-5 shrink-0"
             />
-            <span className="text-base text-stone-800">
+            <span className="text-base text-navy-600">
               I agree to the{" "}
               <Link href="/terms/" className="font-semibold text-blue-700 underline hover:text-blue-800">
                 Terms of Service
@@ -620,14 +620,14 @@ export function CheckoutForm() {
         <div className="pt-2 flex flex-col-reverse sm:flex-row gap-3 sm:items-center sm:justify-between">
           <Link
             href="/list-business/profile/"
-            className="inline-flex items-center justify-center gap-2 min-h-touch px-5 py-3 text-base font-semibold text-stone-800 bg-white border-2 border-stone-500 rounded-lg hover:bg-stone-100"
+            className="inline-flex items-center justify-center gap-2 min-h-touch px-5 py-3 text-base font-semibold text-navy-600 bg-white border-2 border-navy-300 rounded-lg hover:bg-stone-100"
           >
             <ArrowLeft className="w-4 h-4" /> Back
           </Link>
           <button
             type="submit"
             disabled={submitting}
-            className="inline-flex items-center justify-center gap-2 min-h-touch px-7 py-3 text-lg font-bold text-white bg-blue-700 border-2 border-blue-700 rounded-lg hover:bg-blue-800 disabled:bg-stone-500 disabled:border-stone-500"
+            className="inline-flex items-center justify-center gap-2 min-h-touch px-7 py-3 text-lg font-bold text-white bg-blue-700 border-2 border-blue-700 rounded-lg hover:bg-blue-800 disabled:bg-stone-500 disabled:border-navy-300"
           >
             {submitting ? "Processing…" : <>Pay {formatCAD(tax.total)} now <ArrowRight className="w-5 h-5" /></>}
           </button>
@@ -635,11 +635,11 @@ export function CheckoutForm() {
       </div>
 
       {/* RIGHT — order summary */}
-      <aside className="bg-white border-2 border-black rounded-lg p-6 h-fit lg:sticky lg:top-24">
-        <h2 className="text-lg font-display font-medium text-stone-900 mb-4">
+      <aside className="bg-white border-2 border-navy rounded-lg p-6 h-fit lg:sticky lg:top-24">
+        <h2 className="text-lg font-display font-medium text-navy mb-4">
           Order summary
         </h2>
-        <dl className="text-base text-stone-800 space-y-2">
+        <dl className="text-base text-navy-600 space-y-2">
           <div className="flex justify-between">
             <dt>Monthly subscription</dt>
             <dd>{formatCAD(tax.base)}</dd>
@@ -650,10 +650,10 @@ export function CheckoutForm() {
                 const a = getAddon(purchase.id);
                 if (!a) return null;
                 return (
-                  <div key={purchase.id} className="flex justify-between text-stone-800">
+                  <div key={purchase.id} className="flex justify-between text-navy-600">
                     <dt className="pr-2">
                       {a.title}
-                      <span className="block text-base text-stone-700">
+                      <span className="block text-base text-muted">
                         {formatInterval(a.interval)}
                         {purchase.startDate && (
                           <>
@@ -670,31 +670,31 @@ export function CheckoutForm() {
                   </div>
                 );
               })}
-              <div className="flex justify-between text-stone-700 border-t border-stone-200 pt-2">
+              <div className="flex justify-between text-muted border-t border-border pt-2">
                 <dt>Subtotal (add-ons)</dt>
                 <dd>{formatCAD(tax.addonsSubtotal)}</dd>
               </div>
             </>
           )}
-          <div className="flex justify-between text-stone-700">
+          <div className="flex justify-between text-muted">
             <dt>
               {tax.label}{" "}
-              <span className="text-stone-600">
+              <span className="text-muted">
                 ({(tax.rate * 100).toFixed(tax.rate % 1 ? 3 : 0).replace(/\.?0+$/, "")}%)
               </span>
             </dt>
             <dd>{formatCAD(tax.tax)}</dd>
           </div>
-          <div className="border-t-2 border-stone-300 pt-2 mt-2 flex justify-between text-lg font-bold">
+          <div className="border-t-2 border-border pt-2 mt-2 flex justify-between text-lg font-bold">
             <dt>Total due today</dt>
             <dd>{formatCAD(tax.total)}</dd>
           </div>
         </dl>
-        <p className="mt-4 text-base text-stone-700">
+        <p className="mt-4 text-base text-muted">
           Renews monthly. Cancel any time from your dashboard — no cancellation fee.
           Add-ons are billed with your subscription and can be turned off any time.
         </p>
-        <ul className="mt-4 space-y-2 text-base text-stone-800">
+        <ul className="mt-4 space-y-2 text-base text-navy-600">
           <li className="flex items-start gap-2">
             <CheckCircle2 className="w-5 h-5 mt-0.5 text-blue-700 shrink-0" />
             <span>Full business profile</span>
@@ -712,7 +712,7 @@ export function CheckoutForm() {
             <span>Reviews &amp; ratings</span>
           </li>
         </ul>
-        <div className="mt-4 flex items-center gap-2 text-base text-stone-700">
+        <div className="mt-4 flex items-center gap-2 text-base text-muted">
           <ShieldCheck className="w-4 h-4 text-blue-700 shrink-0" />
           <span>Secure checkout</span>
         </div>

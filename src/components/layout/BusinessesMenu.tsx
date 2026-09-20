@@ -33,7 +33,7 @@ export function BusinessesMenu() {
         onClick={() => setOpen((o) => !o)}
         aria-haspopup="menu"
         aria-expanded={open}
-        className="inline-flex items-center gap-1 px-3 py-2 text-base font-semibold text-stone-800 hover:text-black"
+        className="inline-flex items-center gap-1 px-3 py-2 text-base font-semibold text-navy-600 hover:text-navy"
       >
         Businesses
         <ChevronDown
@@ -46,17 +46,17 @@ export function BusinessesMenu() {
         <div
           role="menu"
           aria-label="For businesses"
-          className="absolute right-0 mt-2 w-64 bg-white border-2 border-black rounded-lg shadow-lg overflow-hidden z-30"
+          className="absolute right-0 mt-2 w-64 bg-white border-2 border-navy rounded-lg shadow-lg overflow-hidden z-30"
         >
           {/* Returning businesses — sign in */}
           <Link
             href="/list-business/login/"
             role="menuitem"
             onClick={() => setOpen(false)}
-            className="flex items-center gap-3 px-4 py-3 bg-blue-50 hover:bg-blue-100 border-b border-stone-200"
+            className="flex items-center gap-3 px-4 py-3 bg-blue-50 hover:bg-blue-100 border-b border-border"
           >
             <LogIn className="w-5 h-5 text-blue-700 shrink-0" />
-            <span className="font-semibold text-stone-900">Business sign in</span>
+            <span className="font-semibold text-navy">Business sign in</span>
           </Link>
 
           {/* New businesses — learn + sign up */}
@@ -64,10 +64,10 @@ export function BusinessesMenu() {
             href="/for-businesses/"
             role="menuitem"
             onClick={() => setOpen(false)}
-            className="flex items-center gap-3 px-4 py-3 hover:bg-stone-100 border-b border-stone-200"
+            className="flex items-center gap-3 px-4 py-3 hover:bg-stone-100 border-b border-border"
           >
             <Briefcase className="w-5 h-5 text-blue-700 shrink-0" />
-            <span className="font-semibold text-stone-900">Why list with us</span>
+            <span className="font-semibold text-navy">Why list with us</span>
           </Link>
           <Link
             href="/list-business/"
@@ -76,7 +76,7 @@ export function BusinessesMenu() {
             className="flex items-center gap-3 px-4 py-3 hover:bg-stone-100"
           >
             <FileEdit className="w-5 h-5 text-blue-700 shrink-0" />
-            <span className="font-semibold text-stone-900">Post a listing</span>
+            <span className="font-semibold text-navy">Post a listing</span>
           </Link>
         </div>
       )}

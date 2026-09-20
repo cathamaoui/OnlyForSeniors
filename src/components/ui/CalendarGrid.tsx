@@ -103,18 +103,18 @@ export function CalendarGrid({ events, initialDate }: Props) {
             type="button"
             onClick={prevMonth}
             aria-label="Previous month"
-            className="min-h-touch min-w-touch p-2 bg-white border-2 border-stone-300 rounded-full hover:border-black"
+            className="min-h-touch min-w-touch p-2 bg-white border-2 border-border rounded-full hover:border-navy"
           >
             <ChevronLeft className="w-5 h-5" strokeWidth={2} />
           </button>
-          <h2 className="text-2xl sm:text-3xl font-display font-medium text-black min-w-[12ch] text-center">
+          <h2 className="text-2xl sm:text-3xl font-display font-medium text-navy min-w-[12ch] text-center">
             {MONTH_NAMES[month0]} {year}
           </h2>
           <button
             type="button"
             onClick={nextMonth}
             aria-label="Next month"
-            className="min-h-touch min-w-touch p-2 bg-white border-2 border-stone-300 rounded-full hover:border-black"
+            className="min-h-touch min-w-touch p-2 bg-white border-2 border-border rounded-full hover:border-navy"
           >
             <ChevronRight className="w-5 h-5" strokeWidth={2} />
           </button>
@@ -123,14 +123,14 @@ export function CalendarGrid({ events, initialDate }: Props) {
           <button
             type="button"
             onClick={goToday}
-            className="px-4 py-2 text-base font-display font-medium bg-white border-2 border-stone-300 rounded-full hover:border-black min-h-touch"
+            className="px-4 py-2 text-base font-display font-medium bg-white border-2 border-border rounded-full hover:border-navy min-h-touch"
           >
             Today
           </button>
           <button
             type="button"
             onClick={() => setPrintPreviewOpen(true)}
-            className="px-4 py-2 text-base font-display font-medium bg-white border-2 border-stone-300 rounded-full hover:border-black min-h-touch inline-flex items-center gap-2 no-print"
+            className="px-4 py-2 text-base font-display font-medium bg-white border-2 border-border rounded-full hover:border-navy min-h-touch inline-flex items-center gap-2 no-print"
             aria-label="Print this month's events"
           >
             <Printer className="w-4 h-4" strokeWidth={1.75} />
@@ -140,14 +140,14 @@ export function CalendarGrid({ events, initialDate }: Props) {
       </div>
 
       {/* Weekday header row */}
-      <div className="mt-6 grid grid-cols-7 text-center text-xs sm:text-sm font-bold text-stone-600 uppercase tracking-wide">
+      <div className="mt-6 grid grid-cols-7 text-center text-xs sm:text-sm font-bold text-muted uppercase tracking-wide">
         {WEEKDAY_NAMES.map((d) => (
           <div key={d} className="py-2">{d}</div>
         ))}
       </div>
 
       {/* Calendar grid */}
-      <div className="calendar-grid grid grid-cols-7 gap-px bg-stone-200 border-2 border-stone-200 rounded-2xl overflow-hidden">
+      <div className="calendar-grid grid grid-cols-7 gap-px bg-stone-200 border-2 border-border rounded-2xl overflow-hidden">
         {cells.map((c) => {
           const dayEvents = eventsByDate[c.iso] ?? [];
           const isToday = c.iso === todayIso;
@@ -172,7 +172,7 @@ export function CalendarGrid({ events, initialDate }: Props) {
               }}
               className={[
                 "relative bg-white min-h-[88px] sm:min-h-[100px] p-2 text-left flex flex-col gap-1 transition",
-                c.inMonth ? "text-black" : "text-stone-300",
+                c.inMonth ? "text-navy" : "text-stone-300",
                 isSelected ? "ring-2 ring-black ring-inset" : "",
                 "hover:bg-stone-50",
               ].join(" ")}
@@ -181,7 +181,7 @@ export function CalendarGrid({ events, initialDate }: Props) {
               <span
                 className={[
                   "inline-flex w-7 h-7 sm:w-8 sm:h-8 items-center justify-center rounded-full text-sm font-semibold",
-                  isToday ? "bg-black text-white" : "",
+                  isToday ? "bg-navy text-white" : "",
                 ].join(" ")}
               >
                 {c.date.getDate()}
@@ -200,7 +200,7 @@ export function CalendarGrid({ events, initialDate }: Props) {
                     />
                   ))}
                   {dayEvents.length > 3 && (
-                    <span className="text-[10px] text-stone-600 font-semibold">
+                    <span className="text-[10px] text-muted font-semibold">
                       +{dayEvents.length - 3}
                     </span>
                   )}
@@ -222,11 +222,11 @@ export function CalendarGrid({ events, initialDate }: Props) {
           page smooth-scrolls here after a calendar cell is clicked. */}
       {selectedDate && (
         <div ref={selectedRef} className="mt-8 scroll-mt-32" data-calendar-selected>
-          <h3 className="text-2xl font-display font-medium text-black">
+          <h3 className="text-2xl font-display font-medium text-navy">
             {formatEventDateLong(selectedDate)}
           </h3>
           {selectedEvents.length === 0 ? (
-            <p className="mt-3 text-base text-stone-700">
+            <p className="mt-3 text-base text-muted">
               No events scheduled on this day.
             </p>
           ) : (
@@ -256,12 +256,12 @@ export function CalendarGrid({ events, initialDate }: Props) {
             onClick={(e) => e.stopPropagation()}
           >
             {/* Preview header */}
-            <div className="flex items-center justify-between gap-3 p-4 sm:p-6 border-b border-stone-200">
+            <div className="flex items-center justify-between gap-3 p-4 sm:p-6 border-b border-border">
               <div>
-                <h2 className="text-xl sm:text-2xl font-display font-semibold text-black">
+                <h2 className="text-xl sm:text-2xl font-display font-semibold text-navy">
                   Print preview — {MONTH_NAMES[month0]} {year}
                 </h2>
-                <p className="text-sm text-stone-600 mt-1">
+                <p className="text-sm text-muted mt-1">
                   Choose a layout. All events for the month are included.
                 </p>
               </div>
@@ -276,15 +276,15 @@ export function CalendarGrid({ events, initialDate }: Props) {
             </div>
 
             {/* Mode tabs */}
-            <div className="flex border-b border-stone-200">
+            <div className="flex border-b border-border">
               <button
                 type="button"
                 onClick={() => setPrintMode("detailed")}
                 className={[
                   "flex-1 px-4 py-3 text-sm sm:text-base font-display font-medium inline-flex items-center justify-center gap-2",
                   printMode === "detailed"
-                    ? "border-b-4 border-black text-black"
-                    : "border-b-4 border-transparent text-stone-500 hover:text-black",
+                    ? "border-b-4 border-navy text-navy"
+                    : "border-b-4 border-transparent text-stone-500 hover:text-navy",
                 ].join(" ")}
               >
                 <FileText className="w-4 h-4" strokeWidth={1.75} />
@@ -296,8 +296,8 @@ export function CalendarGrid({ events, initialDate }: Props) {
                 className={[
                   "flex-1 px-4 py-3 text-sm sm:text-base font-display font-medium inline-flex items-center justify-center gap-2",
                   printMode === "condensed"
-                    ? "border-b-4 border-black text-black"
-                    : "border-b-4 border-transparent text-stone-500 hover:text-black",
+                    ? "border-b-4 border-navy text-navy"
+                    : "border-b-4 border-transparent text-stone-500 hover:text-navy",
                 ].join(" ")}
               >
                 <List className="w-4 h-4" strokeWidth={1.75} />
@@ -359,11 +359,11 @@ export function CalendarGrid({ events, initialDate }: Props) {
             </div>
 
             {/* Preview footer */}
-            <div className="flex items-center justify-end gap-2 p-4 sm:p-6 border-t border-stone-200 bg-white rounded-b-2xl">
+            <div className="flex items-center justify-end gap-2 p-4 sm:p-6 border-t border-border bg-white rounded-b-2xl">
               <button
                 type="button"
                 onClick={() => setPrintPreviewOpen(false)}
-                className="px-4 py-2 text-base font-display font-medium bg-white border-2 border-stone-300 rounded-full hover:border-black min-h-touch"
+                className="px-4 py-2 text-base font-display font-medium bg-white border-2 border-border rounded-full hover:border-navy min-h-touch"
               >
                 Cancel
               </button>
@@ -375,7 +375,7 @@ export function CalendarGrid({ events, initialDate }: Props) {
                   setPrintMode(printMode);
                   window.print();
                 }}
-                className="px-5 py-2 text-base font-display font-semibold bg-black text-white rounded-full hover:bg-stone-800 min-h-touch inline-flex items-center gap-2"
+                className="px-5 py-2 text-base font-display font-semibold bg-navy text-white rounded-full hover:bg-stone-800 min-h-touch inline-flex items-center gap-2"
               >
                 <Printer className="w-4 h-4" strokeWidth={1.75} />
                 Print now

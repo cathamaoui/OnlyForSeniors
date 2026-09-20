@@ -82,7 +82,7 @@ export function FontResizer() {
         aria-haspopup="menu"
         aria-expanded={open}
         aria-label="Adjust text size"
-        className="inline-flex items-center gap-1 text-base font-semibold text-stone-800 hover:text-black hover:underline"
+        className="inline-flex items-center gap-1 text-base font-semibold text-navy-600 hover:text-navy hover:underline"
       >
         Text size
       </button>
@@ -91,9 +91,9 @@ export function FontResizer() {
         <div
           role="menu"
           aria-label="Text size"
-          className="absolute right-0 mt-2 w-64 bg-white border-2 border-black rounded-lg shadow-lg overflow-hidden z-30"
+          className="absolute right-0 mt-2 w-64 bg-white border-2 border-navy rounded-lg shadow-lg overflow-hidden z-30"
         >
-          <p className="px-4 py-2 text-base font-bold text-stone-900 border-b border-stone-200 bg-cream-100">
+          <p className="px-4 py-2 text-base font-bold text-navy border-b border-border bg-cream-100">
             Pick a text size
           </p>
           <ul className="py-1">
@@ -106,7 +106,7 @@ export function FontResizer() {
                     role="menuitemradio"
                     aria-checked={active}
                     onClick={() => choose(s.value)}
-                    className={`w-full flex items-center justify-between gap-3 px-4 py-3 text-left text-stone-900 hover:bg-stone-100 ${
+                    className={`w-full flex items-center justify-between gap-3 px-4 py-3 text-left text-navy hover:bg-stone-100 ${
                       active ? "bg-stone-100" : ""
                     }`}
                   >
@@ -127,13 +127,13 @@ export function FontResizer() {
                         {s.label}
                       </span>
                     </span>
-                    {active && <Check className="w-5 h-5 text-black shrink-0" />}
+                    {active && <Check className="w-5 h-5 text-navy shrink-0" />}
                   </button>
                 </li>
               );
             })}
           </ul>
-          <p className="px-4 py-2 text-sm text-stone-700 border-t border-stone-200 bg-cream-100">
+          <p className="px-4 py-2 text-sm text-muted border-t border-border bg-cream-100">
             We&apos;ll remember your choice.
           </p>
         </div>

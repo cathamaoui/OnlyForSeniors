@@ -42,7 +42,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
-  themeColor: "#f3ede4",
+  themeColor: "#16a34a",
   viewportFit: "cover",
 };
 
@@ -53,11 +53,11 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en-CA">
-      <body className="min-h-screen flex flex-col bg-cream">
+      <body className="min-h-screen flex flex-col bg-page text-navy">
         <a
           href="#main-content"
           className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50
-            bg-black text-white px-4 py-3 font-bold border-2 border-black"
+            bg-brand text-white px-4 py-3 font-bold rounded-md shadow-lift"
         >
           Skip to main content
         </a>

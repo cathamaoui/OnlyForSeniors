@@ -109,7 +109,7 @@ export function CategoryIcon({ category, slug, size = "md", className = "" }: Pr
   return (
     <Icon
       aria-hidden="true"
-      className={`${s.box} text-stone-900 flex-shrink-0 ${className}`}
+      className={`${s.box} text-navy flex-shrink-0 ${className}`}
       strokeWidth={1.5}
     />
   );

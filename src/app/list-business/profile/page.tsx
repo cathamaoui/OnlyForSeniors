@@ -13,13 +13,13 @@ export default function ListBusinessProfilePage() {
 
       <div className="max-w-3xl mx-auto px-4 py-10">
         <div className="mb-6">
-          <p className="text-base font-semibold text-stone-800 mb-2">
+          <p className="text-base font-semibold text-navy-600 mb-2">
             Step 2 of 4
           </p>
-          <h1 className="text-3xl sm:text-4xl font-display font-medium text-stone-900">
+          <h1 className="text-3xl sm:text-4xl font-display font-medium text-navy">
             Tell us about your business
           </h1>
-          <p className="mt-3 text-lg text-stone-700">
+          <p className="mt-3 text-lg text-muted">
             This is what seniors will see in the directory. You can edit any of it later.
           </p>
         </div>

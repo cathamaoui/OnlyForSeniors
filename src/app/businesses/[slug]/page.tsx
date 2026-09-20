@@ -45,12 +45,12 @@ export default async function BusinessDetailPage({
   const sub = getSubcategory(b.subcategorySlug);
 
   return (
-    <div className="min-h-screen bg-cream">
-      <div className="border-b-2 border-black bg-white">
+    <div className="min-h-screen bg-page">
+      <div className="border-b-2 border-navy bg-white">
         <div className="max-w-5xl mx-auto px-4 py-4 flex items-center justify-between">
           <Link
             href={cat ? `/categories/${cat.slug}` : "/businesses"}
-            className="inline-flex items-center gap-2 min-h-touch px-4 py-2 text-black font-display text-base hover:underline"
+            className="inline-flex items-center gap-2 min-h-touch px-4 py-2 text-navy font-display text-base hover:underline"
           >
             <ArrowLeft className="w-4 h-4" /> Back
           </Link>
@@ -62,7 +62,7 @@ export default async function BusinessDetailPage({
         {/* Main column */}
         <div className="lg:col-span-2 space-y-6">
           {/* Image */}
-          <div className="relative aspect-[4/3] bg-stone-100 border-2 border-black rounded-lg overflow-hidden">
+          <div className="relative aspect-[4/3] bg-stone-100 border-2 border-navy rounded-lg overflow-hidden">
             <Image
               src={b.image}
               alt={b.name}
@@ -72,32 +72,32 @@ export default async function BusinessDetailPage({
               priority
             />
             {b.isFeatured && (
-              <span className="absolute top-3 left-3 text-black text-base font-bold px-3 py-1.5 rounded hover:underline">
+              <span className="absolute top-3 left-3 text-navy text-base font-bold px-3 py-1.5 rounded hover:underline">
                 Featured
               </span>
             )}
           </div>
 
           {/* Title + meta */}
-          <div className="bg-white border-2 border-black rounded-lg p-6">
+          <div className="bg-white border-2 border-navy rounded-lg p-6">
             <div className="flex items-start justify-between gap-3">
               <div>
                 <h1 className="text-3xl md:text-4xl font-display font-medium leading-normal">
                   {b.name}
                 </h1>
                 {b.tagline && (
-                  <p className="text-lg text-stone-700 mt-1">{b.tagline}</p>
+                  <p className="text-lg text-muted mt-1">{b.tagline}</p>
                 )}
                 <div className="flex items-center gap-3 mt-2 text-base flex-wrap">
-                  <span className="flex items-center gap-1 text-stone-800">
+                  <span className="flex items-center gap-1 text-navy-600">
                     <MapPin className="w-4 h-4" />
                     {b.city}, {b.province}
                   </span>
                   {b.priceRange && (
-                    <span className="font-bold text-black">{b.priceRange}</span>
+                    <span className="font-bold text-navy">{b.priceRange}</span>
                   )}
                   {b.isVerified && (
-                    <span className="flex items-center gap-1 text-stone-900 font-bold">
+                    <span className="flex items-center gap-1 text-navy font-bold">
                       <BadgeCheck className="w-4 h-4" /> Verified
                     </span>
                   )}
@@ -110,7 +110,7 @@ export default async function BusinessDetailPage({
                 <Star className="w-5 h-5 fill-stone-900 stroke-black" />
                 <span className="font-bold">{b.rating.toFixed(1)}</span>
                 {b.reviewCount !== undefined && (
-                  <span className="text-stone-800">({b.reviewCount} reviews)</span>
+                  <span className="text-navy-600">({b.reviewCount} reviews)</span>
                 )}
               </div>
             )}
@@ -120,7 +120,7 @@ export default async function BusinessDetailPage({
                 {b.tags.map((t) => (
                   <span
                     key={t}
-                    className="flex items-center gap-1 text-base px-3 py-1 bg-stone-100 border-2 border-black rounded"
+                    className="flex items-center gap-1 text-base px-3 py-1 bg-stone-100 border-2 border-navy rounded"
                   >
                     <Tag className="w-3 h-3" /> {t}
                   </span>
@@ -130,11 +130,11 @@ export default async function BusinessDetailPage({
 
             <div className="mt-6">
               <h2 className="font-display font-medium text-lg mb-2">About this listing</h2>
-              <p className="text-stone-800 leading-relaxed whitespace-pre-line">{b.description}</p>
+              <p className="text-navy-600 leading-relaxed whitespace-pre-line">{b.description}</p>
             </div>
 
             {cat && (
-              <div className="mt-6 pt-4 border-t-2 border-stone-200 text-base text-stone-800">
+              <div className="mt-6 pt-4 border-t-2 border-border text-base text-navy-600">
                 Listed in:{" "}
                 <Link href={`/categories/${cat.slug}`} className="font-bold hover:underline">
                   {cat.name}
@@ -155,27 +155,27 @@ export default async function BusinessDetailPage({
           </div>
 
           {/* Inquiry form */}
-          <div className="bg-white border-2 border-black rounded-lg p-6">
+          <div className="bg-white border-2 border-navy rounded-lg p-6">
             <h2 className="text-xl font-display font-medium mb-3">Send a message</h2>
             <form className="space-y-3">
               <input
                 type="text"
                 placeholder="Your name"
-                className="w-full px-3 py-2 border-2 border-black rounded"
+                className="w-full px-3 py-2 border-2 border-navy rounded"
               />
               <input
                 type="email"
                 placeholder="Your email"
-                className="w-full px-3 py-2 border-2 border-black rounded"
+                className="w-full px-3 py-2 border-2 border-navy rounded"
               />
               <textarea
                 placeholder="Your message"
                 rows={4}
-                className="w-full px-3 py-2 border-2 border-black rounded"
+                className="w-full px-3 py-2 border-2 border-navy rounded"
               />
               <button
                 type="button"
-                className="w-full sm:w-auto px-6 py-3 bg-black text-black border-2 border-black font-display font-bold hover:bg-stone-900"
+                className="w-full sm:w-auto px-6 py-3 bg-black text-navy border-2 border-navy font-display font-bold hover:bg-stone-900"
               >
                 Send Inquiry
               </button>
@@ -185,11 +185,11 @@ export default async function BusinessDetailPage({
 
         {/* Sidebar */}
         <aside className="space-y-4">
-          <div className="bg-white border-2 border-black rounded-lg p-4 space-y-3">
+          <div className="bg-white border-2 border-navy rounded-lg p-4 space-y-3">
             {b.phone && (
               <a
                 href={`tel:${b.phone.replace(/\D/g, "")}`}
-                className="flex items-center gap-3 p-3 bg-white border-2 border-black rounded font-bold text-lg hover:bg-stone-100"
+                className="flex items-center gap-3 p-3 bg-white border-2 border-navy rounded font-bold text-lg hover:bg-stone-100"
               >
                 <Phone className="w-5 h-5" /> {b.phone}
               </a>
@@ -197,7 +197,7 @@ export default async function BusinessDetailPage({
             {b.email && (
               <a
                 href={`mailto:${b.email}`}
-                className="flex items-center gap-3 p-3 border-2 border-black rounded hover:bg-stone-50"
+                className="flex items-center gap-3 p-3 border-2 border-navy rounded hover:bg-stone-50"
               >
                 <Mail className="w-5 h-5" /> <span className="text-base">{b.email}</span>
               </a>
@@ -207,14 +207,14 @@ export default async function BusinessDetailPage({
                 href={b.website}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-3 p-3 border-2 border-black rounded hover:bg-stone-50"
+                className="flex items-center gap-3 p-3 border-2 border-navy rounded hover:bg-stone-50"
               >
                 <Globe className="w-5 h-5" /> <span className="text-base">Visit website</span>
               </a>
             )}
 
             {(b.address || b.postalCode) && (
-              <div className="flex items-start gap-3 p-3 border-2 border-black rounded">
+              <div className="flex items-start gap-3 p-3 border-2 border-navy rounded">
                 <MapPin className="w-5 h-5 mt-0.5" />
                 <div className="text-base">
                   {b.address && <p>{b.address}</p>}
@@ -226,16 +226,16 @@ export default async function BusinessDetailPage({
             )}
 
             {b.hours && (
-              <div className="flex items-center gap-3 p-3 border-2 border-black rounded">
+              <div className="flex items-center gap-3 p-3 border-2 border-navy rounded">
                 <Clock className="w-5 h-5" />
                 <span className="text-base">{b.hours}</span>
               </div>
             )}
           </div>
 
-          <div className="bg-white border-2 border-black rounded-lg p-4 text-base">
+          <div className="bg-white border-2 border-navy rounded-lg p-4 text-base">
             <p className="font-bold mb-1">Safety tip</p>
-            <p className="text-stone-800">
+            <p className="text-navy-600">
               Always verify a business before sending money or personal information.
               If something feels off, ask a friend or family member for advice.
             </p>

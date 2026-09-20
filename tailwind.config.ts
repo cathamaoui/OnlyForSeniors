@@ -9,44 +9,55 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        yp: {
-          DEFAULT: "#fcd116",
-          50: "#fffde7",
-          100: "#fff9c4",
-          200: "#fff59d",
-          300: "#fff176",
-          400: "#ffee58",
-          500: "#fcd116",
-          600: "#f9a825",
-          700: "#f57f17",
+        // Brand palette — DomainMarket-inspired green + navy.
+        brand: {
+          DEFAULT: "#16a34a",
+          50: "#f0fdf4",
+          100: "#dcfce7",
+          200: "#bbf7d0",
+          300: "#86efac",
+          400: "#4ade80",
+          500: "#22c55e",
+          600: "#16a34a",
+          700: "#15803d",
+          800: "#166534",
+          900: "#14532d",
         },
-        ink: "#0a0a0a",
-        paper: "#fffdf2",
-        dial: "#c8102e",
-        // Warm cream/parchment palette — sampled from taste-skill's
-        // hero (warm sandstone, slight texture). Used as page background
-        // to give the site a softer, warmer feel. Pure white is reserved
-        // for cards, inputs, and any surface that needs contrast.
-        cream: {
-          DEFAULT: "#f3ede4",
-          50: "#fbf8f3",
-          100: "#f7f2ea",
-          200: "#f3ede4",
-          300: "#ebe3d5",
-          400: "#e0d4bf",
-          500: "#cfc1a8",
+        navy: {
+          DEFAULT: "#0f1d3d",
+          50: "#f1f4f9",
+          100: "#dde3ed",
+          200: "#bcc6d9",
+          300: "#8b9bb8",
+          400: "#5b6f8f",
+          500: "#3a4d6e",
+          600: "#1e3a5f",
+          700: "#0f1d3d",
+          800: "#0a1530",
+          900: "#060e21",
         },
+        // Surfaces — soft warm white body bg, pure white cards.
+        surface: "#ffffff",
+        page: "#fafaf7",
+        border: "#e5e7eb",
+        muted: "#6b7280",
+        // Accent — boosted events, attention.
+        accent: {
+          DEFAULT: "#f59e0b",
+          50: "#fffbeb",
+          100: "#fef3c7",
+          500: "#f59e0b",
+          600: "#d97706",
+          700: "#b45309",
+        },
+        danger: "#dc2626",
       },
       fontFamily: {
-        // DM Sans — low-contrast geometric sans designed by Colophon Foundry.
-        // Crisp, clean, never reads as bold. Optical sizing axis (opsz) so
-        // the letterforms stay balanced from 12px captions up to 80px
-        // display sizes. Used for all headings.
-        display: ['"DM Sans"', "system-ui", "-apple-system", "sans-serif"],
-        // Atkinson Hyperlegible — designed by the Braille Institute
-        // specifically for low-vision readers. Kept for body text so
-        // paragraphs remain maximally accessible to seniors.
-        body: ['"Atkinson Hyperlegible"', "system-ui", "sans-serif"],
+        // Inter — clean geometric sans, large size family, optical sizing.
+        // Crisp at display sizes, neutral but warm. Replaces DM Sans.
+        display: ["Inter", "system-ui", "-apple-system", "sans-serif"],
+        // Atkinson Hyperlegible — Braille Institute, low-vision friendly.
+        body: ["Atkinson Hyperlegible", "system-ui", "sans-serif"],
       },
       fontSize: {
         base: ["1.125rem", { lineHeight: "1.7rem" }],
@@ -62,13 +73,20 @@ const config: Config = {
         "touch-lg": "3.5rem",
       },
       borderRadius: {
-        chunky: "0.25rem",
-        none: "0",
+        // Soft, modern — DomainMarket-style. Default 0.5rem (8px).
+        sm: "0.25rem",
+        DEFAULT: "0.5rem",
+        md: "0.5rem",
+        lg: "0.75rem",
+        xl: "1rem",
+        "2xl": "1.25rem",
+        "3xl": "1.5rem",
       },
       boxShadow: {
-        yp: "4px 4px 0 0 #000",
-        "yp-sm": "2px 2px 0 0 #000",
-        "yp-lg": "6px 6px 0 0 #000",
+        // Soft modern shadows. Replaces hard "yp" shadow.
+        soft: "0 1px 3px 0 rgba(15, 29, 61, 0.06), 0 1px 2px 0 rgba(15, 29, 61, 0.04)",
+        card: "0 2px 4px 0 rgba(15, 29, 61, 0.04), 0 4px 12px 0 rgba(15, 29, 61, 0.06)",
+        lift: "0 4px 8px 0 rgba(15, 29, 61, 0.08), 0 8px 24px 0 rgba(15, 29, 61, 0.10)",
       },
     },
   },

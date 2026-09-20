@@ -27,27 +27,27 @@ export function Footer() {
   ];
 
   return (
-    <footer className="border-t border-stone-200 bg-white mt-16 sm:mt-20">
+    <footer className="border-t border-border bg-white mt-16 sm:mt-20">
       {/* Top row: brand on left, links on right */}
       <div className="max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-14 flex flex-col gap-8 md:flex-row md:items-start md:justify-between">
         {/* Brand */}
         <div className="md:max-w-md">
           <Link href="/" aria-label="Only For Seniors — home">
-            <span className="font-display font-bold text-black text-xl">
+            <span className="font-display font-bold text-navy text-xl">
               Only For Seniors
             </span>
           </Link>
-          <p className="mt-3 text-lg text-stone-700 leading-relaxed">
+          <p className="mt-3 text-lg text-muted leading-relaxed">
             Canada&apos;s senior marketplace. No ads. No spam. Just the people who can help.
           </p>
           {/* Phone on its own line — no inline crowding */}
-          <p className="mt-4 text-base text-stone-600">
+          <p className="mt-4 text-base text-muted">
             Call our free senior help line:
           </p>
           <p className="mt-1">
             <a
               href="tel:1-855-555-0123"
-              className="font-display font-black text-black text-2xl hover:underline whitespace-nowrap"
+              className="font-display font-black text-navy text-2xl hover:underline whitespace-nowrap"
             >
               1-855-555-0123
             </a>
@@ -61,7 +61,7 @@ export function Footer() {
         >
           {/* Column 1 — site */}
           <div>
-            <h3 className="text-base font-display font-medium text-black mb-3 uppercase tracking-wide">
+            <h3 className="text-base font-display font-medium text-navy mb-3 uppercase tracking-wide">
               Site
             </h3>
             <ul className="flex flex-col gap-1">
@@ -69,7 +69,7 @@ export function Footer() {
                 <li key={l.href}>
                   <Link
                     href={l.href}
-                    className="inline-flex items-center min-h-touch py-1 text-lg text-stone-700 hover:text-black hover:underline"
+                    className="inline-flex items-center min-h-touch py-1 text-lg text-muted hover:text-navy hover:underline"
                   >
                     {l.label}
                   </Link>
@@ -80,7 +80,7 @@ export function Footer() {
 
           {/* Column 2 — support & legal */}
           <div>
-            <h3 className="text-base font-display font-medium text-black mb-3 uppercase tracking-wide">
+            <h3 className="text-base font-display font-medium text-navy mb-3 uppercase tracking-wide">
               Support
             </h3>
             <ul className="flex flex-col gap-1">
@@ -88,7 +88,7 @@ export function Footer() {
                 <li key={l.href}>
                   <Link
                     href={l.href}
-                    className="inline-flex items-center min-h-touch py-1 text-lg text-stone-700 hover:text-black hover:underline"
+                    className="inline-flex items-center min-h-touch py-1 text-lg text-muted hover:text-navy hover:underline"
                   >
                     {l.label}
                   </Link>
@@ -100,12 +100,12 @@ export function Footer() {
       </div>
 
       {/* Bottom row: copyright + legal text */}
-      <div className="border-t border-stone-200 bg-white">
+      <div className="border-t border-border bg-white">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-          <p className="text-base text-stone-600">
+          <p className="text-base text-muted">
             © {new Date().getFullYear()} Only For Seniors · Made with care in Canada
           </p>
-          <p className="text-base text-stone-600">
+          <p className="text-base text-muted">
             Built for Canadian seniors
           </p>
         </div>
