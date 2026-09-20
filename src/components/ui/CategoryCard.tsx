@@ -31,34 +31,40 @@ export function CategoryCard({ category, description }: Props) {
   return (
     <Link
       href={`/categories/${category.slug}/`}
-      className="group flex flex-col items-center text-center bg-white rounded-2xl p-6 sm:p-8 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-200"
+      className="group flex flex-col bg-white rounded-xl border border-border p-5 sm:p-6 shadow-soft hover:shadow-card hover:-translate-y-0.5 hover:border-brand-300 transition-all duration-200"
     >
-      {/* Icon — transparent background, black stroke. No tile, no border. */}
-      <div className="mb-5">
-        <Icon className="w-12 h-12 text-navy" strokeWidth={1.5} aria-hidden="true" />
+      {/* Icon row */}
+      <div className="flex items-center gap-3 mb-4">
+        <div className="w-12 h-12 rounded-lg bg-brand-50 flex items-center justify-center flex-shrink-0 group-hover:bg-brand-100 transition-colors">
+          <Icon className="w-6 h-6 text-brand" strokeWidth={1.5} aria-hidden="true" />
+        </div>
+        <div className="min-w-0">
+          <h3 className="font-display font-bold text-lg text-navy leading-tight group-hover:text-brand transition-colors">
+            {category.name}
+          </h3>
+          <p className="text-xs uppercase tracking-wider font-bold text-muted">
+            {subCount > 0 ? `${subCount} service${subCount === 1 ? "" : "s"}` : "Category"}
+          </p>
+        </div>
       </div>
-
-      {/* Title */}
-      <h3 className="font-display font-medium text-xl text-navy leading-tight">
-        {category.name}
-      </h3>
-
-      {/* Eyebrow — subcategory count */}
-      <p className="mt-1.5 text-xs uppercase tracking-wider font-bold text-stone-500">
-        {subCount > 0 ? `${subCount} service${subCount === 1 ? "" : "s"}` : "Category"}
-      </p>
 
       {/* Description (optional) — clamped to 3 lines so cards stay
           scannable on mobile. Full text is in the category description. */}
       {description ? (
-        <p className="mt-4 text-base text-muted leading-relaxed line-clamp-3">
+        <p className="text-base text-muted leading-relaxed line-clamp-3">
           {description}
         </p>
       ) : category.description ? (
-        <p className="mt-4 text-base text-muted leading-relaxed line-clamp-3">
+        <p className="text-base text-muted leading-relaxed line-clamp-3">
           {category.description}
         </p>
       ) : null}
+
+      {/* Footer hint */}
+      <p className="mt-4 text-sm font-display font-semibold text-brand inline-flex items-center gap-1">
+        Browse
+        <span aria-hidden="true">→</span>
+      </p>
     </Link>
   );
 }

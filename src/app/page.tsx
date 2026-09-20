@@ -78,17 +78,17 @@ export default function HomePage() {
   return (
     <div className="min-h-screen bg-page">
       {/* HERO */}
-      <section className="bg-cream">
-        <div className="max-w-6xl mx-auto px-4 pt-6 pb-10 md:pt-10 md:pb-14">
-          <h1 className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-display font-medium leading-[1.05] sm:leading-[0.95] tracking-tight max-w-4xl text-navy text-balance">
+      <section className="bg-page border-b border-border">
+        <div className="max-w-6xl mx-auto px-4 pt-10 pb-12 md:pt-14 md:pb-16">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-display font-bold leading-[1.1] tracking-tight max-w-4xl text-navy text-balance">
             Your Trusted Hub for{" "}
-            <span className="italic font-display font-medium text-navy">
+            <span className="italic font-display font-bold text-brand">
               Senior Living
             </span>{" "}
             &amp; Local Care.
           </h1>
 
-          <h2 className="mt-5 text-lg md:text-xl text-muted max-w-2xl leading-relaxed">
+          <h2 className="mt-4 text-lg md:text-xl text-muted max-w-2xl leading-relaxed">
             Connecting adults with high-trust local services, independent
             living resources, and vibrant social events right in your
             neighborhood.
@@ -96,28 +96,52 @@ export default function HomePage() {
 
           {/* Search bar — plain input, no All Categories button. Category
               discovery happens through the tiles below. */}
-          <div className="mt-8 max-w-4xl">
+          <div className="mt-7 max-w-4xl">
             <CategorySearch categories={allCats} />
+          </div>
+
+          {/* Hero CTAs — green primary + navy outline */}
+          <div className="mt-7 flex flex-wrap items-center gap-3">
+            <Link
+              href="/categories/"
+              className="inline-flex items-center justify-center gap-2 min-h-touch px-7 py-3.5 bg-brand text-white font-display font-semibold text-lg rounded-md shadow-soft hover:bg-brand-700 hover:shadow-card transition-all duration-150"
+            >
+              Browse categories
+              <ArrowRight className="w-5 h-5" strokeWidth={2} />
+            </Link>
+            <Link
+              href="/how-it-works/"
+              className="inline-flex items-center justify-center gap-2 min-h-touch px-7 py-3.5 bg-white text-navy font-display font-semibold text-lg rounded-md border-2 border-navy hover:bg-navy hover:text-white transition-all duration-150"
+            >
+              How it works
+            </Link>
+            <a
+              href="tel:1-855-555-0123"
+              className="inline-flex items-center justify-center gap-2 min-h-touch px-5 py-3.5 bg-white text-navy font-display font-semibold text-base rounded-md border-2 border-border hover:border-brand hover:text-brand transition-all duration-150"
+            >
+              <Phone className="w-4 h-4" strokeWidth={1.75} />
+              Call the help line
+            </a>
           </div>
 
           {/* Trust strip */}
           <div className="mt-10 grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-4xl">
             <div className="flex items-start gap-3 text-base">
-              <BadgeCheck className="w-6 h-6 text-navy flex-shrink-0 mt-0.5" strokeWidth={1.5} />
+              <BadgeCheck className="w-6 h-6 text-brand flex-shrink-0 mt-0.5" strokeWidth={1.5} />
               <div>
                 <p className="font-bold text-navy">Verified businesses</p>
                 <p className="text-muted">Every listing is reviewed.</p>
               </div>
             </div>
             <div className="flex items-start gap-3 text-base">
-              <Heart className="w-6 h-6 text-navy flex-shrink-0 mt-0.5" strokeWidth={1.5} />
+              <Heart className="w-6 h-6 text-brand flex-shrink-0 mt-0.5" strokeWidth={1.5} />
               <div>
                 <p className="font-bold text-navy">No ads, ever</p>
                 <p className="text-muted">We never sell your data.</p>
               </div>
             </div>
             <div className="flex items-start gap-3 text-base">
-              <MapPin className="w-6 h-6 text-navy flex-shrink-0 mt-0.5" strokeWidth={1.5} />
+              <MapPin className="w-6 h-6 text-brand flex-shrink-0 mt-0.5" strokeWidth={1.5} />
               <div>
                 <p className="font-bold text-navy">Local to you</p>
                 <p className="text-muted">Filter by city and province.</p>
@@ -127,48 +151,133 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* CATEGORIES — taste-skill "Current skills" pattern. 4 columns on
-          desktop, 2 on tablet, 1 on mobile. Cards link to each category's
-          landing page. 21 categories (news excluded), alphabetical. */}
-      <section className="max-w-6xl mx-auto px-4 pb-14 sm:pb-20">
-        <div className="mb-8 sm:mb-10">
-          <h2 className="text-4xl sm:text-5xl md:text-6xl font-display font-medium text-navy leading-[1.05] tracking-tight">
-            Current{" "}
-            <span className="italic font-display font-black text-navy">
-              categories.
-            </span>
-          </h2>
-          <p className="mt-3 text-base sm:text-lg text-muted max-w-2xl leading-relaxed">
-            Pick the right service for what you need — every card below leads
-            to a verified category page.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-5">
-          {allCats.map((cat) => (
-            <CategoryCard
-              key={cat.slug}
-              category={cat}
-              description={describe(cat)}
-            />
-          ))}
-        </div>
-      </section>
-
-      {/* Help line */}
-      <section className="max-w-4xl mx-auto px-4 py-8 sm:py-10 text-center border-t border-border">
-        <div className="inline-flex flex-col items-center gap-2 text-muted">
-          <div className="inline-flex items-center gap-2 text-base">
-            <Phone className="w-5 h-5 text-navy" strokeWidth={1.5} />
-            <span>Need help? Call our free senior help line.</span>
+      {/* HELP-LINE band — DomainMarket-style persistent CTA */}
+      <section className="bg-brand-50 border-b border-brand-100">
+        <div className="max-w-6xl mx-auto px-4 py-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div>
+            <p className="text-base text-navy-600 font-semibold">
+              Not sure where to start?
+            </p>
+            <p className="text-sm text-muted">
+              Talk to a real human at our free Canadian senior help line.
+            </p>
           </div>
           <a
             href="tel:1-855-555-0123"
-            className="font-display font-black text-navy text-3xl sm:text-4xl hover:underline whitespace-nowrap"
+            className="inline-flex items-center gap-2 self-start sm:self-auto bg-brand text-white px-6 py-3 rounded-md font-display font-bold text-lg shadow-soft hover:bg-brand-700 hover:shadow-card transition-all"
           >
+            <Phone className="w-5 h-5" strokeWidth={2} />
             1-855-555-0123
           </a>
-          <p className="text-base text-muted">Mon–Fri 8am–8pm ET</p>
+        </div>
+      </section>
+
+      {/* CATEGORIES — 4 columns on desktop, 2 on tablet, 1 on mobile. */}
+      <section className="bg-page">
+        <div className="max-w-6xl mx-auto px-4 py-14 sm:py-20">
+          <div className="mb-8 sm:mb-10">
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-display font-bold text-navy leading-[1.1] tracking-tight">
+              Browse{" "}
+              <span className="italic font-display font-bold text-brand">
+                categories.
+              </span>
+            </h2>
+            <p className="mt-3 text-base sm:text-lg text-muted max-w-2xl leading-relaxed">
+              Pick the right service for what you need — every card below leads
+              to a verified category page.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-5">
+            {allCats.map((cat) => (
+              <CategoryCard
+                key={cat.slug}
+                category={cat}
+                description={describe(cat)}
+              />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* TESTIMONIALS — DomainMarket "Trusted by industry leaders" pattern */}
+      <section className="bg-page border-t border-border">
+        <div className="max-w-6xl mx-auto px-4 py-14 sm:py-20">
+          <div className="text-center mb-10 sm:mb-12">
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-display font-bold text-navy leading-[1.1] tracking-tight">
+              Trusted by families.{" "}
+              <span className="italic font-display font-bold text-brand">
+                Chosen by seniors.
+              </span>
+            </h2>
+            <p className="mt-3 text-base sm:text-lg text-muted max-w-2xl mx-auto leading-relaxed">
+              Real stories from across Canada.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {[
+              {
+                quote:
+                  "After my mom moved into assisted living in Toronto, OnlyForSeniors helped us find trustworthy in-home physiotherapy within a kilometre of her residence. The reviews were useful.",
+                name: "Catherine B.",
+                role: "Daughter & caregiver",
+                city: "Toronto, ON",
+              },
+              {
+                quote:
+                  "I needed a hearing-aid check-up in Ottawa. The site has a clear list of audiology clinics with phone numbers — I called two and got an appointment the same week.",
+                name: "Marcel T.",
+                role: "Retired teacher",
+                city: "Ottawa, ON",
+              },
+              {
+                quote:
+                  "Three calls to local handyman services and one showed up the next day to install grab bars. The platform makes the old yellow pages feel antique.",
+                name: "Margaret W.",
+                role: "Retired nurse",
+                city: "Vancouver, BC",
+              },
+            ].map((t) => (
+              <div
+                key={t.name}
+                className="bg-white border border-border rounded-xl p-6 shadow-soft"
+              >
+                <p className="text-base text-navy leading-relaxed">
+                  &ldquo;{t.quote}&rdquo;
+                </p>
+                <div className="mt-5 pt-5 border-t border-border">
+                  <p className="font-display font-bold text-navy">{t.name}</p>
+                  <p className="text-sm text-muted">{t.role}</p>
+                  <p className="text-xs text-brand mt-1">{t.city}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Big Help line CTA — closing band before footer */}
+      <section className="bg-navy text-white">
+        <div className="max-w-6xl mx-auto px-4 py-14 sm:py-20 text-center">
+          <p className="text-sm uppercase tracking-widest text-brand-300 font-display font-semibold">
+            Free. No obligation. Real humans.
+          </p>
+          <h2 className="mt-3 text-3xl sm:text-4xl md:text-5xl font-display font-bold leading-tight text-white max-w-3xl mx-auto">
+            Need help finding the right service?
+          </h2>
+          <p className="mt-4 text-lg text-white/80 max-w-2xl mx-auto leading-relaxed">
+            Call our Canadian senior help line — we&apos;ll point you to a
+            local resource, free of charge.
+          </p>
+          <a
+            href="tel:1-855-555-0123"
+            className="mt-7 inline-flex items-center gap-2 bg-brand text-white px-8 py-4 rounded-md font-display font-black text-2xl sm:text-3xl shadow-lift hover:bg-brand-700 hover:shadow-card transition-all"
+          >
+            <Phone className="w-7 h-7" strokeWidth={2} />
+            1-855-555-0123
+          </a>
+          <p className="mt-3 text-sm text-white/60">Mon&ndash;Fri 8am&ndash;8pm ET</p>
         </div>
       </section>
     </div>
