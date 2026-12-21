@@ -14,12 +14,12 @@ export function Header() {
             <span aria-hidden="true">🇨🇦</span>
             Canada's free senior directory — no ads, ever.
           </p>
-          <a
-            href="tel:1-855-555-0123"
+          <Link
+            href="/for-businesses/"
             className="hidden sm:inline-flex items-center gap-1.5 text-white font-display font-bold hover:underline"
           >
-            Help line: 1-855-555-0123
-          </a>
+            For business owners <span aria-hidden="true">→</span>
+          </Link>
         </div>
       </div>
       {/* Main nav row */}
