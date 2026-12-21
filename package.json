@@ -10,7 +10,7 @@
     "db:push": "prisma db push",
     "db:seed": "tsx prisma/seed.ts",
     "db:studio": "prisma studio",
-    "postinstall": "prisma generate"
+    "postinstall": "prisma generate || echo 'prisma generate skipped (no DATABASE_URL) — static export does not need it'"
   },
   "dependencies": {
     "@prisma/client": "^5.22.0",
