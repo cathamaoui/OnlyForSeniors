@@ -1,11 +1,8 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
-  // Static export so the site is a plain folder of HTML/CSS/JS that can
-  // be hosted on any static host (Vercel, Cloudflare Pages, Netlify, S3, etc.).
-  output: "export",
   images: {
-    // For static export, optimize images manually or use unoptimized.
+    // Keep existing image behavior while moving to server-rendered routes.
     unoptimized: true,
     remotePatterns: [
       { protocol: "https", hostname: "**" },

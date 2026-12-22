@@ -1,3 +1,5 @@
+import { PageHero } from "@/components/layout/PageHero";
+import { CircleHelp } from "lucide-react";
 import Link from "next/link";
 import { Mail, MessageCircle } from "lucide-react";
 
@@ -9,26 +11,24 @@ export const metadata = {
 export default function HelpPage() {
   return (
     <div className="min-h-screen bg-white">
+      <PageHero title="Help & support" description="Find answers and get help using Only For Seniors." icon={CircleHelp} back={{ href: "/", label: "Home" }} />
       <div className="max-w-3xl mx-auto px-4 py-12 sm:py-16">
-        <h1 className="font-display font-medium text-4xl sm:text-5xl text-slate-900 mb-3 text-center">
-          Help &amp; Support
-        </h1>
         <p className="text-lg sm:text-xl text-slate-600 text-center mb-10">
           Email us for help using the directory.
         </p>
 
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div className="grid gap-4">
 
 
           <a
             href="mailto:hello@onlyforseniors.ca"
-            className="bg-white rounded-2xl shadow-sm p-6 text-center hover:border-stone-900 transition-colors"
+            className="design-panel text-center hover:border-brand transition-colors"
           >
             <span aria-hidden="true" className="inline-flex items-center justify-center w-12 h-12 bg-stone-900 text-white rounded-xl mb-3">
               <Mail className="w-6 h-6" strokeWidth={2.25} />
             </span>
             <h2 className="font-display font-medium text-xl text-slate-900">Email us</h2>
-            <p className="text-slate-900 font-bold">hello@onlyforseniors.ca</p>
+            <p className="text-brand font-bold break-all">hello@onlyforseniors.ca</p>
             <p className="text-base text-slate-600 mt-1">We reply within 1 business day</p>
           </a>
         </div>

@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
+import { ClearLegacyDemoData } from "@/components/layout/ClearLegacyDemoData";
 
 export const metadata: Metadata = {
   title: {
@@ -54,6 +55,7 @@ export default function RootLayout({
   return (
     <html lang="en-CA">
       <body className="min-h-screen flex flex-col bg-white text-slate-900">
+        <ClearLegacyDemoData />
         <a
           href="#main-content"
           className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50
@@ -62,7 +64,7 @@ export default function RootLayout({
           Skip to main content
         </a>
         <Header />
-        <main id="main-content" className="flex-1 w-full">
+        <main id="main-content" className="site-content flex-1 w-full">
           {children}
         </main>
         <Footer />

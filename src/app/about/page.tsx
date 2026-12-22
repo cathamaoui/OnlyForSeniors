@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { PageHero } from "@/components/layout/PageHero";
 import { ArrowLeft, ArrowRight, BadgeCheck, Heart, MapPin, Shield, Mail, Sparkles } from "lucide-react";
 
 export const metadata = {
@@ -9,33 +10,14 @@ export const metadata = {
 export default function AboutPage() {
   return (
     <div className="min-h-screen bg-white">
-      <div className="border-b border-slate-200 bg-white">
-        <div className="max-w-3xl mx-auto px-4 py-4 flex items-center justify-between">
-          <Link
-            href="/"
-            className="inline-flex items-center gap-2 min-h-touch text-base font-semibold text-slate-900-600 hover:text-slate-900 hover:underline"
-          >
-            <ArrowLeft className="w-4 h-4" /> Home
-          </Link>
-        </div>
-      </div>
-
-      <div className="max-w-3xl mx-auto px-4 py-10 space-y-8">
-        <section>
-          <p className="inline-block text-sm font-semibold uppercase tracking-wider text-stone-500">
-            Our mission
-          </p>
-          <h2 className="mt-3 text-3xl md:text-4xl font-display font-medium leading-normal">
-            Help that seniors can trust.
-          </h2>
-          <p className="mt-3 text-lg text-slate-600 leading-relaxed">
-            Only For Seniors is a Canadian directory of verified home care, transportation,
-            health, and daily living services for older adults and their families.
-            We do not run ads. We do not sell your data. We do not let anyone pay to appear
-            higher in the list. Every listing is reviewed before it goes live.
-          </p>
+      <PageHero title="Help that seniors can trust." icon={Heart}
+        back={{ href: "/", label: "Home" }} eyebrow="About Only For Seniors"
+        description="A Canadian directory of home care, transportation, health and daily living services for older adults and their families." />
+      <div className="page-shell interior-body space-y-6">
+        <section className="design-panel">
+          <h2 className="interior-section-title">Our mission</h2>
+          <p className="text-slate-600 max-w-3xl">We want to make it easier for seniors and families to find the local services they need. The directory is free to browse and supports direct contact with businesses.</p>
         </section>
-
         <section className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div className="bg-white rounded-2xl shadow-sm p-5">
             <span aria-hidden="true" className="inline-flex items-center justify-center w-10 h-10 bg-stone-900 text-white rounded-lg mb-2">
@@ -85,10 +67,10 @@ export default function AboutPage() {
             upsell, no "premium" tier, no algorithm tricks. One flat rate, one fair listing.
           </p>
           <Link
-            href="/list-business/"
-            className="inline-flex items-center gap-2 mt-4 min-h-touch text-lg font-semibold text-slate-900 hover:underline underline-offset-4"
+            href="/for-businesses/"
+            className="primary-action mt-4"
           >
-            Post a Listing — $10/mo
+            Learn about business listings
             <ArrowRight className="w-5 h-5" />
           </Link>
         </section>
@@ -100,7 +82,7 @@ export default function AboutPage() {
           </p>
           <Link
             href="/contact/"
-            className="inline-flex items-center gap-2 mt-3 px-5 py-2.5 border-2 border-slate-900 rounded-lg font-semibold hover:bg-stone-50"
+            className="secondary-action mt-3"
           >
             <Mail className="w-4 h-4" /> Contact us
           </Link>

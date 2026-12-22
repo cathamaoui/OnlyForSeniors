@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { iconForSlugServer } from "@/components/ui/categoryIcons";
 import type { Category } from "@/lib/businesses";
+import { getCategoryDescription } from "@/lib/categoryDescriptions";
 
 export function CategoryCard({ category }: { category: Category }) {
   const Icon = iconForSlugServer(category.slug);
@@ -14,7 +15,7 @@ export function CategoryCard({ category }: { category: Category }) {
           {serviceCount > 0 && <p className="service-category-count">{serviceCount} service{serviceCount === 1 ? "" : "s"}</p>}
         </div>
       </div>
-      {category.description && <p className="service-category-description">{category.description}</p>}
+      <p className="service-category-description">{getCategoryDescription(category)}</p>
       <span className="service-category-browse">Browse <span aria-hidden="true">→</span></span>
     </Link>
   );

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, MapPin, HeartHandshake } from "lucide-react";
+import { ArrowRight, CalendarDays, CircleHelp, LayoutGrid, MapPin, HeartHandshake } from "lucide-react";
 import { getAllCategories } from "@/lib/businesses";
 import { CategorySearch } from "@/components/ui/CategorySearch";
 import { CategoryCard } from "@/components/ui/CategoryCard";
@@ -38,19 +38,26 @@ export default function HomePage() {
         <div className="directory-hero-inner">
           <div className="directory-intro">
             <p className="directory-eyebrow"><MapPin size={17} aria-hidden="true" /> Canadian senior directory</p>
-            <h1>Local support for <em>every stage of aging.</em></h1>
-            <p className="directory-lead">Find care, services and community resources near you. Explore options for yourself or someone you support.</p>
+            <h1>Find local help. <em>Live life your way.</em></h1>
+            <p className="directory-lead">Discover care, everyday services and community resources for seniors and families across Canada.</p>
             <div className="directory-search">
               <p>What are you looking for?</p>
               <CategorySearch categories={categories} placeholder="Try home care or rides" />
             </div>
+            <Link href="#service-categories" className="home-browse-link">Browse all {categories.length} categories <ArrowRight size={19} aria-hidden="true" /></Link>
           </div>
           <div className="directory-hero-art" role="img" aria-label="Blue silhouettes of older neighbours enjoying a park and visiting a service counter" />
         </div>
       </section>
+      <nav className="home-quick-links" aria-label="Quick links">
+        <Link href="#service-categories"><LayoutGrid size={26} aria-hidden="true" /><span><strong>Find a service</strong><small>Explore all service categories</small></span><ArrowRight size={18} aria-hidden="true" /></Link>
+        <Link href="/categories/news/"><CalendarDays size={26} aria-hidden="true" /><span><strong>Explore events</strong><small>Discover community activities</small></span><ArrowRight size={18} aria-hidden="true" /></Link>
+        <Link href="/help/"><CircleHelp size={26} aria-hidden="true" /><span><strong>Get help using the site</strong><small>Find answers and support</small></span><ArrowRight size={18} aria-hidden="true" /></Link>
+      </nav>
       <section className="directory-browse" id="service-categories">
         <div className="directory-section-heading">
           <div><p className="directory-eyebrow">Explore by need</p><h2>Find services that fit your life</h2></div>
+          <p className="home-category-count">{categories.length} service categories</p>
         </div>
         <div className="directory-category-grid">
           {orderedCategories.map((category) => <CategoryCard key={category.slug} category={category} />)}
@@ -79,7 +86,7 @@ export default function HomePage() {
           <h2>Help seniors find your business.</h2>
           <p>Introduce your services to older adults and families searching for local support.</p>
         </div>
-        <Link href="/for-businesses/" className="directory-business-link">Explore business listings <ArrowRight size={20} /></Link>
+        <Link href="/for-businesses/" className="directory-business-link">Learn about business listings <ArrowRight size={20} /></Link>
       </section>
     </div>
   );

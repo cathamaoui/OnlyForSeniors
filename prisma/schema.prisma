@@ -20,7 +20,10 @@ model User {
   id            String    @id @default(cuid())
   email         String    @unique
   name          String
-  passwordHash  String
+  passwordHash  String?
+  authId        String?   @unique
+  businessName  String?
+  onboardingProfile Json?
   phone         String?
   // SENIOR | BUSINESS | ADMIN
   role          String    @default("SENIOR")
@@ -62,6 +65,7 @@ model Subcategory {
   categoryId  String
   category    Category  @relation(fields: [categoryId], references: [id], onDelete: Cascade)
   businesses  Business[]
+  businessServices BusinessService[]
 
   @@index([categoryId])
 }
@@ -97,6 +101,7 @@ model Business {
   category        Category       @relation(fields: [categoryId], references: [id])
   subcategoryId   String?
   subcategory     Subcategory?   @relation(fields: [subcategoryId], references: [id])
+  services        BusinessService[]
 
   // IN_PERSON | ONLINE | BOTH | DELIVERY
   serviceType     String         @default("BOTH")
@@ -112,8 +117,11 @@ model Business {
   bilingualStaff  Boolean        @default(false)
 
   isVerified      Boolean        @default(false)
-  isPublished     Boolean        @default(true)
+  isPublished     Boolean        @default(false)
   isFeatured      Boolean        @default(false)
+  reviewStatus    String         @default("PENDING")
+  reviewNote      String?
+  reviewedAt      DateTime?
 
   createdAt       DateTime       @default(now())
   updatedAt       DateTime       @updatedAt
@@ -127,6 +135,16 @@ model Business {
   @@index([subcategoryId])
   @@index([city])
   @@index([province])
+}
+
+model BusinessService {
+  businessId    String
+  subcategoryId String
+  business      Business    @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  subcategory   Subcategory @relation(fields: [subcategoryId], references: [id], onDelete: Cascade)
+
+  @@id([businessId, subcategoryId])
+  @@index([subcategoryId])
 }
 
 model BusinessImage {
@@ -203,13 +221,17 @@ model Subscription {
 
   stripeCustomerId     String?
   stripeSubscriptionId String?  @unique
+  stripeLivemode       Boolean  @default(false)
   // TRIALING | ACTIVE | PAST_DUE | CANCELED | INCOMPLETE
-  status               String   @default("ACTIVE")
+  status               String   @default("INCOMPLETE")
   plan                 String   @default("BASIC")
 
   currentPeriodStart   DateTime
   currentPeriodEnd     DateTime
   cancelAtPeriodEnd    Boolean  @default(false)
+  paidListings         Int      @default(0)
+  paidServiceExtras    Int      @default(0)
+  paidCategoryExtras   Int      @default(0)
 
   createdAt            DateTime @default(now())
   updatedAt            DateTime @updatedAt

@@ -1,10 +1,12 @@
+import { PageHero } from "@/components/layout/PageHero";
+import { Shield } from "lucide-react";
 export const metadata = { title: "Privacy Policy" };
 
 export default function PrivacyPage() {
   return (
     <div className="min-h-screen bg-white">
+      <PageHero title="Privacy policy" description="How we handle personal information." icon={Shield} back={{ href: "/", label: "Home" }} />
       <div className="max-w-3xl mx-auto px-4 py-12 sm:py-16">
-        <h1 className="font-display font-medium text-4xl sm:text-5xl text-slate-900 mb-6">Privacy Policy</h1>
         <div className="bg-white rounded-2xl shadow-sm p-6 sm:p-8 text-slate-900 space-y-4 leading-relaxed">
           <p>
             <strong>Your privacy matters.</strong> OnlyForSeniors.ca is committed to

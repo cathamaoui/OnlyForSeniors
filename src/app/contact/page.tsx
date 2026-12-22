@@ -1,110 +1,42 @@
 import Link from "next/link";
-import { ArrowLeft, Mail, Phone, MessageSquare } from "lucide-react";
+import { ArrowRight, Mail, MessageSquare, Flag, BriefcaseBusiness } from "lucide-react";
+import { PageHero } from "@/components/layout/PageHero";
 
 export const metadata = {
-  title: "Contact — Only For Seniors",
+  title: "Contact",
   description: "Get in touch with Only For Seniors.",
 };
 
+const topics = [
+  { title: "General questions", description: "Ask about the directory or get help finding your way around.", icon: MessageSquare, subject: "General question" },
+  { title: "Report a listing", description: "Tell us about inaccurate information or an issue with a business listing.", icon: Flag, subject: "Listing feedback" },
+  { title: "Business enquiries", description: "Ask about joining the directory, pricing or partnerships.", icon: BriefcaseBusiness, subject: "Business enquiry" },
+];
+
 export default function ContactPage() {
   return (
-    <div className="min-h-screen bg-white">
-      <div className="border-b border-slate-200 bg-white">
-        <div className="max-w-3xl mx-auto px-4 py-4">
-          <Link
-            href="/"
-            className="inline-flex items-center gap-2 min-h-touch text-base font-semibold text-slate-900-600 hover:text-slate-900 hover:underline"
-          >
-            <ArrowLeft className="w-4 h-4" /> Home
-          </Link>
+    <div className="interior-page">
+      <PageHero title="We're here to help." description="Get in touch with the Only For Seniors team." icon={Mail}
+        back={{ href: "/", label: "Home" }} />
+      <div className="page-shell interior-body">
+        <div className="design-panel contact-lead">
+          <div>
+            <h2 className="interior-section-title">Email our team</h2>
+            <p className="text-slate-600">Tell us how we can help. Include the name of the business or page if your question is about a listing.</p>
+          </div>
+          <a href="mailto:hello@onlyforseniors.ca" className="primary-action break-all"><Mail size={20} aria-hidden="true" /> hello@onlyforseniors.ca</a>
         </div>
-      </div>
-
-      <div className="max-w-3xl mx-auto px-4 py-10 sm:py-12 space-y-8">
-        <section>
-          <p className="inline-block text-sm font-semibold uppercase tracking-wider text-stone-500">
-            We'd love to hear from you
-          </p>
-          <h2 className="mt-3 text-3xl md:text-4xl font-display font-medium leading-normal text-slate-900">
-            Send us a message.
-          </h2>
-          <p className="mt-3 text-lg text-slate-600 leading-relaxed">
-            Whether you want to suggest a category, report an issue with a listing, or
-            ask a question about the site — drop us a line and we'll get back to you.
-          </p>
-        </section>
-
-        <section className="bg-white rounded-2xl shadow-sm p-6 sm:p-8">
-          <h3 className="font-display font-medium text-xl text-slate-900 mb-4">Send a message</h3>
-          <form className="space-y-4">
-            <div>
-              <label className="block text-base font-bold text-slate-900 mb-1">Your name</label>
-              <input
-                type="text"
-                placeholder="Jane Smith"
-                className="w-full min-h-touch px-4 py-3 text-lg bg-white text-slate-900 border-2 border-slate-900-300 rounded-lg focus:border-stone-900 focus:ring-4 focus:ring-stone-200 placeholder:text-stone-500"
-              />
-            </div>
-            <div>
-              <label className="block text-base font-bold text-slate-900 mb-1">Email</label>
-              <input
-                type="email"
-                placeholder="jane@example.com"
-                className="w-full min-h-touch px-4 py-3 text-lg bg-white text-slate-900 border-2 border-slate-900-300 rounded-lg focus:border-stone-900 focus:ring-4 focus:ring-stone-200 placeholder:text-stone-500"
-              />
-            </div>
-            <div>
-              <label className="block text-base font-bold text-slate-900 mb-1">What's this about?</label>
-              <select className="w-full min-h-touch px-4 py-3 text-lg bg-white text-slate-900 border-2 border-slate-900-300 rounded-lg focus:border-stone-900 focus:ring-4 focus:ring-stone-200">
-                <option>Suggest a business or category</option>
-                <option>Report a problem with a listing</option>
-                <option>Question about the site</option>
-                <option>Partnership inquiry</option>
-                <option>Other</option>
-              </select>
-            </div>
-            <div>
-              <label className="block text-base font-bold text-slate-900 mb-1">Message</label>
-              <textarea
-                rows={5}
-                placeholder="How can we help?"
-                className="w-full min-h-touch px-4 py-3 text-lg bg-white text-slate-900 border-2 border-slate-900-300 rounded-lg focus:border-stone-900 focus:ring-4 focus:ring-stone-200 placeholder:text-stone-500"
-              />
-            </div>
-            <button
-              type="button"
-              className="inline-flex items-center gap-2 w-full sm:w-auto min-h-touch px-1 py-1 text-lg font-semibold text-slate-900 hover:underline underline-offset-4"
-            >
-              Send message
-            </button>
-          </form>
-        </section>
-
-        <section className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          <div className="bg-white rounded-2xl shadow-sm p-5 text-center">
-            <span aria-hidden="true" className="inline-flex items-center justify-center w-10 h-10 bg-stone-900 text-white rounded-lg mb-2">
-              <Mail className="w-5 h-5" strokeWidth={2.25} />
-            </span>
-            <h3 className="font-display font-medium text-base text-slate-900">Email</h3>
-            <a href="mailto:hello@onlyforseniors.ca" className="text-base text-slate-600 hover:text-slate-900 hover:underline block">
-              hello@onlyforseniors.ca
+        <div className="listing-grid mt-6">
+          {topics.map(({ title, description, icon: Icon, subject }) => (
+            <a key={title} href={`mailto:hello@onlyforseniors.ca?subject=${encodeURIComponent(subject)}`} className="service-category-card">
+              <span className="service-category-icon"><Icon size={24} aria-hidden="true" /></span>
+              <h3>{title}</h3>
+              <p className="service-category-description">{description}</p>
+              <span className="service-category-browse">Email us <ArrowRight size={18} aria-hidden="true" /></span>
             </a>
-          </div>
-          <div className="bg-white rounded-2xl shadow-sm p-5 text-center">
-            <span aria-hidden="true" className="inline-flex items-center justify-center w-10 h-10 bg-stone-900 text-white rounded-lg mb-2">
-              <Phone className="w-5 h-5" strokeWidth={2.25} />
-            </span>
-            <h3 className="font-display font-medium text-base text-slate-900">Phone</h3>
-            <p className="text-base text-slate-600">Coming soon</p>
-          </div>
-          <div className="bg-white rounded-2xl shadow-sm p-5 text-center">
-            <span aria-hidden="true" className="inline-flex items-center justify-center w-10 h-10 bg-stone-900 text-white rounded-lg mb-2">
-              <MessageSquare className="w-5 h-5" strokeWidth={2.25} />
-            </span>
-            <h3 className="font-display font-medium text-base text-slate-900">Mailing address</h3>
-            <p className="text-base text-slate-600">Coming soon</p>
-          </div>
-        </section>
+          ))}
+        </div>
+        <div className="mt-6"><Link href="/help/" className="secondary-action">Visit Help & Support <ArrowRight size={18} aria-hidden="true" /></Link></div>
       </div>
     </div>
   );

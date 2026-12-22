@@ -98,7 +98,7 @@ export function CalendarGrid({ events, initialDate }: Props) {
     <div>
       {/* Header bar: month nav + Today button */}
       <div className="flex items-center justify-between gap-2 flex-wrap">
-        <div className="flex items-center gap-2">
+        <div className="calendar-month-nav flex items-center gap-2">
           <button
             type="button"
             onClick={prevMonth}
@@ -107,7 +107,7 @@ export function CalendarGrid({ events, initialDate }: Props) {
           >
             <ChevronLeft className="w-5 h-5" strokeWidth={2} />
           </button>
-          <h2 className="text-2xl sm:text-3xl font-display font-medium text-slate-900 min-w-[12ch] text-center">
+          <h2 className="text-2xl sm:text-3xl font-display font-medium text-slate-900 text-center">
             {MONTH_NAMES[month0]} {year}
           </h2>
           <button

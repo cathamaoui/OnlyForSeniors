@@ -1,3 +1,5 @@
+import { PageHero } from "@/components/layout/PageHero";
+import { BookOpen } from "lucide-react";
 import Link from "next/link";
 import { Search, Star, Phone, MessageSquare, ShieldCheck, ArrowRight } from "lucide-react";
 
@@ -37,10 +39,8 @@ const STEPS = [
 export default function HowItWorksPage() {
   return (
     <div className="min-h-screen bg-white">
+      <PageHero title="How Only For Seniors works" description="Find a service, explore listings and contact a provider." icon={BookOpen} back={{ href: "/", label: "Home" }} />
       <div className="max-w-4xl mx-auto px-4 py-12 sm:py-16">
-        <h1 className="font-display font-medium text-4xl sm:text-5xl text-slate-900 mb-3 text-center">
-          How Only For Seniors Works
-        </h1>
         <p className="text-lg sm:text-xl text-slate-600 text-center mb-12 max-w-2xl mx-auto">
           Whether you&apos;re 65 or 95, our directory is built to be simple.
         </p>

@@ -1,3 +1,5 @@
+import { PageHero } from "@/components/layout/PageHero";
+import { Accessibility } from "lucide-react";
 import Link from "next/link";
 
 export const metadata = { title: "Accessibility" };
@@ -5,8 +7,8 @@ export const metadata = { title: "Accessibility" };
 export default function AccessibilityPage() {
   return (
     <div className="min-h-screen bg-white">
+      <PageHero title="Accessibility" description="Options to make the directory easier to use." icon={Accessibility} back={{ href: "/", label: "Home" }} />
       <div className="mx-auto max-w-3xl px-4 py-12 sm:py-16 text-slate-900">
-        <h1 className="mb-6 font-display text-4xl sm:text-5xl">Accessibility</h1>
         <div className="space-y-4 leading-relaxed">
           <p>We want Only For Seniors to be usable by older adults and people with disabilities.</p>
           <h2 className="text-2xl font-semibold">Available options</h2>

@@ -1,1 +1,15 @@
-"use client"; import { Heart } from "lucide-react"; import { useState } from "react"; export function SaveButton() { const [saved, setSaved] = useState(false); return ( <button type="button" aria-label="Save" aria-pressed={saved} onClick={(e) => { e.preventDefault(); e.stopPropagation(); setSaved((s) => !s); }} className="absolute top-2 right-2 w-8 h-8 flex items-center justify-center hover: transition-colors hover:underline" > <Heart className={`w-4 h-4 ${saved ? "fill-rose-600 stroke-rose-600" : ""}`} /> </button> ); } 
+"use client";
+
+import { Heart } from "lucide-react";
+import { useState } from "react";
+
+export function SaveButton() {
+  const [saved, setSaved] = useState(false);
+  return (
+    <button type="button" aria-label={saved ? "Remove from saved" : "Save business"}
+      aria-pressed={saved} onClick={(event) => { event.preventDefault(); event.stopPropagation(); setSaved((previous) => !previous); }}
+      className="listing-save">
+      <Heart size={20} aria-hidden="true" className={saved ? "fill-rose-600 stroke-rose-600" : ""} />
+    </button>
+  );
+}

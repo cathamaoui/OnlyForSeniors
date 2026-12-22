@@ -1,68 +1,28 @@
 import Link from "next/link";
-import { iconForSlugServer } from "@/components/ui/categoryIcons";
+import { iconForSubcategory } from "@/components/ui/categoryIcons";
 import type { Subcategory } from "@/lib/businesses";
 
-/**
- * Tile-card variant of a subcategory, matching the homepage CategoryCard
- * style: white card, black icon, title, optional count eyebrow, and a
- * plain-language description.
- *
- * Used on the category landing page in place of the previous pill/chip
- * layout so seniors see every subcategory as a clickable tile that
- * mirrors the homepage.
- */
 type Props = {
-  /** Parent category slug — used to build the link and pick a relevant icon. */
   categorySlug: string;
-  /** The subcategory to render. */
   subcategory: Subcategory;
-  /** Optional short description (otherwise we fall back to slug-derived copy). */
   description?: string;
-  /** Optional business count for the eyebrow. */
   count?: number;
 };
 
-export function SubcategoryCard({
-  categorySlug,
-  subcategory,
-  description,
-  count,
-}: Props) {
-  const Icon = iconForSlugServer(categorySlug);
-  const blurb =
-    description ??
-    subcategory.description ??
-    `Browse ${subcategory.name.toLowerCase()} services.`;
-
+export function SubcategoryCard({ categorySlug, subcategory, description, count }: Props) {
+  const Icon = iconForSubcategory(categorySlug, subcategory.slug);
+  const blurb = description ?? subcategory.description ?? `Browse ${subcategory.name.toLowerCase()} services.`;
   return (
-    <Link
-      href={`/categories/${categorySlug}/${subcategory.slug}/`}
-      className="group flex flex-col items-center text-center bg-white rounded-2xl p-6 sm:p-8 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-200"
-    >
-      {/* Icon — transparent background, black stroke, matching the
-          homepage category cards. */}
-      <div className="mb-5">
-        <Icon className="w-12 h-12 text-slate-900" strokeWidth={1.5} aria-hidden="true" />
+    <Link href={`/categories/${categorySlug}/${subcategory.slug}/`} className="service-category-card">
+      <div className="service-category-card-heading">
+        <span className="service-category-icon"><Icon size={25} strokeWidth={1.7} aria-hidden="true" /></span>
+        <div>
+          <h3>{subcategory.name}</h3>
+          {typeof count === "number" && <p className="service-category-count">{count} listing{count === 1 ? "" : "s"}</p>}
+        </div>
       </div>
-
-      {/* Title */}
-      <h3 className="font-display font-medium text-xl text-slate-900 leading-tight">
-        {subcategory.name}
-      </h3>
-
-      {/* Eyebrow — listing count or generic label */}
-      <p className="mt-1.5 text-xs uppercase tracking-wider font-bold text-stone-500">
-        {typeof count === "number"
-          ? `${count} listing${count === 1 ? "" : "s"}`
-          : "Subcategory"}
-      </p>
-
-      {/* Description — clamped to 3 lines so cards stay scannable on mobile. */}
-      {blurb ? (
-        <p className="mt-4 text-base text-slate-600 leading-relaxed line-clamp-3">
-          {blurb}
-        </p>
-      ) : null}
+      <p className="service-category-description">{blurb}</p>
+      <span className="service-category-browse">Browse <span aria-hidden="true">→</span></span>
     </Link>
   );
 }

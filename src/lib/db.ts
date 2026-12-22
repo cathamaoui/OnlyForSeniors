@@ -1,1 +1,6 @@
-// Database is intentionally disabled. The site uses static JSON in src/data/businesses.json. // This stub keeps the prisma import out of the build. export const prisma = undefined as never; 
+import "server-only";
+import { PrismaClient } from "@prisma/client";
+
+const globalDb = globalThis as unknown as { ofsPrisma?: PrismaClient };
+export const prisma = globalDb.ofsPrisma ?? new PrismaClient();
+if (process.env.NODE_ENV !== "production") globalDb.ofsPrisma = prisma;

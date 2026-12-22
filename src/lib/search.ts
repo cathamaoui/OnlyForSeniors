@@ -1,6 +1,7 @@
 import type { Business, Category, Subcategory } from "@/lib/businesses";
 import { matchIntent } from "@/lib/intentMatcher";
 import { stem } from "@/lib/searchIntents";
+import { placementsFor } from "@/lib/listingPricing";
 
 /**
  * A unified search across businesses, categories, and subcategories.
@@ -212,9 +213,13 @@ export function searchEverything(
     // Also include the category + subcategory name (helps route).
     const cat = categories.find((c) => c.slug === b.categorySlug);
     if (cat) hayStems.push(...stemsOf(cat.name));
-    if (cat) {
-      const sub = cat.subcategories?.find((s) => s.slug === b.subcategorySlug);
-      if (sub) hayStems.push(...stemsOf(sub.name));
+    for (const placement of placementsFor(b)) {
+      const category = categories.find(c => c.slug === placement.categorySlug);
+      if (category) {
+        hayStems.push(...stemsOf(category.name));
+        const sub = category.subcategories.find(s => s.slug === placement.subcategorySlug);
+        if (sub) hayStems.push(...stemsOf(sub.name));
+      }
     }
 
     let score = 0;

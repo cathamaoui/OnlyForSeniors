@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Mail } from "lucide-react";
+import { BrandLogo } from "@/components/layout/BrandLogo";
 
 /**
  * Footer — DomainMarket-inspired dark navy footer.
@@ -29,15 +30,13 @@ export function Footer() {
   ];
 
   return (
-    <footer className="bg-navy text-white mt-16 sm:mt-24">
+    <footer className="site-footer bg-navy text-white">
       {/* Top: 4-column grid */}
       <div className="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
         {/* Column 1 — brand */}
         <div>
           <Link href="/" aria-label="Only For Seniors — home">
-            <span className="font-display font-bold text-2xl text-white">
-              Only For Seniors
-            </span>
+            <BrandLogo />
           </Link>
           <p className="mt-3 text-base text-white/70 leading-relaxed max-w-xs">
             Canada&apos;s senior directory. No ads. No spam. Just the people who can help.

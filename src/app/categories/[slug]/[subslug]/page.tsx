@@ -1,13 +1,18 @@
+import { matchesService } from "@/lib/listingPricing";
+import { getPublishedBusinesses } from "@/lib/server/directory";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
 import {
   getSubcategory,
-  getBusinessesBySubcategory,
   getAllCategories,
 } from "@/lib/businesses";
 import { BusinessCard } from "@/components/ui/BusinessCard";
-import { CategoryIcon } from "@/components/ui/CategoryIcon";
+import { PageHero } from "@/components/layout/PageHero";
+import { iconForSubcategory } from "@/components/ui/categoryIcons";
+import { getSubcategoryBlurb } from "@/lib/subcategoryBlurbs";
+
+export const dynamic = "force-dynamic";
 
 export function generateStaticParams() {
   const out: Array<{ slug: string; subslug: string }> = [];
@@ -40,11 +45,11 @@ export default async function SubcategoryPage({
 }) {
   const { slug, subslug } = await params;
   const found = getSubcategory(subslug);
-  if (!found) notFound();
+  if (!found || found.category.slug !== slug) notFound();
   const { category, subcategory } = found;
 
   // Static export: always sort newest first.
-  const sorted = [...getBusinessesBySubcategory(subslug)].sort((a, b) => {
+  const sorted = (await getPublishedBusinesses()).filter(b => matchesService(b, slug, subslug)).sort((a, b) => {
     const ad = a.dateAdded ? Date.parse(a.dateAdded) : 0;
     const bd = b.dateAdded ? Date.parse(b.dateAdded) : 0;
     return bd - ad;
@@ -52,53 +57,21 @@ export default async function SubcategoryPage({
 
   return (
     <div className="min-h-screen bg-white">
-      <div className="border-b border-slate-200 bg-white">
-        <div className="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
-          <Link
-            href={`/categories/${slug}`}
-            className="inline-flex items-center gap-2 min-h-touch px-4 py-2 bg-white text-slate-900 border border-slate-200 rounded-full font-semibold text-base hover:bg-stone-50 hover:border-stone-900"
-          >
-            <ArrowLeft className="w-4 h-4" /> {category.name}
-          </Link>
-          <p className="text-base text-slate-600 hidden sm:block">
-            {sorted.length} listing{sorted.length === 1 ? "" : "s"}
-          </p>
-        </div>
-      </div>
-
-      {/* Page header — icon, parent category, subcategory */}
-      <div className="bg-stone-50">
-        <div className="max-w-6xl mx-auto px-4 pt-8 pb-6 sm:pt-10 sm:pb-8">
-          <div className="flex items-start gap-4">
-            <CategoryIcon category={category} size="lg" />
-            <div className="min-w-0">
-              <p className="text-base font-semibold text-slate-600">
-                {category.name}
-              </p>
-              <h1 className="text-3xl sm:text-4xl md:text-5xl font-display font-medium text-slate-900 leading-tight">
-                {subcategory.name}
-              </h1>
-              <p className="mt-2 text-base text-slate-600 sm:hidden">
-                {sorted.length} listing{sorted.length === 1 ? "" : "s"}
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-
+      <PageHero title={subcategory.name} icon={iconForSubcategory(category.slug, subcategory.slug)}
+        back={{ href: `/categories/${category.slug}/`, label: category.name }}
+        description={getSubcategoryBlurb(category.slug, subcategory.slug)}
+        meta={<span>{sorted.length} business listing{sorted.length === 1 ? "" : "s"}</span>} />
       <div className="max-w-6xl mx-auto px-4 py-6 space-y-6">
-        <div className="flex items-center justify-between flex-wrap gap-2">
-          <p className="text-slate-600">
-            <span className="font-bold">{sorted.length}</span> listing{sorted.length === 1 ? "" : "s"} in {subcategory.name}
-          </p>
-        </div>
+        <h2 className="interior-section-title">Business listings</h2>
 
         {sorted.length === 0 ? (
           <div className="bg-white rounded-2xl shadow-sm p-12 text-center">
-            <p className="text-lg text-slate-900 font-bold">No listings in this sub-category yet.</p>
+            <p className="text-lg text-slate-900 font-bold">No listings in this service yet.</p>
+            <p className="mt-2 text-slate-600">Explore related services in {category.name}.</p>
+            <Link href={`/categories/${category.slug}/`} className="interior-event-link">Browse related services →</Link>
           </div>
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+          <div className="listing-grid">
             {sorted.map((b) => (
               <BusinessCard key={b.id} business={b} />
             ))}

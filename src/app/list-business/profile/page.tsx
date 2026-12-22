@@ -8,12 +8,12 @@ export const metadata = {
 
 export default function ListBusinessProfilePage() {
   return (
-    <div className="min-h-screen bg-stone-50">
+    <div className="min-h-screen bg-page">
       <SignupProgress current={2} />
 
       <div className="max-w-3xl mx-auto px-4 py-10">
         <div className="mb-6">
-          <p className="text-base font-semibold text-slate-900-600 mb-2">
+          <p className="text-base font-semibold text-slate-600 mb-2">
             Step 2 of 4
           </p>
           <h1 className="text-3xl sm:text-4xl font-display font-medium text-slate-900">

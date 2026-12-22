@@ -1,348 +1,112 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { useRouter } from "next/navigation";
+import { useState, useEffect } from "react";
 import Link from "next/link";
-import { ArrowLeft, ArrowRight } from "lucide-react";
-import { getAllCategories } from "@/lib/businesses";
-import { CategorySelect } from "@/components/ui/CategorySelect";
-import { PROVINCES, type ProvinceCode } from "@/lib/canadaTax";
-import { citiesFor } from "@/lib/canadaCities";
-import { loadSignup, saveSignup, markStep, type BusinessProfile } from "@/lib/signup";
+import { useRouter } from "next/navigation";
+import { requestBusiness } from "@/lib/businessClient";
+import { getAllCategories, CANADIAN_PROVINCES } from "@/lib/businesses";
+import { listingPrice, formatMonthlyPrice, type ServiceSelection } from "@/lib/listingPricing";
 
-type Errors = Partial<Record<keyof BusinessProfile, string>>;
+type Profile = { street: string; city: string; province: string; postalCode: string; website: string; categorySlug: string; subcategorySlug: string; services: ServiceSelection[]; serviceArea: string; description: string; logoUrl: string; };
+const blank: Profile = { street:"", city:"",province:"",postalCode:"",website:"",categorySlug:"",subcategorySlug:"",services:[],serviceArea:"",description:"",logoUrl:"" };
 
-function validate(p: BusinessProfile): Errors {
-  const e: Errors = {};
-  if (!p.street?.trim()) e.street = "Street address is required.";
-  if (!p.city?.trim()) e.city = "City is required.";
-  if (!p.province) e.province = "Choose a province.";
-  if (!p.postalCode?.trim()) e.postalCode = "Postal code is required.";
-  else if (!/^[A-Za-z]\d[A-Za-z][ -]?\d[A-Za-z]\d$/.test(p.postalCode.trim()))
-    e.postalCode = "Format: A1A 1A1.";
-  if (!p.categorySlug) e.categorySlug = "Choose a category.";
-  if (!p.description?.trim()) e.description = "Tell seniors what you do.";
-  else if (p.description.trim().length < 20)
-    e.description = "Please write at least 20 characters.";
-  return e;
+export function normalizeProfile(profile: Partial<Profile> | null | undefined): Profile {
+  const next = { ...blank, ...profile };
+  return {
+    ...next,
+    services: profile?.services ?? (next.categorySlug && next.subcategorySlug
+      ? [{ categorySlug: next.categorySlug, subcategorySlug: next.subcategorySlug }] : []),
+  };
+}
+
+function PlacementPicker({ profile, setProfile }: { profile: Profile; setProfile: (v: Profile) => void }) {
+  const categories = getAllCategories().filter(c => !c.isNews).sort((a,b) => a.name.localeCompare(b.name));
+  const [selectedCategory, setSelectedCategory] = useState(profile.services[0]?.categorySlug || profile.categorySlug || "");
+  const category = categories.find(c => c.slug === selectedCategory);
+  const price = listingPrice(profile.services);
+
+  function toggle(service: ServiceSelection) {
+    const exists = profile.services.some(item => item.categorySlug === service.categorySlug && item.subcategorySlug === service.subcategorySlug);
+    const services = exists
+      ? profile.services.filter(item => !(item.categorySlug === service.categorySlug && item.subcategorySlug === service.subcategorySlug))
+      : [...profile.services, service];
+    setProfile({ ...profile, services, categorySlug: services[0]?.categorySlug ?? "", subcategorySlug: services[0]?.subcategorySlug ?? "" });
+  }
+
+  return (
+    <fieldset className="service-placement-picker space-y-4">
+      <legend className="text-xl font-bold text-navy">Service categories and types</legend>
+      <p className="text-slate-600">Choose all the services this listing offers. Select another main category to add services from it.</p>
+      <div>
+        <label htmlFor="placement-category">Choose a main category</label>
+        <select id="placement-category" value={selectedCategory} onChange={e => setSelectedCategory(e.target.value)}>
+          <option value="">Choose category</option>
+          {categories.map(c => <option key={c.slug} value={c.slug}>{c.name}</option>)}
+        </select>
+      </div>
+      {category && (
+        <fieldset className="placement-checkbox-group">
+          <legend className="font-bold">{category.name} — choose service types</legend>
+          {category.subcategories.map(service => {
+            const selection = { categorySlug: category.slug, subcategorySlug: service.slug };
+            const checked = profile.services.some(item => item.categorySlug === category.slug && item.subcategorySlug === service.slug);
+            return <label key={service.slug} className="placement-checkbox"><input type="checkbox" checked={checked} onChange={() => toggle(selection)} /><span>{service.name}</span></label>;
+          })}
+        </fieldset>
+      )}
+      {profile.services.length > 0 && (
+        <div className="space-y-2">
+          <h3 className="text-lg font-bold">Selected services ({profile.services.length})</h3>
+          <ul className="space-y-2">
+            {profile.services.map(service => {
+              const main = categories.find(c => c.slug === service.categorySlug);
+              const sub = main?.subcategories.find(s => s.slug === service.subcategorySlug);
+              return <li key={service.categorySlug + "/" + service.subcategorySlug} className="placement-selected">
+                <span><strong>{sub?.name ?? service.subcategorySlug}</strong><small>{main?.name ?? service.categorySlug}</small></span>
+                <button type="button" className="page-text-link" onClick={() => toggle(service)} aria-label={`Remove ${sub?.name ?? service.subcategorySlug}`}>Remove</button>
+              </li>;
+            })}
+          </ul>
+        </div>
+      )}
+      <div className="placement-price" aria-live="polite">
+        <h3 className="text-lg font-bold">Estimated monthly price</h3>
+        <dl className="space-y-2 my-3">
+          <div><dt>Listing — 2 service types and 1 main category included</dt><dd>$10.00</dd></div>
+          <div><dt>Additional service types ({price.extraServices} × $1)</dt><dd>{formatMonthlyPrice(price.extraServices * 100)}</dd></div>
+          <div><dt>Additional main categories ({price.extraCategories} × $2)</dt><dd>{formatMonthlyPrice(price.extraCategories * 200)}</dd></div>
+          <div className="placement-total"><dt>Monthly total before applicable taxes</dt><dd>{formatMonthlyPrice(price.monthlyCents)}</dd></div>
+        </dl>
+        <p className="text-sm">You can submit this listing for review without making a payment.</p>
+      </div>
+    </fieldset>
+  );
+}
+
+export function ProfileFields({ profile, setProfile }: {profile: Profile; setProfile: (v: Profile)=>void}) {
+  const fields: Array<{key: Exclude<keyof Profile, "services">; label: string; type?: string; required?: boolean; maxLength?: number}> = [
+    {key:"street",label:"Street address",maxLength:180},{key:"city",label:"City",required:true,maxLength:100},
+    {key:"postalCode",label:"Postal code",required:true,maxLength:10},{key:"website",label:"Business website",type:"url",maxLength:1500},
+    {key:"serviceArea",label:"Service area",maxLength:200},{key:"logoUrl",label:"Logo or image URL",type:"url",maxLength:1500},
+  ];
+  return <div className="space-y-4">
+    <div className="grid sm:grid-cols-2 gap-4">
+      {fields.map(field=><div key={field.key}><label htmlFor={field.key}>{field.label}</label><input id={field.key} type={field.type??"text"} required={field.required} maxLength={field.maxLength} value={profile[field.key]} onChange={e=>setProfile({...profile,[field.key]:e.target.value})}/></div>)}
+      <div><label htmlFor="province">Province</label><select id="province" required value={profile.province} onChange={e=>setProfile({...profile,province:e.target.value})}><option value="">Choose a province</option>{CANADIAN_PROVINCES.map(p=><option key={p.code} value={p.code}>{p.name}</option>)}</select></div>
+    </div>
+    <PlacementPicker profile={profile} setProfile={setProfile} />
+    <div><label htmlFor="description">About your services</label><textarea id="description" rows={5} minLength={20} maxLength={4000} required value={profile.description} onChange={e=>setProfile({...profile,description:e.target.value})}/></div>
+  </div>;
 }
 
 export function ProfileForm() {
-  const router = useRouter();
-  const cats = getAllCategories();
-  const [mounted, setMounted] = useState(false);
-  const [form, setForm] = useState<BusinessProfile>({
-    street: "",
-    city: "",
-    province: "",
-    postalCode: "",
-    website: "",
-    categorySlug: "",
-    subcategorySlug: "",
-    serviceArea: "",
-    description: "",
-    logoUrl: "",
-  });
-  const [errors, setErrors] = useState<Errors>({});
-  const [touched, setTouched] = useState<Partial<Record<keyof BusinessProfile, boolean>>>({});
-
-  useEffect(() => {
-    const s = loadSignup();
-    if (s.profile) setForm((prev) => ({ ...prev, ...s.profile }) as BusinessProfile);
-    setMounted(true);
-  }, []);
-
-  // Block direct entry to step 2 if step 1 is not done
-  useEffect(() => {
-    if (!mounted) return;
-    if (loadSignup().completedSteps < 1) {
-      router.replace("/list-business/");
-    }
-  }, [mounted, router]);
-
-  const onChange = <K extends keyof BusinessProfile>(k: K) =>
-    (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
-      const next = { ...form, [k]: e.target.value };
-      setForm(next);
-      if (touched[k]) setErrors(validate(next));
-    };
-
-  /** When the province changes, the current city is likely wrong for the
-   *  new province. Clear it unless it's still in the new province's list. */
-  const onProvinceChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
-    const newProvince = e.target.value as ProvinceCode | "";
-    const knownCities = newProvince ? citiesFor(newProvince) : [];
-    const stillValid = knownCities.includes(form.city);
-    setForm((prev) => ({
-      ...prev,
-      province: newProvince,
-      city: stillValid ? prev.city : "",
-    }));
-  };
-
-  const onBlur = (k: keyof BusinessProfile) => () => {
-    setTouched((t) => ({ ...t, [k]: true }));
-    setErrors(validate(form));
-  };
-
-  const onSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    const v = validate(form);
-    setErrors(v);
-    setTouched({
-      street: true,
-      city: true,
-      province: true,
-      postalCode: true,
-      categorySlug: true,
-      description: true,
-    });
-    if (Object.keys(v).length > 0) {
-      const firstErrKey = Object.keys(v)[0];
-      const el = document.getElementById(`pfield-${firstErrKey}`);
-      el?.focus();
-      return;
-    }
-    const state = markStep(loadSignup(), 2);
-    state.profile = form;
-    saveSignup(state);
-    router.push("/list-business/checkout/");
-  };
-
-  if (!mounted) {
-    return <div className="bg-white border-2 border-slate-200 rounded-lg p-8 h-96" aria-hidden="true" />;
-  }
-
-  const errFor = (k: keyof BusinessProfile) => (touched[k] ? errors[k] : undefined);
-  const selectedCat = cats.find((c) => c.slug === form.categorySlug);
-
-  return (
-    <form
-      onSubmit={onSubmit}
-      noValidate
-      className="bg-white border-2 border-slate-200 rounded-lg p-6 sm:p-8 space-y-6"
-    >
-      <fieldset>
-        <legend className="text-lg font-display font-bold text-slate-900 mb-3">
-          Address
-        </legend>
-        <div className="space-y-4">
-          <div>
-            <label htmlFor="pfield-street" className="block text-base font-bold text-slate-900 mb-2">
-              Street address
-            </label>
-            <input
-              id="pfield-street"
-              type="text"
-              autoComplete="street-address"
-              value={form.street}
-              onChange={onChange("street")}
-              onBlur={onBlur("street")}
-              aria-invalid={Boolean(errFor("street"))}
-              className="w-full min-h-touch px-4 py-3 text-lg bg-white text-slate-900 border-2 border-slate-900-300 rounded-lg focus:border-blue-700 focus:ring-4 focus:ring-blue-100 placeholder:text-slate-600"
-              placeholder="123 Main Street"
-            />
-            {errFor("street") && <p className="mt-2 text-base text-red-700 font-semibold">{errFor("street")}</p>}
-          </div>
-          <div className="grid sm:grid-cols-3 gap-4">
-            <div>
-              <label htmlFor="pfield-province" className="block text-base font-bold text-slate-900 mb-2">
-                Province
-              </label>
-              <select
-                id="pfield-province"
-                value={form.province}
-                onChange={onProvinceChange}
-                onBlur={onBlur("province")}
-                aria-invalid={Boolean(errFor("province"))}
-                className="w-full min-h-touch px-4 py-3 text-lg bg-white text-slate-900 border-2 border-slate-900-300 rounded-lg focus:border-blue-700 focus:ring-4 focus:ring-blue-100"
-              >
-                <option value="">Choose…</option>
-                {PROVINCES.map((p) => (
-                  <option key={p.code} value={p.code}>
-                    {p.code} — {p.name}
-                  </option>
-                ))}
-              </select>
-              {errFor("province") && <p className="mt-2 text-base text-red-700 font-semibold">{errFor("province")}</p>}
-            </div>
-            <div className="sm:col-span-2">
-              <label htmlFor="pfield-city" className="block text-base font-bold text-slate-900 mb-2">
-                City
-                <span className="ml-2 text-base font-normal text-slate-600">
-                  {form.province
-                    ? `${citiesFor(form.province as ProvinceCode).length} popular cities in ${
-                        PROVINCES.find((p) => p.code === form.province)?.name ?? form.province
-                      }`
-                    : "Pick a province first to see popular cities"}
-                </span>
-              </label>
-              <input
-                id="pfield-city"
-                type="text"
-                autoComplete="address-level2"
-                list="profile-cities-datalist"
-                value={form.city}
-                onChange={onChange("city")}
-                onBlur={onBlur("city")}
-                aria-invalid={Boolean(errFor("city"))}
-                className="w-full min-h-touch px-4 py-3 text-lg bg-white text-slate-900 border-2 border-slate-900-300 rounded-lg focus:border-blue-700 focus:ring-4 focus:ring-blue-100 placeholder:text-slate-600"
-                placeholder={
-                  form.province
-                    ? "Pick from the list or type your city"
-                    : "Pick a province first"
-                }
-              />
-              <datalist id="profile-cities-datalist">
-                {citiesFor((form.province as ProvinceCode) ?? "ON").map((c) => (
-                  <option key={c} value={c} />
-                ))}
-              </datalist>
-              {errFor("city") && <p className="mt-2 text-base text-red-700 font-semibold">{errFor("city")}</p>}
-            </div>
-          </div>
-          <div>
-            <label htmlFor="pfield-postalCode" className="block text-base font-bold text-slate-900 mb-2">
-              Postal code
-            </label>
-            <input
-              id="pfield-postalCode"
-              type="text"
-              autoComplete="postal-code"
-              value={form.postalCode}
-              onChange={onChange("postalCode")}
-              onBlur={onBlur("postalCode")}
-              aria-invalid={Boolean(errFor("postalCode"))}
-              className="w-full max-w-xs min-h-touch px-4 py-3 text-lg bg-white text-slate-900 border-2 border-slate-900-300 rounded-lg focus:border-blue-700 focus:ring-4 focus:ring-blue-100 placeholder:text-slate-600"
-              placeholder="A1A 1A1"
-            />
-            {errFor("postalCode") && <p className="mt-2 text-base text-red-700 font-semibold">{errFor("postalCode")}</p>}
-          </div>
-        </div>
-      </fieldset>
-
-      <fieldset>
-        <legend className="text-lg font-display font-bold text-slate-900 mb-3">
-          Category
-        </legend>
-        <div className="space-y-4">
-          <div>
-            <label htmlFor="pfield-categorySlug" className="block text-base font-bold text-slate-900 mb-2">
-              Primary category
-            </label>
-            <CategorySelect
-              id="pfield-categorySlug"
-              value={form.categorySlug}
-              categories={cats}
-              invalid={Boolean(errFor("categorySlug"))}
-              onBlur={onBlur("categorySlug")}
-              onChange={(slug) => {
-                const next = { ...form, categorySlug: slug };
-                setForm(next);
-                if (touched.categorySlug) setErrors(validate(next));
-              }}
-            />
-            {errFor("categorySlug") && <p className="mt-2 text-base text-red-700 font-semibold">{errFor("categorySlug")}</p>}
-          </div>
-
-          {selectedCat && selectedCat.subcategories.length > 0 && (
-            <div>
-              <label htmlFor="pfield-subcategorySlug" className="block text-base font-bold text-slate-900 mb-2">
-                Sub-category (optional)
-              </label>
-              <select
-                id="pfield-subcategorySlug"
-                value={form.subcategorySlug}
-                onChange={onChange("subcategorySlug")}
-                className="w-full min-h-touch px-4 py-3 text-lg bg-white text-slate-900 border-2 border-slate-900-300 rounded-lg focus:border-blue-700 focus:ring-4 focus:ring-blue-100"
-              >
-                <option value="">None</option>
-                {selectedCat.subcategories.map((s) => (
-                  <option key={s.slug} value={s.slug}>
-                    {s.name}
-                  </option>
-                ))}
-              </select>
-            </div>
-          )}
-
-          <div>
-            <label htmlFor="pfield-serviceArea" className="block text-base font-bold text-slate-900 mb-2">
-              Service area (optional)
-            </label>
-            <input
-              id="pfield-serviceArea"
-              type="text"
-              value={form.serviceArea}
-              onChange={onChange("serviceArea")}
-              className="w-full min-h-touch px-4 py-3 text-lg bg-white text-slate-900 border-2 border-slate-900-300 rounded-lg focus:border-blue-700 focus:ring-4 focus:ring-blue-100 placeholder:text-slate-600"
-              placeholder="e.g. Greater Toronto Area, Ottawa Valley, or All of BC"
-            />
-            <p className="mt-2 text-base text-slate-600">
-              Tell seniors where you travel to. Helps your listing show up in local searches.
-            </p>
-          </div>
-        </div>
-      </fieldset>
-
-      <fieldset>
-        <legend className="text-lg font-display font-bold text-slate-900 mb-3">
-          About your business
-        </legend>
-        <div className="space-y-4">
-          <div>
-            <label htmlFor="pfield-website" className="block text-base font-bold text-slate-900 mb-2">
-              Website (optional)
-            </label>
-            <input
-              id="pfield-website"
-              type="url"
-              autoComplete="url"
-              value={form.website}
-              onChange={onChange("website")}
-              className="w-full min-h-touch px-4 py-3 text-lg bg-white text-slate-900 border-2 border-slate-900-300 rounded-lg focus:border-blue-700 focus:ring-4 focus:ring-blue-100 placeholder:text-slate-600"
-              placeholder="https://yourbusiness.ca"
-            />
-          </div>
-          <div>
-            <label htmlFor="pfield-description" className="block text-base font-bold text-slate-900 mb-2">
-              Description
-            </label>
-            <textarea
-              id="pfield-description"
-              rows={5}
-              value={form.description}
-              onChange={onChange("description")}
-              onBlur={onBlur("description")}
-              aria-invalid={Boolean(errFor("description"))}
-              className="w-full px-4 py-3 text-lg bg-white text-slate-900 border-2 border-slate-900-300 rounded-lg focus:border-blue-700 focus:ring-4 focus:ring-blue-100 placeholder:text-slate-600"
-              placeholder="What do you do? Who do you help? What's special about your service? Speak plainly — seniors will read this."
-            />
-            {errFor("description") ? (
-              <p className="mt-2 text-base text-red-700 font-semibold">{errFor("description")}</p>
-            ) : (
-              <p className="mt-2 text-base text-slate-600">
-                {(form.description ?? "").length} / 20 minimum
-              </p>
-            )}
-          </div>
-        </div>
-      </fieldset>
-
-      <div className="pt-2 flex flex-col-reverse sm:flex-row gap-3 sm:items-center sm:justify-between">
-        <Link
-          href="/list-business/"
-          className="inline-flex items-center justify-center gap-2 min-h-touch px-5 py-3 text-base font-semibold text-slate-900-600 bg-white border-2 border-slate-900-300 rounded-lg hover:bg-stone-100"
-        >
-          <ArrowLeft className="w-4 h-4" /> Back
-        </Link>
-        <button
-          type="submit"
-          className="inline-flex items-center justify-center gap-2 min-h-touch px-7 py-3 text-lg font-bold text-white bg-blue-700 border-2 border-blue-700 rounded-lg hover:bg-blue-800"
-        >
-          Continue <ArrowRight className="w-5 h-5" />
-        </button>
-      </div>
-    </form>
-  );
+  const router=useRouter(); const [profile,setProfile]=useState<Profile>(blank);
+  const [busy,setBusy]=useState(false); const [loading,setLoading]=useState(true); const [error,setError]=useState("");
+  useEffect(()=>{requestBusiness<{profile:Profile|null}>("/api/business/").then(data=>{if(data.profile)setProfile(normalizeProfile(data.profile));}).catch(err=>setError(err.message)).finally(()=>setLoading(false));},[]);
+  async function submit(e:React.FormEvent<HTMLFormElement>){e.preventDefault();if(!profile.services.length){setError("Choose at least one service type.");return;}setBusy(true);setError("");try{await requestBusiness("/api/business/",{action:"profile",profile});router.push("/list-business/dashboard/new-listing/");}catch(err){setError(err instanceof Error?err.message:"Unable to save profile.");}finally{setBusy(false);}}
+  if(loading)return <p role="status">Loading your profile…</p>;
+  return <form className="design-panel space-y-5" onSubmit={submit}>{error&&<div role="alert" className="form-note">{error} <Link href="/list-business/login/" className="page-text-link">Sign in</Link></div>}<ProfileFields profile={profile} setProfile={setProfile}/><button className="primary-action w-full" disabled={busy}>{busy?"Saving…":"Save profile and continue"}</button></form>;
 }
+
+export type { Profile };
+export { blank as blankProfile };

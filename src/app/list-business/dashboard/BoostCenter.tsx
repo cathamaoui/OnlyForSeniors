@@ -70,11 +70,11 @@ function iconFor(addonId: string) {
 
 export function BoostCenter({ cards, listings }: Props) {
   return (
-    <section className="bg-white border-2 border-slate-200 rounded-lg p-6 sm:p-8">
+    <section className="bg-white border border-border rounded-2xl shadow-soft p-6 sm:p-8">
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-5">
         <div>
           <h2 className="text-xl font-display font-medium text-slate-900 flex items-center gap-2">
-            <Sparkles className="w-5 h-5 text-blue-700" /> Boost Center
+            <Sparkles className="w-5 h-5 text-brand" /> Boost Center
           </h2>
           <p className="text-base text-slate-600 mt-1 max-w-2xl">
             Promotional add-ons that put your listings in front of more seniors. Bought boosts that need extra info glow until you finish setting them up.
@@ -82,7 +82,7 @@ export function BoostCenter({ cards, listings }: Props) {
         </div>
         <Link
           href="/list-business/#boosts"
-          className="text-base font-semibold text-blue-700 hover:text-blue-800 inline-flex items-center gap-1"
+          className="text-base font-semibold text-brand hover:text-brand-800 inline-flex items-center gap-1"
         >
           Compare all boosts <ChevronDown className="w-4 h-4" />
         </Link>
@@ -112,7 +112,7 @@ function BoostCardView({ card, listings }: { card: BoostCard; listings: UserList
   // ---------- NOT PURCHASED ----------
   if (!card.purchased) {
     return (
-      <div className="rounded-lg border-2 border-slate-200 bg-stone-50 p-5 flex flex-col">
+      <div className="rounded-lg border-2 border-slate-200 bg-page p-5 flex flex-col">
         <div className="flex items-start gap-3">
           <div className={`w-10 h-10 rounded-lg ${palette.bg} ${palette.icon} flex items-center justify-center shrink-0`}>
             <Icon className="w-5 h-5" strokeWidth={2.25} />
@@ -128,7 +128,7 @@ function BoostCardView({ card, listings }: { card: BoostCard; listings: UserList
           </span>
           <Link
             href="/list-business/checkout/"
-            className="inline-flex items-center gap-1 min-h-touch px-4 py-2 text-base font-semibold text-blue-700 bg-white border-2 border-blue-700 rounded-lg hover:bg-blue-50"
+            className="inline-flex items-center gap-1 min-h-touch px-4 py-2 text-base font-semibold text-brand bg-white border-2 border-brand rounded-lg hover:bg-brand-50"
           >
             <Plus className="w-4 h-4" /> Add boost
           </Link>
@@ -163,7 +163,7 @@ function BoostCardView({ card, listings }: { card: BoostCard; listings: UserList
           <button
             type="button"
             onClick={() => setOpen((v) => !v)}
-            className="inline-flex items-center gap-1 min-h-touch px-4 py-2 text-base font-semibold text-slate-900 bg-white border-2 border-slate-900-300 rounded-lg hover:bg-stone-100"
+            className="inline-flex items-center gap-1 min-h-touch px-4 py-2 text-base font-semibold text-slate-900 bg-white border-2 border-brand-200 rounded-lg hover:bg-stone-100"
           >
             {open ? <>Hide <ChevronUp className="w-4 h-4" /></> : <>Edit <ChevronDown className="w-4 h-4" /></>}
           </button>
@@ -207,15 +207,15 @@ function BoostCardView({ card, listings }: { card: BoostCard; listings: UserList
               Action needed
             </span>
           </h3>
-          <p className="text-base text-slate-900-600 mt-1">
+          <p className="text-base text-slate-600 mt-1">
             {card.addon.interval === "per-event"
               ? `Live on ${formatDateShort(card.startDate)}`
               : `Live ${formatDateShort(card.startDate)} – ${formatDateShort(card.endDate)}`}
           </p>
-          <p className="text-base text-slate-900-600 mt-1">
+          <p className="text-base text-slate-600 mt-1">
             Finish setting up to publish. Still to do:
           </p>
-          <ul className="mt-1 space-y-1 text-base text-slate-900-600">
+          <ul className="mt-1 space-y-1 text-base text-slate-600">
             {card.missing.map((f) => (
               <li key={f} className="flex items-start gap-2">
                 <span className="mt-1 w-1.5 h-1.5 rounded-full bg-stone-700 shrink-0" />
@@ -247,7 +247,7 @@ function BoostCardView({ card, listings }: { card: BoostCard; listings: UserList
             <button
               type="button"
               onClick={onSave}
-              className="inline-flex items-center gap-1 min-h-touch px-5 py-2 text-base font-bold text-white bg-blue-700 border-2 border-blue-700 rounded-lg hover:bg-blue-800"
+              className="inline-flex items-center gap-1 min-h-touch px-5 py-2 text-base font-bold text-white bg-brand border-2 border-brand rounded-lg hover:bg-brand-700"
             >
               Save and finish setup
             </button>
@@ -276,7 +276,7 @@ function BoostFormFields({
     setDetails({ ...details, [k]: v });
 
   const inputClass =
-    "w-full min-h-touch px-3 py-2 text-base bg-white text-slate-900 border-2 border-slate-900-300 rounded-lg focus:border-blue-700 focus:ring-4 focus:ring-blue-100";
+    "w-full min-h-touch px-3 py-2 text-base bg-white text-slate-900 border-2 border-brand-200 rounded-lg focus:border-brand focus:ring-4 focus:ring-brand-100";
 
   return (
     <div className="space-y-3">

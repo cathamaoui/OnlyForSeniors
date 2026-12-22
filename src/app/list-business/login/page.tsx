@@ -1,4 +1,3 @@
-import { SignupProgress } from "@/components/layout/SignupProgress";
 import { LoginForm } from "./LoginForm";
 
 export const metadata = {
@@ -8,8 +7,7 @@ export const metadata = {
 
 export default function BusinessLoginPage() {
   return (
-    <div className="min-h-screen bg-stone-50">
-      <SignupProgress current={4} />
+    <div className="min-h-screen bg-page">
       <div className="max-w-md mx-auto px-4 py-10">
         <div className="mb-6 text-center">
           <p className="text-base font-semibold text-slate-600 mb-2">

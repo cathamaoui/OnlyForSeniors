@@ -1,346 +1,108 @@
 import Link from "next/link";
-import {
-  ArrowRight,
-  BadgeCheck,
-  BarChart3,
-  Check,
-  Clock,
-  Mail,
-  MessageSquare,
-  Phone,
-  Search,
-  ShieldCheck,
-  Star,
-} from "lucide-react";
+import { ArrowRight, BadgeCheck, Building2, Check, Mail, MapPin, MessageSquare, Phone, Search, ShieldCheck } from "lucide-react";
 
 export const metadata = {
-  title: "For Businesses — Only For Seniors",
-  description:
-    "Reach Canadian seniors searching for trusted home care, health, transportation, and daily-living services. A clean, ad-free directory built for trust.",
+  title: "For businesses",
+  description: "Introduce your services to Canadian seniors and families through Only For Seniors.",
 };
 
-const whatsIncluded = [
-  {
-    icon: BadgeCheck,
-    title: "Verified business profile",
-    body: "Business name, hours, services, service area, photos, and contact info in one place. Edit anytime from your dashboard.",
-  },
-  {
-    icon: Search,
-    title: "Listed in the right categories",
-    body: "Seniors browse by need (home care, dental, rides, pet therapy, pastoral…). You show up where they're already looking.",
-  },
-  {
-    icon: Star,
-    title: "Reviews from real seniors & families",
-    body: "Collect reviews on your own page. Verified ratings build the trust that makes phone calls happen.",
-  },
-  {
-    icon: MessageSquare,
-    title: "Direct contact — no middleman",
-    body: "Seniors call, email, or message you directly. No lead fees, no per-click charges, no commissions on the work.",
-  },
-  {
-    icon: BarChart3,
-    title: "See what's working",
-    body: "Profile views, calls, message opens, and review activity. Plain numbers, not vanity metrics.",
-  },
-  {
-    icon: ShieldCheck,
-    title: "No ads, no spam, no fake leads",
-    body: "We don't run ad placements, sell your data, or flood seniors with promos. Just a clean directory that earns trust.",
-  },
-];
-
-const whyItWorks = [
-  { stat: "100%", label: "audience", body: "Every visitor is a senior — or an adult child or caregiver looking for one. No wasted impressions." },
-  { stat: "$10/mo", label: "flat fee", body: "One flat monthly rate. Cancel anytime. No contracts, no setup fees, no commission." },
-  { stat: "0", label: "ads on the site", body: "Your listing isn't competing with banner ads or pay-to-rank placements." },
-  { stat: "24h", label: "to go live", body: "Submit your profile, our team verifies, you're listed within one business day." },
-];
-
-const whoPosts = [
-  "Home care agencies (PSW, RN, palliative)",
-  "Mobile dental, hearing, and foot-care",
-  "Transportation and companion drivers",
-  "Pet therapy and pastoral visitors",
-  "Senior move managers and estate services",
-  "Adult day clubs and social programs",
-  "Mobile grooming and mobile vets",
-  "Tech help, fraud prevention, online banking",
-  "Snow removal, handyman, home adaptations",
-  "Legal, financial, and patient advocates",
+const benefits = [
+  { icon: Building2, title: "A dedicated profile", text: "Show your business name, services, service area, hours and contact details." },
+  { icon: Search, title: "Findable by service", text: "Help people discover your business in the categories relevant to what you offer." },
+  { icon: MessageSquare, title: "Direct contact", text: "Give seniors and caregivers straightforward ways to reach your business." },
+  { icon: ShieldCheck, title: "A focused directory", text: "A clearly organized, accessible experience designed around the needs of older adults." },
 ];
 
 const steps = [
-  { n: "1", title: "Send us your details", body: "Email hello@onlyforseniors.ca with your business name, services, service area, and a phone or email. We do the rest." },
-  { n: "2", title: "We build & verify your profile", body: "Our team creates your profile, uploads your photos, confirms your categories, and verifies your contact info. Free during launch." },
-  { n: "3", title: "Go live & start getting calls", body: "Your profile is published in the right categories. Seniors searching for your service see you — and can call, message, or email directly." },
-  { n: "4", title: "Grow with reviews", body: "After each job, ask the family or senior to leave a review. Verified reviews lift you to the top of search over time." },
-];
-
-const faqs = [
-  { q: "Is this a pay-per-lead site?", a: "No. One flat $10/month, no per-lead fees, no commission on jobs. Seniors contact you directly." },
-  { q: "Who sees my listing?", a: "Anyone using onlyforseniors.ca — seniors and the adult children or caregivers helping them. We don't run external ad networks or sell your data." },
-  { q: "What categories can I list in?", a: "Home care, health & wellness, transportation, daily living, recreation, legal & financial, dating & companionship, faith & pastoral, pet therapy, and more." },
-  { q: "How long does setup take?", a: "Most profiles are live within 24 hours of receiving your details. We do the writing, photo selection, and category mapping for you during launch." },
-  { q: "Can I cancel anytime?", a: "Yes. Monthly plan, no contract. Cancel from your dashboard and your profile goes offline at the end of the billing period." },
-  { q: "How are reviews moderated?", a: "Reviews are written by verified seniors and families. We flag and remove anything that looks fake, abusive, or posted by competitors." },
+  { title: "Tell us about your business", text: "Share your services, location and contact information." },
+  { title: "Prepare your listing", text: "Create a profile with your description, photos and relevant categories." },
+  { title: "Review before publishing", text: "Confirm your information so people can understand and contact your business." },
 ];
 
 export default function ForBusinessesPage() {
   return (
-    <div className="min-h-screen bg-white">
-      {/* HERO */}
-      <section className="bg-white border-b border-slate-200">
-        <div className="max-w-5xl mx-auto px-4 py-12 sm:py-16 text-center">
-          <p className="text-base font-bold text-slate-600 mb-3">
-            For businesses
-          </p>
-          <h1 className="text-4xl sm:text-5xl md:text-6xl font-display font-medium text-slate-900 leading-tight">
-            Reach the seniors <br className="hidden sm:block" />
-            who actually need you.
-          </h1>
-          <p className="mt-6 text-lg sm:text-xl text-slate-600 max-w-2xl mx-auto">
-            Only For Seniors is Canada&apos;s quiet, ad-free directory for
-            home care, health, transportation, and daily-living services. One flat
-            fee. Direct contact. No lead auctions.
-          </p>
-          <div className="mt-8 flex flex-col sm:flex-row gap-3 justify-center">
-            <Link
-              href="/list-business/"
-              className="inline-flex items-center justify-center gap-2 min-h-touch px-7 py-4 bg-stone-900 text-white text-lg font-bold rounded-full border border-stone-900 hover:bg-black transition-colors"
-            >
-              Post a Listing — $10/mo <ArrowRight className="w-5 h-5" />
-            </Link>
-            <a
-              href="mailto:hello@onlyforseniors.ca"
-              className="inline-flex items-center justify-center gap-2 min-h-touch px-7 py-4 bg-white text-slate-900 text-lg font-bold rounded-full border border-slate-200 hover:bg-stone-50 hover:border-stone-900 transition-colors"
-            >
-              <Mail className="w-5 h-5" /> Talk to a human
-            </a>
-          </div>
-          <p className="mt-5 text-base text-slate-600">
-            Free setup during launch · No contract · Cancel anytime
-          </p>
-        </div>
-      </section>
-
-      {/* WHY IT WORKS — STAT STRIP (monochrome) */}
-      <section className="bg-stone-900 text-white">
-        <div className="max-w-6xl mx-auto px-4 py-12 grid grid-cols-2 md:grid-cols-4 gap-6">
-          {whyItWorks.map((w) => (
-            <div key={w.label} className="text-center">
-              <p className="text-3xl sm:text-4xl font-display font-black text-white">
-                {w.stat}
-              </p>
-              <p className="text-base text-stone-300 mt-1">
-                {w.label}
-              </p>
-              <p className="text-base text-stone-200 mt-3 leading-relaxed">
-                {w.body}
-              </p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* WHAT YOU GET */}
-      <section className="max-w-6xl mx-auto px-4 py-16 sm:py-20">
-        <div className="text-center mb-10">
-          <p className="text-base font-bold text-slate-600 mb-2">
-            What you get
-          </p>
-          <h2 className="text-3xl sm:text-4xl font-display font-medium text-slate-900">
-            A real profile. Real seniors. Real calls.
-          </h2>
-          <p className="mt-3 text-lg text-slate-600 max-w-2xl mx-auto">
-            Every business on the directory gets the same set of tools to earn
-            trust and make it easy for seniors to reach them.
-          </p>
-        </div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          {whatsIncluded.map((item) => {
-            const Icon = item.icon;
-            return (
-              <div
-                key={item.title}
-                className="bg-white rounded-2xl shadow-sm p-6 hover:border-stone-900 transition-colors"
-              >
-                <span aria-hidden="true" className="inline-flex items-center justify-center w-10 h-10 bg-stone-900 text-white rounded-lg mb-3">
-                  <Icon className="w-5 h-5" strokeWidth={2.25} />
-                </span>
-                <h3 className="text-lg font-display font-medium text-slate-900 mb-2">
-                  {item.title}
-                </h3>
-                <p className="text-slate-600 leading-relaxed">{item.body}</p>
-              </div>
-            );
-          })}
-        </div>
-      </section>
-
-      {/* WHO POSTS */}
-      <section className="bg-white border-y border-slate-200">
-        <div className="max-w-5xl mx-auto px-4 py-16 grid grid-cols-1 md:grid-cols-2 gap-10 items-center">
+    <div className="interior-page">
+      <section className="business-marketing-hero">
+        <div className="page-shell business-marketing-grid">
           <div>
-            <p className="text-base font-bold text-slate-600 mb-2">
-              Who lists here
-            </p>
-            <h2 className="text-3xl sm:text-4xl font-display font-medium text-slate-900 mb-4">
-              The businesses seniors actually hire.
-            </h2>
-            <p className="text-lg text-slate-600">
-              From home care to mobile dental, from snow removal to pastoral
-              visits — if a senior might need you, you belong in the directory.
-            </p>
+            <p className="interior-eyebrow">For business owners</p>
+            <h1>Connect with the seniors who need your services.</h1>
+            <p className="page-hero-description">Introduce your business to older adults and families searching for local support across Canada.</p>
+            <div className="profile-contact-row">
+              <Link href="/list-business/" className="primary-action">Explore business registration <ArrowRight size={20} aria-hidden="true" /></Link>
+              <a href="mailto:hello@onlyforseniors.ca?subject=Business%20listing" className="secondary-action"><Mail size={20} aria-hidden="true" /> Contact our team</a>
+            </div>
           </div>
-          <ul className="space-y-2">
-            {whoPosts.map((w) => (
-              <li
-                key={w}
-                className="flex items-start gap-3 bg-stone-50 border border-slate-200 rounded-xl px-4 py-3"
-              >
-                <span aria-hidden="true" className="inline-flex items-center justify-center w-5 h-5 bg-stone-900 text-white rounded-md flex-shrink-0 mt-0.5">
-                  <Check className="w-3 h-3" strokeWidth={3} />
-                </span>
-                <span className="text-slate-900 font-medium">{w}</span>
-              </li>
-            ))}
-          </ul>
+          <div className="business-profile-example">
+            <p className="text-sm font-semibold text-brand mb-4">Example business profile</p>
+            <div className="business-example-art"><Building2 size={68} strokeWidth={1.2} aria-hidden="true" /></div>
+            <div className="flex items-start gap-3 mt-4">
+              <span className="service-category-icon"><BadgeCheck size={25} aria-hidden="true" /></span>
+              <div><h2 className="text-xl font-bold">Your business name</h2><p className="text-base text-slate-600">Describe your services</p></div>
+            </div>
+            <p className="flex items-center gap-2 mt-4 text-base text-slate-600"><MapPin size={18} aria-hidden="true" /> Your service area</p>
+            <div className="business-example-actions" aria-hidden="true"><span><Phone size={17} /> Call</span><span><Mail size={17} /> Email</span></div>
+          </div>
         </div>
       </section>
 
-      {/* HOW IT WORKS */}
-      <section className="max-w-5xl mx-auto px-4 py-16 sm:py-20">
-        <div className="text-center mb-10">
-          <p className="text-base font-bold text-slate-600 mb-2">
-            How it works
-          </p>
-          <h2 className="text-3xl sm:text-4xl font-display font-medium text-slate-900">
-            From email to live in 24 hours.
-          </h2>
-        </div>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
-          {steps.map((s) => (
-            <div
-              key={s.n}
-              className="bg-white rounded-2xl shadow-sm p-6 relative"
-            >
-              <div className="w-10 h-10 bg-stone-900 text-white rounded-lg flex items-center justify-center font-display font-black text-lg mb-3">
-                {s.n}
-              </div>
-              <h3 className="text-lg font-display font-medium text-slate-900 mb-2">
-                {s.title}
-              </h3>
-              <p className="text-slate-600 leading-relaxed">{s.body}</p>
-            </div>
+      <div className="page-shell interior-body">
+        <h2 className="interior-section-title">Designed for local service providers</h2>
+        <div className="interior-card-grid">
+          {benefits.map(({ icon: Icon, title, text }) => (
+            <section key={title} className="design-panel">
+              <span className="service-category-icon"><Icon size={25} aria-hidden="true" /></span>
+              <h3 className="mt-4 font-bold">{title}</h3>
+              <p className="text-slate-600 mt-2">{text}</p>
+            </section>
           ))}
         </div>
-      </section>
+      </div>
 
-      {/* PRICING RECAP */}
-      <section className="bg-white border-y border-slate-200">
-        <div className="max-w-4xl mx-auto px-4 py-16 text-center">
-          <p className="text-base font-bold text-slate-600 mb-2">
-            Pricing
-          </p>
-          <h2 className="text-3xl sm:text-4xl font-display font-medium text-slate-900 mb-4">
-            One flat rate. No surprises.
-          </h2>
-          <p className="text-lg text-slate-600 mb-8 max-w-xl mx-auto">
-            $10/month covers your full profile, all categories, and all the
-            tools. We don&apos;t take a cut of your work.
-          </p>
-          <div className="bg-stone-50 border border-slate-200 rounded-2xl p-8 max-w-md mx-auto text-left">
-            <div className="flex items-baseline gap-2">
-              <span className="text-5xl font-display font-black text-slate-900">
-                $10
-              </span>
-              <span className="text-slate-600">/ month</span>
-            </div>
-            <ul className="mt-5 space-y-3 text-slate-900">
-              {[
-                "Full business profile",
-                "Listed in all relevant categories",
-                "Direct contact from seniors",
-                "Reviews & ratings",
-                "Profile analytics",
-                "Cancel anytime",
-              ].map((line) => (
-                <li key={line} className="flex items-start gap-2">
-                  <span aria-hidden="true" className="inline-flex items-center justify-center w-5 h-5 bg-stone-900 text-white rounded-md flex-shrink-0 mt-0.5">
-                    <Check className="w-3 h-3" strokeWidth={3} />
-                  </span>
-                  <span>{line}</span>
-                </li>
+      <section className="business-pricing-section">
+        <div className="page-shell business-marketing-grid">
+          <div>
+            <h2 className="interior-section-title">Simple monthly pricing</h2>
+            <p className="page-hero-description">Seniors can browse for free. Each business listing starts at $10 per month with two service types in one main category included. Add placements to reach more relevant directory pages.</p>
+            <Link href="/pricing/" className="page-text-link inline-flex items-center gap-2 mt-5">View pricing details <ArrowRight size={18} aria-hidden="true" /></Link>
+          </div>
+          <div className="design-panel">
+            <p className="text-base font-semibold text-brand">Business listing</p>
+            <p className="mt-3"><strong className="business-price">$10</strong> <span className="text-base text-slate-600">CAD / month base price + applicable taxes</span></p>
+            <ul className="space-y-3 my-5">
+              {["Two service types and one main category included", "$1/month for each additional service type", "$2/month for each additional main category", "Direct phone and email contact"].map((item) => (
+                <li key={item} className="flex items-start gap-2"><Check size={20} className="text-brand shrink-0 mt-1" aria-hidden="true" /> {item}</li>
               ))}
             </ul>
-            <Link
-              href="/list-business/"
-              className="mt-6 inline-flex w-full items-center justify-center gap-2 min-h-touch px-6 py-3 bg-stone-900 text-white text-lg font-bold rounded-full border border-stone-900 hover:bg-black"
-            >
-              Get Started <ArrowRight className="w-5 h-5" />
-            </Link>
+            <Link href="/list-business/" className="primary-action w-full">Preview registration <ArrowRight size={19} aria-hidden="true" /></Link>
+            <p className="text-sm mt-3 text-slate-600">Online registration and payment are in preview.</p>
           </div>
         </div>
       </section>
 
-      {/* FAQ */}
-      <section className="max-w-3xl mx-auto px-4 py-16 sm:py-20">
-        <div className="text-center mb-8">
-          <p className="text-base font-bold text-slate-600 mb-2">
-            FAQ
-          </p>
-          <h2 className="text-3xl sm:text-4xl font-display font-medium text-slate-900">
-            Common questions
-          </h2>
-        </div>
-        <div className="space-y-2">
-          {faqs.map((f) => (
-            <details
-              key={f.q}
-              className="bg-white rounded-2xl shadow-sm group"
-            >
-              <summary className="cursor-pointer list-none px-5 py-4 font-bold text-slate-900 flex items-center justify-between">
-                {f.q}
-                <span aria-hidden="true" className="ml-3 text-stone-500 group-open:rotate-45 transition-transform text-2xl leading-none">
-                  +
-                </span>
-              </summary>
-              <p className="px-5 pb-5 text-slate-600 leading-relaxed">{f.a}</p>
-            </details>
+      <section className="page-shell interior-body">
+        <h2 className="interior-section-title">How it works</h2>
+        <div className="listing-grid">
+          {steps.map((step, index) => (
+            <div className="design-panel" key={step.title}>
+              <span className="step-number">{index + 1}</span>
+              <h3 className="mt-4 font-bold">{step.title}</h3>
+              <p className="text-slate-600 mt-2">{step.text}</p>
+            </div>
           ))}
         </div>
-      </section>
-
-      {/* FINAL CTA (monochrome) */}
-      <section className="bg-stone-900 text-white">
-        <div className="max-w-4xl mx-auto px-4 py-14 sm:py-20 text-center">
-          <h2 className="text-3xl sm:text-4xl font-display font-medium mb-3 text-white">
-            Ready to be found by the seniors who need you?
-          </h2>
-          <p className="text-lg text-stone-300 mb-7 max-w-xl mx-auto">
-            Free setup during launch. Most profiles are live within 24 hours.
-          </p>
-          <div className="flex flex-col sm:flex-row gap-3 justify-center">
-            <Link
-              href="/list-business/"
-              className="inline-flex items-center justify-center gap-2 min-h-touch px-7 py-4 bg-white text-slate-900 text-lg font-bold rounded-full border border-white hover:bg-stone-100"
-            >
-              Post a Listing — $10/mo <ArrowRight className="w-5 h-5" />
-            </Link>
-            <a
-              href="mailto:hello@onlyforseniors.ca"
-              className="inline-flex items-center justify-center gap-2 min-h-touch px-7 py-4 bg-stone-800 text-white text-lg font-bold rounded-full border border-white hover:bg-stone-700"
-            >
-              <Mail className="w-5 h-5" /> hello@onlyforseniors.ca
-            </a>
+        <section className="design-panel mt-6">
+          <h2 className="interior-section-title">Business questions</h2>
+          <div className="business-faq">
+            <details><summary>Which businesses are welcome?</summary><p>Home care, health and wellness, transportation, home maintenance, housing, recreation and many other providers serving seniors. <Link href="/categories/" className="page-text-link">Explore all categories.</Link></p></details>
+            <details><summary>Who can see my listing?</summary><p>Anyone using the directory, including seniors, family members and caregivers.</p></details>
+            <details><summary>How can someone contact me?</summary><p>A business profile can include your public phone number, email address and website, so visitors can contact you directly.</p></details>
+            <details><summary>Can I register or pay now?</summary><p>The business tools are available as a preview. Contact our team to discuss a listing while secure account and payment services are being connected.</p></details>
           </div>
-          <p className="mt-6 text-base text-stone-300 flex items-center justify-center gap-2 flex-wrap">
-            <Clock className="w-4 h-4" /> Or just call —{" "}
-            <Phone className="w-4 h-4" /> (416) 555-0142
-          </p>
+        </section>
+        <div className="design-panel contact-lead mt-6">
+          <div><h2 className="interior-section-title">Want to learn more?</h2><p className="text-slate-600">We welcome enquiries from businesses serving older adults.</p></div>
+          <a href="mailto:hello@onlyforseniors.ca?subject=Business%20listing" className="primary-action"><Mail size={20} aria-hidden="true" /> Get in touch</a>
         </div>
       </section>
     </div>

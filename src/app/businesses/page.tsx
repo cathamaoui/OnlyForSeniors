@@ -1,6 +1,8 @@
+import { getPublishedBusinesses } from "@/lib/server/directory";
 import Link from "next/link";
-import { ArrowLeft } from "lucide-react";
-import { getAllBusinesses, getAllCategories } from "@/lib/businesses";
+import { Store } from "lucide-react";
+import { PageHero } from "@/components/layout/PageHero";
+import { getAllCategories } from "@/lib/businesses";
 import { BusinessesView } from "@/components/ui/BusinessesView";
 
 export const metadata = {
@@ -8,24 +10,14 @@ export const metadata = {
   description: "Browse every listing on Only For Seniors.",
 };
 
-export default function AllBusinessesPage() {
-  const businesses = getAllBusinesses();
+export const dynamic = "force-dynamic";
+
+export default async function AllBusinessesPage() {
+  const businesses = await getPublishedBusinesses();
   const categories = getAllCategories();
   return (
     <div className="min-h-screen bg-white">
-      <div className="border-b-2 border-slate-900 bg-white">
-        <div className="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
-          <Link
-            href="/"
-            className="inline-flex items-center gap-2 min-h-touch px-4 py-2 text-slate-900 font-display text-base hover:underline"
-          >
-            <ArrowLeft className="w-4 h-4" /> Home
-          </Link>
-          <h1 className="text-xl md:text-2xl font-display font-medium">All Listings</h1>
-          <div className="w-24" />
-        </div>
-      </div>
-
+      <PageHero title="Browse business listings" description="Explore businesses and services across Canada." icon={Store} back={{ href: "/", label: "Home" }} />
       <div className="max-w-6xl mx-auto px-4 py-6">
         <BusinessesView businesses={businesses} categories={categories} />
       </div>

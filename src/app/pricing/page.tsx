@@ -1,103 +1,35 @@
 import Link from "next/link";
-import { Check } from "lucide-react";
+import { ArrowRight, Check, Wallet } from "lucide-react";
+import { PageHero } from "@/components/layout/PageHero";
 
 export const metadata = { title: "Pricing" };
 
 export default function PricingPage() {
+  const seniorFeatures = ["Search the directory", "Explore all service categories", "View business profiles", "Contact providers directly"];
+  const businessFeatures = ["One business listing with two service types", "One main category included", "Each additional service type: $1/month", "Each additional main category: $2/month", "Public contact details"];
   return (
-    <div className="min-h-screen bg-white">
-      <div className="max-w-3xl mx-auto px-4 py-12 sm:py-16">
-        <h1 className="font-display font-medium text-4xl sm:text-5xl text-slate-900 text-center mb-4">
-          Simple, Honest Pricing
-        </h1>
-        <p className="text-lg sm:text-xl text-slate-600 text-center mb-10">
-          For seniors it&apos;s <strong>free</strong>. For businesses, one flat rate.
-        </p>
-
-        <div className="grid gap-6 md:grid-cols-2">
-          {/* For Seniors — free */}
-          <div className="bg-white rounded-2xl shadow-sm p-6 sm:p-8">
-            <h2 className="font-display font-medium text-2xl text-slate-900">For Seniors</h2>
-            <p className="text-5xl font-display font-black text-slate-900 my-3">Free</p>
-            <ul className="space-y-3 text-slate-600 mt-4">
-              <li className="flex items-start gap-2">
-                <span className="inline-flex items-center justify-center w-5 h-5 bg-stone-900 text-white rounded-md flex-shrink-0 mt-0.5">
-                  <Check className="w-3 h-3" strokeWidth={3} />
-                </span>
-                <span>Search the directory</span>
-              </li>
-              <li className="flex items-start gap-2">
-                <span className="inline-flex items-center justify-center w-5 h-5 bg-stone-900 text-white rounded-md flex-shrink-0 mt-0.5">
-                  <Check className="w-3 h-3" strokeWidth={3} />
-                </span>
-                <span>Read reviews</span>
-              </li>
-              <li className="flex items-start gap-2">
-                <span className="inline-flex items-center justify-center w-5 h-5 bg-stone-900 text-white rounded-md flex-shrink-0 mt-0.5">
-                  <Check className="w-3 h-3" strokeWidth={3} />
-                </span>
-                <span>Call or message any business</span>
-              </li>
-              <li className="flex items-start gap-2">
-                <span className="inline-flex items-center justify-center w-5 h-5 bg-stone-900 text-white rounded-md flex-shrink-0 mt-0.5">
-                  <Check className="w-3 h-3" strokeWidth={3} />
-                </span>
-                <span>Leave your own reviews</span>
-              </li>
-            </ul>
-          </div>
-
-          {/* For Businesses — $10/mo */}
-          <div className="bg-stone-900 text-white border border-stone-900 rounded-2xl p-6 sm:p-8">
-            <span className="inline-block bg-white text-slate-900 font-bold text-sm uppercase tracking-wide px-2 py-1 rounded mb-3">
-              Most Popular
-            </span>
-            <h2 className="font-display font-medium text-2xl">For Businesses</h2>
-            <p className="text-5xl font-display font-black my-3">
-              $10<span className="text-xl text-stone-300"> / month</span>
-            </p>
-            <ul className="space-y-3 text-stone-200 mt-4">
-              <li className="flex items-start gap-2">
-                <span className="inline-flex items-center justify-center w-5 h-5 bg-white text-slate-900 rounded-md flex-shrink-0 mt-0.5">
-                  <Check className="w-3 h-3" strokeWidth={3} />
-                </span>
-                <span>Full business profile</span>
-              </li>
-              <li className="flex items-start gap-2">
-                <span className="inline-flex items-center justify-center w-5 h-5 bg-white text-slate-900 rounded-md flex-shrink-0 mt-0.5">
-                  <Check className="w-3 h-3" strokeWidth={3} />
-                </span>
-                <span>Category listing &amp; search</span>
-              </li>
-              <li className="flex items-start gap-2">
-                <span className="inline-flex items-center justify-center w-5 h-5 bg-white text-slate-900 rounded-md flex-shrink-0 mt-0.5">
-                  <Check className="w-3 h-3" strokeWidth={3} />
-                </span>
-                <span>Direct customer contact</span>
-              </li>
-              <li className="flex items-start gap-2">
-                <span className="inline-flex items-center justify-center w-5 h-5 bg-white text-slate-900 rounded-md flex-shrink-0 mt-0.5">
-                  <Check className="w-3 h-3" strokeWidth={3} />
-                </span>
-                <span>Reviews &amp; ratings</span>
-              </li>
-              <li className="flex items-start gap-2">
-                <span className="inline-flex items-center justify-center w-5 h-5 bg-white text-slate-900 rounded-md flex-shrink-0 mt-0.5">
-                  <Check className="w-3 h-3" strokeWidth={3} />
-                </span>
-                <span>Cancel anytime</span>
-              </li>
-            </ul>
-            <div className="mt-6">
-              <Link
-                href="/list-business"
-                className="inline-flex items-center justify-center gap-2 min-h-touch px-6 py-3 bg-white text-slate-900 border border-white font-display font-bold text-lg rounded-full hover:bg-stone-100"
-              >
-                Get Started
-              </Link>
-            </div>
-          </div>
-        </div>
+    <div className="interior-page">
+      <PageHero title="Clear, simple pricing" description="The directory is free for seniors and families. Businesses have a planned monthly listing subscription." icon={Wallet} back={{ href: "/", label: "Home" }} />
+      <div className="page-shell interior-body grid grid-cols-1 md:grid-cols-2 gap-6">
+        <section className="design-panel flex flex-col">
+          <p className="interior-eyebrow">For seniors and families</p>
+          <h2 className="text-2xl font-bold">Free directory access</h2>
+          <p className="business-price mt-4">Free</p>
+          <ul className="my-6 space-y-3">
+            {seniorFeatures.map((feature) => <li key={feature} className="flex gap-2 items-start"><Check size={20} className="text-brand shrink-0 mt-1" aria-hidden="true" /> {feature}</li>)}
+          </ul>
+          <Link href="/categories/" className="secondary-action mt-auto">Browse services <ArrowRight size={19} aria-hidden="true" /></Link>
+        </section>
+        <section className="design-panel flex flex-col">
+          <p className="interior-eyebrow">For service providers</p>
+          <h2 className="text-2xl font-bold">Business listing</h2>
+          <p className="mt-4"><strong className="business-price">$10</strong> <span className="text-slate-600">CAD / month base price + applicable taxes</span></p>
+          <ul className="my-6 space-y-3">
+            {businessFeatures.map((feature) => <li key={feature} className="flex gap-2 items-start"><Check size={20} className="text-brand shrink-0 mt-1" aria-hidden="true" /> {feature}</li>)}
+          </ul>
+          <Link href="/for-businesses/" className="primary-action mt-auto">Learn about business listings <ArrowRight size={19} aria-hidden="true" /></Link>
+          <p className="mt-3 text-sm text-slate-600">Online registration and payment are in preview.</p>
+        </section>
       </div>
     </div>
   );
