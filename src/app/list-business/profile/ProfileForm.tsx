@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { getAllCategories } from "@/lib/businesses";
+import { CategorySelect } from "@/components/ui/CategorySelect";
 import { PROVINCES, type ProvinceCode } from "@/lib/canadaTax";
 import { citiesFor } from "@/lib/canadaCities";
 import { loadSignup, saveSignup, markStep, type BusinessProfile } from "@/lib/signup";
@@ -229,21 +230,18 @@ export function ProfileForm() {
             <label htmlFor="pfield-categorySlug" className="block text-base font-bold text-slate-900 mb-2">
               Primary category
             </label>
-            <select
+            <CategorySelect
               id="pfield-categorySlug"
               value={form.categorySlug}
-              onChange={onChange("categorySlug")}
+              categories={cats}
+              invalid={Boolean(errFor("categorySlug"))}
               onBlur={onBlur("categorySlug")}
-              aria-invalid={Boolean(errFor("categorySlug"))}
-              className="w-full min-h-touch px-4 py-3 text-lg bg-white text-slate-900 border-2 border-slate-900-300 rounded-lg focus:border-blue-700 focus:ring-4 focus:ring-blue-100"
-            >
-              <option value="">Choose a category…</option>
-              {cats.map((c) => (
-                <option key={c.slug} value={c.slug}>
-                  {c.icon} {c.name}
-                </option>
-              ))}
-            </select>
+              onChange={(slug) => {
+                const next = { ...form, categorySlug: slug };
+                setForm(next);
+                if (touched.categorySlug) setErrors(validate(next));
+              }}
+            />
             {errFor("categorySlug") && <p className="mt-2 text-base text-red-700 font-semibold">{errFor("categorySlug")}</p>}
           </div>
 
