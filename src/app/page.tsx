@@ -2,21 +2,12 @@ import Link from "next/link";
 import { ArrowRight, MapPin, HeartHandshake } from "lucide-react";
 import { getAllCategories } from "@/lib/businesses";
 import { CategorySearch } from "@/components/ui/CategorySearch";
-import { iconForSlugServer } from "@/components/ui/categoryIcons";
+import { CategoryCard } from "@/components/ui/CategoryCard";
 
 export const metadata = {
   title: "Only For Seniors — Find local services in Canada",
   description: "Explore local services, care and community resources for older adults across Canada.",
 };
-
-const popular = [
-  { slug: "home-care", label: "Help at home", detail: "Care, meals and companionship" },
-  { slug: "health-wellness", label: "Health & wellness", detail: "Clinics and wellness services" },
-  { slug: "transportation", label: "Getting around", detail: "Rides and mobility support" },
-  { slug: "housing", label: "Senior housing", detail: "Living and care options" },
-  { slug: "community", label: "Community life", detail: "Activities and social programs" },
-  { slug: "home-maintenance", label: "Home maintenance", detail: "Repairs and seasonal help" },
-];
 
 // Illustrative copy for the design preview. Replace with approved, genuine
 // testimonials before publishing this section as customer feedback.
@@ -40,7 +31,7 @@ const sampleStories = [
 
 export default function HomePage() {
   const categories = getAllCategories().filter((category) => !category.isNews);
-  const featured = popular.filter((item) => categories.some((category) => category.slug === item.slug));
+  const orderedCategories = [...categories].sort((a, b) => a.name.localeCompare(b.name, "en-CA"));
   return (
     <div className="directory-home">
       <section className="directory-hero">
@@ -57,20 +48,12 @@ export default function HomePage() {
           <div className="directory-hero-art" role="img" aria-label="Blue silhouettes of older neighbours enjoying a park and visiting a service counter" />
         </div>
       </section>
-      <section className="directory-browse">
+      <section className="directory-browse" id="service-categories">
         <div className="directory-section-heading">
           <div><p className="directory-eyebrow">Explore by need</p><h2>Find services that fit your life</h2></div>
-          <Link className="directory-text-link" href="/categories/">View all categories <ArrowRight size={19} /></Link>
         </div>
         <div className="directory-category-grid">
-          {featured.map((item) => {
-            const Icon = iconForSlugServer(item.slug);
-            return <Link key={item.slug} href={`/categories/${item.slug}/`} className="directory-category">
-              <span className="directory-icon"><Icon size={26} aria-hidden="true" /></span>
-              <strong>{item.label}</strong><span>{item.detail}</span>
-              <ArrowRight size={19} className="directory-category-arrow" aria-hidden="true" />
-            </Link>;
-          })}
+          {orderedCategories.map((category) => <CategoryCard key={category.slug} category={category} />)}
         </div>
       </section>
       <section className="directory-stories" aria-labelledby="stories-heading">

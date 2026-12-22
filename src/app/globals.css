@@ -1,15 +1,14 @@
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Atkinson+Hyperlegible:wght@400;700&display=swap");
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 :root {
-  --ink: #0f172a;
-  --brand: #16a34a;
+  --ink: #173452;
+  --brand: #195c91;
   --dial-red: #dc2626;
   /* Heading font family — must match tailwind.config.ts fontFamily.display.
      Read by the h1-h6 rule below. Kept as a CSS variable so the .config.ts
      swap propagates automatically. */
-  --font-display: "Inter", system-ui, -apple-system, sans-serif;
+  --font-display: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   /* Senior-friendly type scale (all in rem so 150% browser zoom scales cleanly). */
   --fs-body: 1.125rem;
   --fs-h1: 2.5rem;
@@ -21,8 +20,8 @@ html {
   -webkit-text-size-adjust: 100%;
 }
 body {
-  font-family: "Atkinson Hyperlegible", system-ui, -apple-system, sans-serif;
-  color: #0f172a;
+  font-family: var(--font-display);
+  color: #173452;
   /* Pure white body background — DomainMarket reference uses pure white,
      not a warm tint. The depth comes from subtle gray section dividers
      (bg-slate-50) and shadowed cards on white. */
@@ -39,7 +38,7 @@ h1, h2, h3, h4, h5, h6 {
   font-weight: 600;
   letter-spacing: -0.02em;
   line-height: 1.2;
-  color: #0f172a;
+  color: inherit;
 }
 h1 { font-size: var(--fs-h1); }
 h2 { font-size: var(--fs-h2); }
@@ -53,7 +52,7 @@ strong, b {
   border-radius: 0.25rem;
 }
 ::selection {
-  background: #16a34a;
+  background: #195c91;
   color: #fff;
 }
 
@@ -62,11 +61,11 @@ strong, b {
 .hero-search-input:-webkit-autofill,
 .hero-search-input:-webkit-autofill:hover,
 .hero-search-input:-webkit-autofill:focus {
-  -webkit-text-fill-color: #0f172a;
+  -webkit-text-fill-color: #173452;
   -webkit-box-shadow: 0 0 0 1000px #ffffff inset !important;
   box-shadow: 0 0 0 1000px #ffffff inset !important;
   background-color: #ffffff !important;
-  caret-color: #0f172a;
+  caret-color: #173452;
   transition: background-color 9999s ease-in-out 0s;
 }
 ::-webkit-scrollbar {
@@ -200,7 +199,7 @@ table, pre {
   background: #fff;
   font-size: 11pt;
   line-height: 1.4;
-  font-family: var(--font-display, Georgia, serif);
+  font-family: var(--font-display);
 }
 .print-only-preview header h1 {
   font-size: 22pt;
@@ -320,7 +319,7 @@ table, pre {
   }
   /* Shared typography for both layouts. */
   .print-only header h1 {
-    font-family: var(--font-display, Georgia, serif);
+    font-family: var(--font-display);
     font-size: 22pt;
     font-weight: 600;
     margin: 0 0 4pt 0;
@@ -349,7 +348,7 @@ table, pre {
     border-bottom: none;
   }
   .print-only h2 {
-    font-family: var(--font-display, Georgia, serif);
+    font-family: var(--font-display);
     font-size: 13pt;
     font-weight: 600;
     margin: 0 0 6pt 0;
@@ -363,7 +362,7 @@ table, pre {
     margin-bottom: 0;
   }
   .print-only h3 {
-    font-family: var(--font-display, Georgia, serif);
+    font-family: var(--font-display);
     font-size: 11pt;
     font-weight: 600;
     margin: 0 0 3pt 0;
@@ -432,13 +431,13 @@ select:-webkit-autofill {
 }
 .directory-hero-inner { display: grid; grid-template-columns: 1.25fr .85fr; align-items: center; gap: clamp(32px, 5vw, 80px); padding-block: clamp(38px, 6vw, 86px); }
 .directory-eyebrow { display: flex; align-items: center; gap: 8px; color: #35634e; font: 700 .82rem/1.5 system-ui, sans-serif; letter-spacing: .11em; text-transform: uppercase; }
-.directory-intro h1 { margin-top: 18px; color: #20342f; font: 400 clamp(2.8rem, 5.5vw, 5.4rem)/1.04 Georgia, serif; letter-spacing: -.055em; }
+.directory-intro h1 { margin-top: 18px; color: #20342f; font: 700 clamp(2.8rem, 5.5vw, 5.4rem)/1.04 var(--font-display); letter-spacing: -.055em; }
 .directory-intro h1 em { color: #35634e; }
 .directory-lead { margin-top: 22px; color: #40514a; font-size: clamp(1.15rem, 1.65vw, 1.45rem); line-height: 1.55; max-width: 590px; }
 .directory-search { margin-top: 30px; max-width: 630px; }
 .directory-search > p { font-weight: 700; margin-bottom: 9px; }
 .directory-guide { background: #fffefa; border: 1px solid #d6d9cc; border-radius: 22px; padding: clamp(22px, 3vw, 36px); box-shadow: 0 10px 30px #344a3520; }
-.directory-guide h2, .directory-browse h2, .directory-business h2 { font-family: Georgia, serif; color: #20342f; font-weight: 400; letter-spacing: -.035em; line-height: 1.15; }
+.directory-guide h2, .directory-browse h2, .directory-business h2 { font-family: var(--font-display); color: #20342f; font-weight: 400; letter-spacing: -.035em; line-height: 1.15; }
 .directory-guide h2 { font-size: clamp(1.7rem, 2.5vw, 2.5rem); margin: 10px 0 18px; }
 .directory-guide-links a { display: flex; align-items: center; gap: 14px; padding: 14px 0; border-top: 1px solid #e1e3d9; color: #20342f; text-decoration: none; }
 .directory-guide-links a > span:nth-child(2) { flex: 1; }
@@ -570,7 +569,7 @@ header .header-main-row {
   padding: clamp(18px, 2vw, 28px);
   border: 1px solid #cbdbea;
   border-radius: 16px;
-  background: #f8fbfe;
+  background: #fff;
   color: #173452;
   box-shadow: 0 2px 5px #1734520d;
   text-decoration: none;
@@ -585,7 +584,8 @@ header .header-main-row {
   width: 52px;
   height: 52px;
   border-radius: 13px;
-  background: #e2effa;
+  border: 1.5px solid #195c91;
+  background: transparent;
   color: #195c91;
 }
 .service-category-card h3 { font: 700 1.3rem/1.25 system-ui, sans-serif; margin: 0; }
@@ -593,3 +593,40 @@ header .header-main-row {
 .service-category-description { margin: 0; color: #38526a; font-size: 1.05rem; line-height: 1.6; }
 .service-category-browse { margin-top: auto; color: #195c91; font-weight: 700; }
 .service-category-card:hover .service-category-browse { text-decoration: underline; }
+
+.directory-browse .directory-category-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+@media (max-width: 1050px) {
+  .directory-browse .directory-category-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+  .directory-browse .directory-category-grid { grid-template-columns: 1fr; }
+}
+
+.read-aloud-panel {
+  width: min(20rem, calc(100vw - 2rem));
+  max-height: min(70vh, 32rem);
+  overflow-y: auto;
+}
+.read-aloud-close {
+  display: block;
+  min-height: 44px;
+  margin-top: 8px;
+  color: #195c91;
+  font-weight: 600;
+  text-decoration: underline;
+}
+@media (max-width: 640px) {
+  .read-aloud-panel {
+    position: fixed;
+    inset: auto 12px calc(12px + env(safe-area-inset-bottom, 0px)) 12px;
+    width: auto;
+    max-height: 65dvh;
+    margin: 0;
+    z-index: 60;
+    box-shadow: 0 0 0 100vmax #17345235, 0 4px 20px #17345230;
+  }
+  .read-aloud-action { min-height: 48px; }
+}

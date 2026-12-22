@@ -27,27 +27,14 @@ function pageText() {
   return parts.join(" ").replace(/\s+/g, " ");
 }
 
-function speechChunks(text: string) {
-  const words = text.split(/\s+/);
-  const chunks: string[] = [];
-  let chunk = "";
-  for (const word of words) {
-    if (chunk && chunk.length + word.length > 200) {
-      chunks.push(chunk);
-      chunk = "";
-    }
-    chunk += (chunk ? " " : "") + word;
-  }
-  if (chunk) chunks.push(chunk);
-  return chunks;
-}
-
 export function ReadAloud() {
   const pathname = usePathname();
   const [playback, setPlayback] = useState<Playback>("idle");
   const [open, setOpen] = useState(false);
   const [message, setMessage] = useState("");
   const generation = useRef(0);
+  const speaking = useRef<SpeechSynthesisUtterance | null>(null);
+  const startTimer = useRef<number | undefined>(undefined);
   const supported = useRef(false);
   const wrapper = useRef<HTMLDivElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
@@ -56,7 +43,9 @@ export function ReadAloud() {
     supported.current = "speechSynthesis" in window && "SpeechSynthesisUtterance" in window;
     return () => {
       generation.current++;
+      window.clearTimeout(startTimer.current);
       if (supported.current) window.speechSynthesis.cancel();
+      speaking.current = null;
     };
   }, [pathname]);
 
@@ -87,7 +76,9 @@ export function ReadAloud() {
 
   function stop() {
     generation.current++;
+    window.clearTimeout(startTimer.current);
     if (supported.current) window.speechSynthesis.cancel();
+    speaking.current = null;
     setPlayback("idle");
     setMessage("Reading stopped.");
   }
@@ -97,35 +88,64 @@ export function ReadAloud() {
       setMessage("Read aloud is unavailable in this browser. You can use your device's screen reader.");
       return;
     }
-    const chunks = speechChunks(pageText());
-    if (!chunks.length) {
+    const text = pageText();
+    if (!text) {
       setMessage("There is no page text to read yet.");
       return;
     }
     const current = ++generation.current;
-    window.speechSynthesis.cancel();
+    const synth = window.speechSynthesis;
+    if (synth.speaking || synth.pending) synth.cancel();
+    if (synth.paused) synth.resume();
     setPlayback("reading");
-    setMessage("Reading page.");
-    let index = 0;
-    function next() {
+    setMessage("Starting speech.");
+    // Speak directly inside the button gesture, which mobile browsers require.
+    // Keep the utterance alive until playback ends.
+    const utterance = new SpeechSynthesisUtterance(text);
+    const voices = synth.getVoices();
+    const voice = voices.find((v) => v.lang.replace("_", "-").toLowerCase() === "en-ca" && v.default)
+      ?? voices.find((v) => v.lang.replace("_", "-").toLowerCase() === "en-ca")
+      ?? voices.find((v) => v.default && /^en\b/i.test(v.lang))
+      ?? voices.find((v) => /^en\b/i.test(v.lang));
+    if (voice) utterance.voice = voice;
+    utterance.lang = voice?.lang ?? "en-US";
+    utterance.rate = 0.9;
+    utterance.onstart = () => {
       if (generation.current !== current) return;
-      if (index >= chunks.length) {
-        setPlayback("idle");
-        setMessage("Finished reading.");
-        return;
-      }
-      const utterance = new SpeechSynthesisUtterance(chunks[index++]);
-      utterance.lang = "en-CA";
-      utterance.rate = 0.9;
-      utterance.onend = next;
-      utterance.onerror = () => {
+      window.clearTimeout(startTimer.current);
+      setMessage("Reading page.");
+    };
+    utterance.onend = () => {
+      if (generation.current !== current) return;
+      window.clearTimeout(startTimer.current);
+      speaking.current = null;
+      setPlayback("idle");
+      setMessage("Finished reading.");
+    };
+    utterance.onerror = () => {
+      if (generation.current !== current) return;
+      window.clearTimeout(startTimer.current);
+      speaking.current = null;
+      setPlayback("idle");
+      setMessage("Speech could not start. Check your device's text-to-speech settings and try again.");
+    };
+    speaking.current = utterance;
+    try {
+      startTimer.current = window.setTimeout(() => {
         if (generation.current !== current) return;
+        generation.current++;
+        synth.cancel();
+        speaking.current = null;
         setPlayback("idle");
-        setMessage("Reading could not continue. Please try again.");
-      };
-      window.speechSynthesis.speak(utterance);
+        setMessage("Speech did not start. Check your device's text-to-speech settings or try another browser.");
+      }, 8000);
+      synth.speak(utterance);
+    } catch {
+      window.clearTimeout(startTimer.current);
+      speaking.current = null;
+      setPlayback("idle");
+      setMessage("Speech could not start on this device.");
     }
-    next();
   }
 
   function togglePause() {
@@ -141,9 +161,7 @@ export function ReadAloud() {
   }
 
   return (
-    <div ref={wrapper} className="relative" onBlur={(event) => {
-      if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setOpen(false);
-    }}>
+    <div ref={wrapper} className="read-aloud-control relative">
       <button
         ref={trigger}
         type="button"
@@ -163,8 +181,7 @@ export function ReadAloud() {
         <div
           role="group"
           aria-label="Read aloud controls"
-          className="absolute right-0 top-full z-40 mt-1 w-64 max-w-[85vw] rounded-xl border-2 border-slate-800 bg-white p-4 text-slate-900 shadow-lg"
-          onKeyDown={(event) => { if (event.key === "Escape") setOpen(false); }}
+          className="read-aloud-panel absolute right-0 top-full z-40 mt-1 rounded-xl border-2 border-slate-800 bg-white p-4 text-slate-900 shadow-lg"
         >
           <p className="mb-3 font-bold">Read this page</p>
           <div className="flex flex-wrap gap-2">
@@ -180,6 +197,7 @@ export function ReadAloud() {
             )}
           </div>
           <p role="status" className="mt-3 text-sm text-slate-600">{message}</p>
+          <button type="button" className="read-aloud-close" onClick={() => { setOpen(false); trigger.current?.focus(); }}>Close controls</button>
         </div>
       )}
       {!open && playback !== "idle" && (

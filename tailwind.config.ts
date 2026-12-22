@@ -9,38 +9,37 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        // Brand palette — DomainMarket-inspired green + navy.
+        // Shared blue palette for the directory.
         brand: {
-          DEFAULT: "#16a34a",
-          50: "#f0fdf4",
-          100: "#dcfce7",
-          200: "#bbf7d0",
-          300: "#86efac",
-          400: "#4ade80",
-          500: "#22c55e",
-          600: "#16a34a",
-          700: "#15803d",
-          800: "#166534",
-          900: "#14532d",
+          DEFAULT: "#195c91",
+          50: "#f0f7fc",
+          100: "#e2effa",
+          200: "#c4dcef",
+          300: "#9bc2df",
+          400: "#69a1c9",
+          500: "#3980b4",
+          600: "#195c91",
+          700: "#164e7c",
+          800: "#153f63",
+          900: "#173452",
         },
         navy: {
-          DEFAULT: "#0f1d3d",
-          50: "#f1f4f9",
-          100: "#dde3ed",
-          200: "#bcc6d9",
-          300: "#8b9bb8",
-          400: "#5b6f8f",
-          500: "#3a4d6e",
-          600: "#1e3a5f",
-          700: "#0f1d3d",
-          800: "#0a1530",
-          900: "#060e21",
+          DEFAULT: "#173452",
+          50: "#f4f8fc",
+          100: "#e3edf6",
+          200: "#c4d6e6",
+          300: "#91abc1",
+          400: "#66849e",
+          500: "#49677f",
+          600: "#38526a",
+          700: "#23445f",
+          800: "#173452",
+          900: "#10283f",
         },
-        // Surfaces — soft warm white body bg, pure white cards.
         surface: "#ffffff",
-        page: "#fafaf7",
-        border: "#e5e7eb",
-        muted: "#6b7280",
+        page: "#f4f8fc",
+        border: "#cbdbea",
+        muted: "#526779",
         // Accent — boosted events, attention.
         accent: {
           DEFAULT: "#f59e0b",
@@ -53,11 +52,9 @@ const config: Config = {
         danger: "#dc2626",
       },
       fontFamily: {
-        // Inter — clean geometric sans, large size family, optical sizing.
-        // Crisp at display sizes, neutral but warm. Replaces DM Sans.
-        display: ["Inter", "system-ui", "-apple-system", "sans-serif"],
-        // Atkinson Hyperlegible — Braille Institute, low-vision friendly.
-        body: ["Atkinson Hyperlegible", "system-ui", "sans-serif"],
+        display: ["system-ui", "-apple-system", "BlinkMacSystemFont", "Segoe UI", "sans-serif"],
+        body: ["system-ui", "-apple-system", "BlinkMacSystemFont", "Segoe UI", "sans-serif"],
+        sans: ["system-ui", "-apple-system", "BlinkMacSystemFont", "Segoe UI", "sans-serif"],
       },
       fontSize: {
         base: ["1.125rem", { lineHeight: "1.7rem" }],
