@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Phone, Facebook, Instagram, Twitter, Linkedin, Youtube } from "lucide-react";
+import { Mail } from "lucide-react";
 
 /**
  * Footer — DomainMarket-inspired dark navy footer.
@@ -42,36 +42,13 @@ export function Footer() {
           <p className="mt-3 text-base text-white/70 leading-relaxed max-w-xs">
             Canada&apos;s senior directory. No ads. No spam. Just the people who can help.
           </p>
-          {/* Help line */}
-          <p className="mt-5 text-sm text-white/60 uppercase tracking-wider font-display font-semibold">
-            Call our help line
-          </p>
           <a
-            href="tel:1-855-555-0123"
-            className="inline-flex items-center gap-2 mt-1 font-display font-black text-2xl text-white hover:text-brand-300"
+            href="mailto:hello@onlyforseniors.ca"
+            className="mt-4 inline-flex min-h-touch items-center gap-2 font-semibold text-white underline"
           >
-            <Phone className="w-5 h-5 text-brand-400" strokeWidth={2} />
-            1-855-555-0123
+            <Mail className="h-5 w-5" aria-hidden="true" />
+            Email us
           </a>
-          {/* Socials */}
-          <div className="mt-6 flex items-center gap-3">
-            {[
-              { Icon: Facebook, label: "Facebook" },
-              { Icon: Instagram, label: "Instagram" },
-              { Icon: Twitter, label: "Twitter" },
-              { Icon: Linkedin, label: "LinkedIn" },
-              { Icon: Youtube, label: "YouTube" },
-            ].map(({ Icon, label }) => (
-              <a
-                key={label}
-                href="#"
-                aria-label={label}
-                className="w-9 h-9 rounded-md bg-white/10 hover:bg-brand-600 transition-colors flex items-center justify-center"
-              >
-                <Icon className="w-4 h-4 text-white" strokeWidth={1.75} />
-              </a>
-            ))}
-          </div>
         </div>
 
         {/* Column 2 — Find */}

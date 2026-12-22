@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Menu, X, ChevronRight } from "lucide-react";
-import { FontResizer } from "@/components/ui/FontResizer";
+
 
 /**
  * Mobile navigation overlay. Shown only on small screens (under `sm` /
@@ -53,7 +53,7 @@ export function MobileMenu() {
         aria-label="Open menu"
         aria-expanded={open}
         aria-controls="mobile-menu"
-        className="md:hidden inline-flex items-center justify-center min-h-touch min-w-touch p-2 text-slate-900-600 hover:text-slate-900"
+        className="lg:hidden inline-flex items-center justify-center min-h-touch min-w-touch p-2 text-slate-900-600 hover:text-slate-900"
       >
         <Menu className="w-7 h-7" strokeWidth={2} />
       </button>
@@ -65,14 +65,14 @@ export function MobileMenu() {
             type="button"
             onClick={close}
             aria-label="Close menu backdrop"
-            className="fixed inset-0 bg-black/40 z-40 md:hidden"
+            className="fixed inset-0 bg-black/40 z-40 lg:hidden"
           />
 
           {/* Slide-down panel */}
           <nav
             id="mobile-menu"
             aria-label="Main navigation"
-            className="fixed top-0 left-0 right-0 z-50 bg-white border-b-2 border-stone-900 shadow-2xl md:hidden max-h-[90vh] overflow-y-auto"
+            className="fixed top-0 left-0 right-0 z-50 bg-white border-b-2 border-stone-900 shadow-2xl lg:hidden max-h-[90vh] overflow-y-auto"
           >
             <div className="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between border-b border-slate-200">
               <Link
@@ -171,16 +171,6 @@ export function MobileMenu() {
                   Business sign in
                   <ChevronRight className="w-5 h-5 text-stone-400" />
                 </Link>
-              </li>
-
-              {/* Text size inline on mobile (saves a tap) */}
-              <li className="pt-3 border-t border-slate-200 mt-2">
-                <p className="px-4 text-xs uppercase tracking-wider font-bold text-stone-500 mb-1">
-                  Display
-                </p>
-                <div className="px-4 py-2">
-                  <FontResizer />
-                </div>
               </li>
             </ul>
           </nav>

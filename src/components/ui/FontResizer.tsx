@@ -4,11 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { Check } from "lucide-react";
 
 const STORAGE_KEY = "ofs-font-scale";
-const MIN_SCALE = 0.85;
-const MAX_SCALE = 1.6;
-const DEFAULT_SCALE = 1;
-
-const SIZES: { label: string; value: number }[] = [
+const SIZES = [
   { label: "Small", value: 0.9 },
   { label: "Default", value: 1 },
   { label: "Large", value: 1.2 },
@@ -16,127 +12,102 @@ const SIZES: { label: string; value: number }[] = [
 ];
 
 function applyScale(scale: number) {
-  // 1rem is anchored to 16px in :root (matches the DomainMarket-style
-  // reference scale). We scale that anchor so the entire rem-based
-  // type scale scales together.
-  const baseRem = 16 * scale;
-  document.documentElement.style.fontSize = `${baseRem}px`;
-}
-
-function getInitialScale(): number {
-  if (typeof window === "undefined") return DEFAULT_SCALE;
-  const saved = window.localStorage.getItem(STORAGE_KEY);
-  if (!saved) return DEFAULT_SCALE;
-  const parsed = Number.parseFloat(saved);
-  if (Number.isFinite(parsed) && parsed >= MIN_SCALE && parsed <= MAX_SCALE) {
-    return parsed;
-  }
-  return DEFAULT_SCALE;
+  document.documentElement.style.fontSize = `${100 * scale}%`;
 }
 
 export function FontResizer() {
-  const [scale, setScale] = useState<number>(DEFAULT_SCALE);
+  const [scale, setScale] = useState(1);
   const [open, setOpen] = useState(false);
-  const [mounted, setMounted] = useState(false);
-  const wrapRef = useRef<HTMLDivElement | null>(null);
+  const wrapper = useRef<HTMLDivElement>(null);
+  const trigger = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
-    const initial = getInitialScale();
-    setScale(initial);
-    applyScale(initial);
-    setMounted(true);
+    try {
+      const saved = Number(window.localStorage.getItem(STORAGE_KEY));
+      if (SIZES.some((size) => size.value === saved)) {
+        setScale(saved);
+        applyScale(saved);
+      }
+    } catch {
+      // The control still works if browser storage is unavailable.
+    }
   }, []);
 
   useEffect(() => {
     if (!open) return;
-    const onClick = (e: MouseEvent) => {
-      if (wrapRef.current && !wrapRef.current.contains(e.target as Node)) {
+    function onPointer(event: PointerEvent) {
+      if (!wrapper.current?.contains(event.target as Node)) setOpen(false);
+    }
+    function onKey(event: KeyboardEvent) {
+      if (event.key === "Escape") {
         setOpen(false);
+        trigger.current?.focus();
       }
-    };
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setOpen(false);
-    };
-    document.addEventListener("mousedown", onClick);
+    }
+    document.addEventListener("pointerdown", onPointer);
     document.addEventListener("keydown", onKey);
     return () => {
-      document.removeEventListener("mousedown", onClick);
+      document.removeEventListener("pointerdown", onPointer);
       document.removeEventListener("keydown", onKey);
     };
   }, [open]);
 
-  const choose = (value: number) => {
+  function choose(value: number) {
     setScale(value);
     applyScale(value);
-    window.localStorage.setItem(STORAGE_KEY, String(value));
+    try {
+      window.localStorage.setItem(STORAGE_KEY, String(value));
+    } catch {
+      // Keep the selection for this page even without storage.
+    }
     setOpen(false);
-  };
+    trigger.current?.focus();
+  }
 
   return (
-    <div ref={wrapRef} className="relative">
-      {/* Closed state — a plain text link labelled "Text size" so seniors
-          immediately understand what this control does. No icon, no
-          bubble. Mirrors the rest of the header. */}
+    <div
+      ref={wrapper}
+      className="relative"
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setOpen(false);
+      }}
+    >
       <button
+        ref={trigger}
         type="button"
-        onClick={() => setOpen((o) => !o)}
-        aria-haspopup="menu"
         aria-expanded={open}
-        aria-label="Adjust text size"
-        className="inline-flex items-center gap-1 text-base font-semibold text-slate-900-600 hover:text-slate-900 hover:underline"
+        aria-controls="text-size-options"
+        onClick={() => setOpen(!open)}
+        className="whitespace-nowrap min-h-touch px-1 text-base font-semibold text-slate-900 underline underline-offset-4 decoration-2"
       >
         Text size
       </button>
-
       {open && (
         <div
-          role="menu"
-          aria-label="Text size"
-          className="absolute right-0 mt-2 w-64 bg-white border-2 border-slate-900 rounded-lg shadow-lg overflow-hidden z-30"
+          id="text-size-options"
+          role="group"
+          aria-label="Text size options"
+          className="absolute right-0 top-full z-40 mt-1 w-72 max-w-[85vw] overflow-hidden rounded-xl border-2 border-slate-900 bg-white text-slate-900 shadow-lg"
         >
-          <p className="px-4 py-2 text-base font-bold text-slate-900 border-b border-slate-200 bg-cream-100">
-            Pick a text size
-          </p>
-          <ul className="py-1">
-            {SIZES.map((s) => {
-              const active = mounted && Math.abs(scale - s.value) < 0.001;
-              return (
-                <li key={s.value}>
-                  <button
-                    type="button"
-                    role="menuitemradio"
-                    aria-checked={active}
-                    onClick={() => choose(s.value)}
-                    className={`w-full flex items-center justify-between gap-3 px-4 py-3 text-left text-slate-900 hover:bg-stone-100 ${
-                      active ? "bg-stone-100" : ""
-                    }`}
-                  >
-                    {/* Show the literal "Aa" preview rendered at the target
-                        size, so seniors can SEE what they're picking. */}
-                    <span className="flex items-baseline gap-3">
-                      <span
-                        className="inline-block font-display font-bold leading-none"
-                        style={{ fontSize: `${16 * s.value}px` }}
-                        aria-hidden="true"
-                      >
-                        Aa
-                      </span>
-                      <span
-                        className="font-semibold"
-                        style={{ fontSize: `${14 * s.value}px` }}
-                      >
-                        {s.label}
-                      </span>
-                    </span>
-                    {active && <Check className="w-5 h-5 text-slate-900 shrink-0" />}
-                  </button>
-                </li>
-              );
-            })}
-          </ul>
-          <p className="px-4 py-2 text-sm text-slate-600 border-t border-slate-200 bg-cream-100">
-            We&apos;ll remember your choice.
-          </p>
+          <p className="border-b border-slate-200 px-4 py-3 text-lg font-bold">Pick a text size</p>
+          <div className="py-1">
+            {SIZES.map((size) => (
+              <button
+                key={size.value}
+                type="button"
+                aria-pressed={scale === size.value}
+                onClick={() => choose(size.value)}
+                className={`flex w-full items-center justify-between gap-3 px-4 py-3 text-left hover:bg-blue-50 focus-visible:bg-blue-50 ${scale === size.value ? "bg-blue-50" : ""}`}
+              >
+                <span className="flex items-baseline gap-3 font-semibold" style={{ fontSize: `${16 * size.value}px` }}>
+                  <span aria-hidden="true" className="font-bold">Aa</span>
+                  {size.label}
+                </span>
+                {scale === size.value && <Check size={20} aria-hidden="true" />}
+              </button>
+            ))}
+          </div>
+          <p className="border-t border-slate-200 px-4 py-3 text-sm text-slate-600">We&apos;ll remember your choice.</p>
         </div>
       )}
     </div>

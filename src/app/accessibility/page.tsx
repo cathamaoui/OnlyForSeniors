@@ -1,36 +1,24 @@
-export const metadata = {
-  title: "Accessibility",
-};
+import Link from "next/link";
+
+export const metadata = { title: "Accessibility" };
 
 export default function AccessibilityPage() {
   return (
     <div className="min-h-screen bg-white">
-      <div className="max-w-3xl mx-auto px-4 py-12 sm:py-16">
-        <h1 className="font-display font-medium text-4xl sm:text-5xl text-slate-900 mb-6">
-          Accessibility Statement
-        </h1>
-        <div className="bg-white rounded-2xl shadow-sm p-6 sm:p-8 text-slate-900 space-y-4 leading-relaxed">
-          <p>
-            OnlyForSeniors.ca is built from the ground up for accessibility —
-            for all users.
-          </p>
-          <h2 className="font-display font-medium text-2xl text-slate-900 mt-4">What we do</h2>
-          <ul className="list-disc pl-6 space-y-1 text-slate-600">
-            <li>Base font size of 18px (larger than most sites)</li>
-            <li>High-contrast colours and visible 4px focus outlines</li>
-            <li>All buttons and tap targets at least 48px tall (Apple/Google guidelines)</li>
-            <li>Visible text instructions under every interactive control</li>
-            <li>Mobile-first responsive design that works on phones, tablets, and computers</li>
-            <li>Skip-to-content link for keyboard and screen-reader users</li>
-            <li>Semantic HTML, ARIA labels, and screen-reader friendly</li>
-            <li>Respects <code>prefers-reduced-motion</code> — animations pause for sensitive users</li>
-            <li>Big tap-to-call phone numbers — no tiny links</li>
+      <div className="mx-auto max-w-3xl px-4 py-12 sm:py-16 text-slate-900">
+        <h1 className="mb-6 font-display text-4xl sm:text-5xl">Accessibility</h1>
+        <div className="space-y-4 leading-relaxed">
+          <p>We want Only For Seniors to be usable by older adults and people with disabilities.</p>
+          <h2 className="text-2xl font-semibold">Available options</h2>
+          <ul className="list-disc space-y-2 pl-6">
+            <li>Use Text size in the header to choose a larger or smaller display size.</li>
+            <li>Use Read aloud in the header to listen to page text. You can pause, resume or stop. Voice availability depends on your browser and device.</li>
+            <li>Use the skip link to reach the main content with a keyboard.</li>
+            <li>Browser zoom, keyboard navigation and screen readers remain available.</li>
           </ul>
-          <h2 className="font-display font-medium text-2xl text-slate-900 mt-6">If something is hard to use</h2>
-          <p>
-            Call us at <strong>1-800-555-0199</strong> and we&apos;ll help you find what you need
-            or improve the site for you. We&apos;re always listening.
-          </p>
+          <h2 className="text-2xl font-semibold">Tell us about a barrier</h2>
+          <p>If something is difficult to use, please <Link href="/contact/" className="font-semibold text-blue-800 underline">contact us</Link> or email hello@onlyforseniors.ca with the page and a description of the problem.</p>
+          <p>We are continuing to improve accessibility and welcome feedback.</p>
         </div>
       </div>
     </div>

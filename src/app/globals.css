@@ -11,13 +11,13 @@
      swap propagates automatically. */
   --font-display: "Inter", system-ui, -apple-system, sans-serif;
   /* Senior-friendly type scale (all in rem so 150% browser zoom scales cleanly). */
-  --fs-body: 1rem;
+  --fs-body: 1.125rem;
   --fs-h1: 2.5rem;
   --fs-h2: 1.875rem;
   --fs-h3: 1.375rem;
 }
 html {
-  font-size: 16px;
+  font-size: 100%;
   -webkit-text-size-adjust: 100%;
 }
 body {
@@ -33,9 +33,7 @@ body {
   font-weight: 400;
   font-size: var(--fs-body);
 }
-   rem so 150% browser zoom scales the whole layout without breaking.
-   Font family pulls from the Tailwind `font-display` token so a single
-   swap in tailwind.config.ts re-skins every heading. Default weight is
+/* Shared heading typography. */
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-display, "Inter"), system-ui, sans-serif;
   font-weight: 600;
@@ -50,7 +48,7 @@ strong, b {
   font-weight: 700;
 }
 *:focus-visible {
-  outline: 3px solid #16a34a;
+  outline: 3px solid #195c91;
   outline-offset: 2px;
   border-radius: 0.25rem;
 }
@@ -542,3 +540,56 @@ header > .bg-brand { background-color: #195c91; }
   .directory-stories-grid { grid-template-columns: 1fr; }
 }
 .directory-stories-heading { scroll-margin-top: 150px; }
+
+.read-aloud-action {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  min-height: 44px; padding: 8px 12px; border: 1px solid #195c91;
+  border-radius: 8px; background: #e8f2fa; color: #173452; font-weight: 700;
+}
+
+
+/* Allow accessibility controls to wrap on narrow screens and at larger text sizes. */
+header .header-main-row { flex-wrap: wrap; column-gap: 1rem; row-gap: .25rem; }
+header .header-access-controls { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; margin-left: auto; }
+@media (max-width: 480px) {
+  header .header-main-row { padding-block: .35rem; }
+  header .header-access-controls { width: 100%; justify-content: flex-end; }
+}
+
+
+header .header-main-row {
+  max-width: 1500px;
+  padding-inline: clamp(20px, 4vw, 64px);
+}
+
+.service-category-card {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-width: 0;
+  padding: clamp(18px, 2vw, 28px);
+  border: 1px solid #cbdbea;
+  border-radius: 16px;
+  background: #f8fbfe;
+  color: #173452;
+  box-shadow: 0 2px 5px #1734520d;
+  text-decoration: none;
+}
+.service-category-card:hover { border-color: #195c91; background: #fff; }
+.service-category-card:focus-visible { outline: 3px solid #195c91; outline-offset: 3px; }
+.service-category-card-heading { display: flex; align-items: center; gap: 13px; }
+.service-category-icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 52px;
+  width: 52px;
+  height: 52px;
+  border-radius: 13px;
+  background: #e2effa;
+  color: #195c91;
+}
+.service-category-card h3 { font: 700 1.3rem/1.25 system-ui, sans-serif; margin: 0; }
+.service-category-count { margin: 4px 0 0; color: #38526a; font-size: .8rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; }
+.service-category-description { margin: 0; color: #38526a; font-size: 1.05rem; line-height: 1.6; }
+.service-category-browse { margin-top: auto; color: #195c91; font-weight: 700; }
+.service-category-card:hover .service-category-browse { text-decoration: underline; }

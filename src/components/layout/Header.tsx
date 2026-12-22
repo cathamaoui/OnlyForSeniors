@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { FontResizer } from "@/components/ui/FontResizer";
+import { ReadAloud } from "@/components/ui/ReadAloud";
 import { BusinessesMenu } from "@/components/layout/BusinessesMenu";
 import { MobileMenu } from "@/components/layout/MobileMenu";
 
@@ -24,7 +25,7 @@ export function Header() {
       </div>
       {/* Main nav row */}
       <div className="bg-white border-b border-slate-200">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between gap-6">
+        <div className="header-main-row max-w-6xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between gap-6">
           {/* Brand block: wordmark only, no tagline */}
           <Link
             href="/"
@@ -36,8 +37,8 @@ export function Header() {
             </span>
           </Link>
 
-          {/* Desktop nav (>= md) — bare text links with separators */}
-          <nav className="hidden md:inline-flex items-center gap-5 lg:gap-7">
+          {/* Desktop nav (>= lg) — bare text links with separators */}
+          <nav className="hidden lg:inline-flex items-center gap-4 xl:gap-7">
             <Link
               href="/about/"
               className="text-base font-semibold text-slate-900-600 hover:text-slate-900 hover:underline underline-offset-4 decoration-2"
@@ -67,12 +68,14 @@ export function Header() {
             >
               Contact
             </Link>
-            <span aria-hidden="true" className="text-slate-900-300">·</span>
-            <FontResizer />
           </nav>
 
-          {/* Mobile (< md) — hamburger reveals full-screen overlay */}
-          <MobileMenu />
+          {/* Mobile (< lg) — hamburger reveals full-screen overlay */}
+          <div className="header-access-controls">
+            <ReadAloud />
+            <FontResizer />
+            <MobileMenu />
+          </div>
         </div>
       </div>
     </header>

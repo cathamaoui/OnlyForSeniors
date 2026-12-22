@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Phone, Mail, MessageCircle } from "lucide-react";
+import { Mail, MessageCircle } from "lucide-react";
 
 export const metadata = {
   title: "Help & Support",
@@ -14,21 +14,11 @@ export default function HelpPage() {
           Help &amp; Support
         </h1>
         <p className="text-lg sm:text-xl text-slate-600 text-center mb-10">
-          We&apos;re here for you. Pick the way that works best.
+          Email us for help using the directory.
         </p>
 
         <div className="grid gap-4 sm:grid-cols-2">
-          <a
-            href="tel:1-800-555-0199"
-            className="bg-white rounded-2xl shadow-sm p-6 text-center hover:border-stone-900 transition-colors"
-          >
-            <span aria-hidden="true" className="inline-flex items-center justify-center w-12 h-12 bg-stone-900 text-white rounded-xl mb-3">
-              <Phone className="w-6 h-6" strokeWidth={2.25} />
-            </span>
-            <h2 className="font-display font-medium text-xl text-slate-900">Call us</h2>
-            <p className="text-slate-900 font-bold">1-800-555-0199</p>
-            <p className="text-base text-slate-600 mt-1">Mon–Fri, 9am–5pm ET</p>
-          </a>
+
 
           <a
             href="mailto:hello@onlyforseniors.ca"
@@ -79,7 +69,7 @@ export default function HelpPage() {
               </summary>
               <p className="mt-2 text-slate-600">
                 Absolutely! Tap the call button on any business to dial them
-                directly — no typing needed. Or call us at 1-800-555-0199 and we&apos;ll help.
+                directly — no typing needed. Or email hello@onlyforseniors.ca for help.
               </p>
             </details>
             <details className="border-b border-slate-200 pb-3 group">
