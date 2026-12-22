@@ -78,7 +78,7 @@ export async function POST(request: Request) {
     const openSessions = await stripe.checkout.sessions.list({ customer, status: "open", limit: 100 });
     for (const session of openSessions.data) {
       if (session.metadata?.ofsUserId !== user.id || session.mode !== "subscription") continue;
-      if (session.metadata.ofsQuote === quoteKey && session.url) return NextResponse.json({ url: session.url });
+      if (session.metadata?.ofsQuote === quoteKey && session.url) return NextResponse.json({ url: session.url });
       await stripe.checkout.sessions.expire(session.id);
     }
     const checkout = await stripe.checkout.sessions.create({
